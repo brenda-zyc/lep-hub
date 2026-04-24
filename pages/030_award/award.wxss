@@ -1,0 +1,409 @@
+.background{
+  background-color: #f3efec;
+  height: 1000rpx;
+  border: 1rpx solid #f3efec;
+}
+.chan-group{
+  margin:20rpx;
+  border:2px dashed sienna;
+  background-color: #ddd;
+  border-radius: 10rpx;
+}
+.chan-group .title{
+  display: flex;
+  justify-content: space-between;
+}
+.title .h1{
+  font-size: 36rpx;
+  color:red;
+  margin:20rpx;
+}
+.chan-group .name{
+  height: 80rpx;
+  display: flex;
+  justify-content: space-between;
+  /* font-size: 24rpx; */
+  border-bottom: 4rpx dashed #d1c0a5;
+  margin: 20rpx;
+  font-size: 24rpx;
+  /* border: black 1rpx solid; */
+}
+.chan-group .name2{
+  padding-right: 20rpx;
+  /* height: 80rpx; */
+  display: flex;
+  justify-content: space-between;
+  /* font-size: 24rpx; */
+  border-bottom: 4rpx dashed #d1c0a5;
+  margin: 20rpx;
+  font-size: 28rpx;
+}
+
+.name .pic-del{
+  padding-top: 5rpx;
+  height: 30rpx;
+  width: 30rpx;
+  /* border: 1rpx solid red; */
+}
+.pic-del .pic-del-icon{
+  height: 100%;
+  width: 100%;
+}
+.name .score{
+  /* border: 1rpx solid red; */
+  width: 65rpx;
+  text-align: center;
+  font-size: 24rpx;
+}
+.score .cishu{
+  margin-top:5rpx
+}
+.score .cs2{
+  font-weight: bold;
+}
+.name .dominator{
+  /* border: 1rpx solid red; */
+  width: 120rpx;
+  text-align: center;
+  font-size: 24rpx;}
+.name .dominator >view{
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.name .dominator >view:hover{
+  text-overflow: inherit;
+  overflow: visible;
+  white-space: pre-line;
+}
+.dominator >image{
+  width: 36rpx;
+  height: 36rpx;
+  border-radius: 10rpx;
+}
+.dominator .days{
+  margin-top:5rpx;
+}
+.name .spc-title{
+  /* border: 1rpx solid red; */
+  width: 400rpx;
+  text-align: center;
+}
+.name .spc-title > view{
+  font-size: 24rpx;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+  padding: 0 20rpx;
+  /* padding-top: 5rpx; */
+  /* border: 1rpx solid red; */
+}
+.name .spc-title > view:hover{
+  text-overflow: inherit;
+  overflow: visible;
+  white-space: pre-line;
+}
+.spc-title .fanList{
+  width: 30rpx;
+  height: 30rpx;
+  margin-left: 10rpx;
+  display: inline-block;
+  margin-top: 15rpx;
+}
+.fanList > image{
+  width: 100%;
+  height: 100%;
+  border-radius: 10rpx;
+}
+.bookStatus{
+  display: flex;
+  justify-content: center;
+}
+.bookStatus > image{
+  width:30rpx;
+  height:30rpx;
+  border-radius:10rpx;
+  /* margin-top: 10rpx; */
+  /* border: 1rpx solid red; */
+}
+.bookStatus > view{
+  /* border: 1rpx solid red; */
+  line-height: 24rpx;
+  padding-top: 2rpx;
+}
+.gt{
+  /* border: 1rpx solid red; */
+  display: flex;
+  justify-content: space-between;
+  width: 60rpx;
+
+}
+.gt-lamp{
+  width:30rpx;
+  height:30rpx;
+  border-radius:15rpx;
+  margin-left: 10rpx;
+  margin-top: 5rpx;
+}
+.gt > text{
+  margin-right: 10rpx;
+}
+.name .form-title{
+  display: flex;
+  justify-content: space-between;
+}
+.spc-title .chuti{
+  display: inline-block;
+  height: 32rpx;
+  width: 150rpx;
+  font-size: 24rpx;
+  background-color: #81d8d0;
+  border: 2rpx solid #d1c0a5;
+  border-radius: 10rpx;
+  padding: 5rpx;
+}
+.spc-title .reader{
+  display: flex;
+  justify-content: center;
+}
+.reader >view{
+  margin-right: 10rpx;
+}
+
+.favor{
+  /* border: 1rpx solid red; */
+  /* display: flex; */
+  width: 50rpx;
+}
+.favor .gaotan{
+  color: red;
+}
+.favor .follow{
+  margin-top: 5rpx;
+  margin-left:5rpx;
+  width:30rpx;
+  height:30rpx;
+}
+
+.name >input{
+  border: 1rpx solid #e38a91;
+  height: 50rpx;
+  border-radius: 10rpx;
+  background-color: #d1c0a5;
+}
+.name .n1{
+  width: 80rpx;
+}
+.name .n3{
+  width: 320rpx;
+}
+.name .n2{
+  text-align: center;
+  font-size: 24rpx;
+}
+.name .button{
+  width: 100rpx;
+  height: 52rpx;
+  padding: 0;
+  margin: 0;
+  border-radius: 10rpx;
+  text-align: center;
+  line-height: 50rpx;
+  font-size: 24rpx;
+  background-color: #81d8d0;
+  border: 2rpx solid #d1c0a5;
+}
+.tri{
+  height: 80rpx;
+}
+.tri > image{
+  width: 40rpx;
+  height: 40rpx;
+  margin-top: 20rpx;
+}
+.chan-group .n2{
+  justify-content: start;
+  flex-wrap: wrap;
+  /* border: 1rpx solid red; */
+}
+.name2 .act-unit{
+  /* background-color: #e38a91; */
+  border-bottom: #e38a91 1rpx dashed;
+  height: 30rpx;
+  padding: 10rpx;
+  border-radius: 5rpx;
+  margin: 0 15rpx 15rpx 0;
+}
+.name2 .act-unit2{
+  margin-right: 30rpx;
+  margin-bottom: 20rpx;
+  /* border: 1rpx solid red; */
+}
+.act-unit2 >image{
+  width: 90rpx;
+  height: 90rpx;
+  /* border: 1rpx solid red; */
+  border-radius: 20rpx;
+}
+.act-unit2 >view{
+  text-align: center;
+  /* border: 1rpx solid red; */
+}
+.act-unit3{
+  width: 120rpx;
+}
+.act-unit3 > image{
+  margin-left: 20rpx;
+}
+.hobbyGroup{
+  /* border: 1rpx solid red; */
+  display: flex;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+}
+.hobbyGroup .hobby{
+  /* border: 1rpx solid red; */
+  margin: 10rpx 15rpx;
+}
+.hobby > image{
+  width:90rpx;
+  height:90rpx
+}
+.hobby > view{
+  text-align: center;
+}
+
+.wel-group .head{
+  align-items: center;
+  /* height: 300rpx; */
+  justify-content: center;
+  padding:0rpx 10rpx;
+  font-size:32rpx;
+  font-family: '汉仪雪君繁体';
+  /* color: white; */  
+  background-color: #f3efec;
+  /* border: green solid 1rpx; */
+
+}
+.head .h1{
+  display: flex;
+  justify-content: center;
+  padding:10rpx 20rpx 10rpx 20rpx;
+  font-size: 48rpx;
+}
+.h1 > input{
+  border: 1rpx #e38a91 solid;
+  background: #d1c0a5;
+  width: 65rpx;
+  height: 50rpx;
+  border-radius: 10rpx;
+  margin: 10rpx;
+}
+
+.h1 > image{
+  width: 60rpx;
+  height: 60rpx;
+  margin: 10rpx;
+}
+.head .h2{
+  display: flex;
+  justify-content: center;
+  padding:10rpx 20rpx;
+  font-size:32rpx;
+}
+.head .h3{
+  display: flex;
+  justify-content: center;
+  padding:10rpx 20rpx;
+  font-size: 36rpx;
+  /* border: 1rpx solid red; */
+  text-align: center;
+}
+.h3 > image{
+  height: 50rpx;
+  width: 50rpx;
+}
+.h3>text{
+  /* border: 1rpx solid green; */
+  margin-right: 10rpx;
+}
+.login {
+  background-color: #f3efec;
+  padding: 40rpx;
+}
+.login .icon{
+  height: 200rpx;
+  width: 200rpx;
+  margin: auto;
+  padding: 0;
+  background-color: #f3efec;
+}
+button::after{
+  border: none;
+  /* background-color: #f3efec; */
+}
+.icon >image{
+  border: none;
+  height: 200rpx;
+  width: 200rpx;
+  border-radius: 40rpx;
+}
+.login .txt{
+  /* border: 1rpx solid red; */
+  line-height: 60rpx;
+  text-align: center;
+  margin: auto;
+}
+.login > button{
+  margin-top: 20rpx;
+}
+.login .item{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20rpx;
+  border-bottom: 1rpx solid #222;
+  height: 70rpx;
+}
+.item > button{
+  margin: 0;
+  background: none;
+  height: auto;
+  line-height: 1;
+}
+.item > button > image{
+  width: 70rpx;
+  height: 70rpx;
+  border-radius: 50%;
+}
+.item > input{
+  background-color: whitesmoke;
+  width: 200rpx;
+}
+.item .name{
+  
+  text-align: right;
+}
+.item .name-ph{
+  text-align: right;
+}
+.wel-group .wel-tit{
+  text-align: right;
+}
+/* .wel-group .wel-pic{
+  width: 100%;
+  height: 100%;
+} */
+.wel-group .wel-tim{
+  font-size: 30rpx;
+  text-align: center;
+}
+.wel-pic .swiperitem{
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+}
+.swiperitem .pic{
+  width: 100%;
+  height: 100%;
+}

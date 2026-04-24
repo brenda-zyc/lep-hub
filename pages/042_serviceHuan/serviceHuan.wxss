@@ -1,0 +1,124 @@
+.container{
+  border: darkred 1rpx solid;
+}
+.title{
+  border: darkred 1rpx solid;
+}
+.info-group{
+  border: darkred 1rpx solid;
+  display: flex;
+  justify-content: flex-start;
+}
+.info-group .info-le{
+  border: darkred 1rpx solid;
+}
+.info-le > image{
+  height: 100rpx;
+  width: 100rpx;
+  border: goldenrod dashed 5rpx;
+  border-radius: 40rpx;
+}
+.info-group .info-ri{
+  border: darkred 1rpx solid;
+}
+.sche-group{
+  /* border: darkred 1rpx solid; */
+  margin: 20rpx 0;
+}
+.sche-group .selectDate{
+  display: flex;
+  justify-content: space-around;
+  border: darkred 1rpx solid;
+  box-sizing: border-box;
+}
+.sche-group .week{
+  display: flex;
+  justify-content: flex-start;
+  text-align: center;
+  border: green 1rpx solid;
+  box-sizing: border-box;
+}
+.single-day-s{
+  width:80rpx;
+  height:50rpx;
+  line-height:50rpx;
+  border: blueviolet 1rpx solid;
+  box-sizing: border-box;
+}
+.sche-group .date{
+  border: 1rpx solid green;
+  box-sizing: border-box;
+  width: 560rpx;
+  display: flex;
+  justify-content: start;
+  flex-wrap: wrap;
+  text-align: center;
+}
+.today{
+  background-color: burlywood;
+}
+.normal{
+  border: chocolate 1rpx solid;
+  box-sizing: border-box;
+  width: 80rpx;
+  height: 50rpx;
+  line-height: 50rpx;
+}
+.item-group{
+  border: darkred 1rpx solid;
+  width: 600rpx;
+}
+.item-group .first-line{
+  font-size: 36rpx;
+  font-weight: 900;
+  text-align: center;
+  border-bottom: hotpink double 1rpx;
+}
+.item-group .item-single{
+  border: darkred 1rpx solid;
+}
+.item-list{
+  border: darkred 1rpx solid;
+}
+.item-single{
+  border: darkred 1rpx solid;
+  display: flex;
+  justify-content: flex-start;
+  padding: 10rpx;
+}
+.first-column{
+  border: darkred 1rpx solid;
+  border-radius: 10rpx;
+  height: 60rpx;
+  line-height: 60rpx;
+  text-align: center;
+  background-color: hotpink;
+}
+.other-column{
+  border: darkred 1rpx solid;
+  text-align: center;
+}
+.fc1{
+  border: darkred 1rpx solid;
+  width: 150rpx;
+}
+.wd1{
+  margin-left: 20rpx;
+  width: 60rpx;
+}
+.wd2{
+  margin-left: 20rpx;
+  width: 150rpx;
+}
+.input-group{
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.input-group > input{
+  margin-top: 20rpx;
+  border: darkred 1rpx solid;
+  border-radius: 10rpx;
+  height: 60rpx;
+  margin-right: 20rpx;
+}

@@ -1,0 +1,64 @@
+<view class="main">
+  <!-- 标题部分 -->
+  <view class="title-group">
+    <view style="margin: 50rpx 0;">逸勋&雪菱 婚礼答题抽奖</view>
+    <view wx:if="{{crtPage!=0&&crtPage<allTest.length}}">第{{crtPage}}题</view>
+    <view wx:if="{{crtPage==allTest.length}}">测试结果</view>
+  </view>
+
+  <!-- 做题之选择照片 -->
+  <view class="answer-group" wx:if="{{crtPage<allTest.length}}">
+    <view class="photo-array">
+      <image class="both {{photono==0?'img-if':'img-not'}}" bindtap="choosePhoto" src="{{allTest[crtPage][0]}}" data-photono="0"/>
+      <image class="both {{photono==1?'img-if':'img-not'}}" bindtap="choosePhoto" src="{{allTest[crtPage][1]}}" data-photono="1"/>
+    </view>
+    <view class="qst-des">{{allTest[crtPage][3]}}</view>
+    <view wx:if="{{crtOrNot!=null&&crtPage!=0}}">
+      <view class="qst-des" style="color: red;" wx:if="{{crtOrNot[crtPage]==1}}">回答正确！</view>
+    <view class="qst-des" style="color: red;" wx:if="{{crtOrNot[crtPage]==0}}">回答错误</view>
+    </view>
+
+  </view>
+
+  <!-- 核对答案 -->
+  <view class="final-group" wx:if="{{crtPage==allTest.length}}">
+    <view class="qst-des">您答对了{{x}}题</view>
+    <view class="qst-des">正确答案如下</view>
+    <view wx:for="{{allTest}}" wx:key="id" wx:for-index="idd" wx:if="{{idd!=0}}">
+      <view class="photo-array">
+        <image class="real-ans {{item[2]==0?'img-if':'img-not'}}" src="{{item[0]}}" data-no="0"/>
+        <image class="real-ans {{item[2]==1?'img-if':'img-not'}}" src="{{item[1]}}" data-no="1"/>
+        <view class="show-result" wx:if="{{crtOrNot[idd]==item[2]}}" style="color: blue;">回答正确</view>
+        <view class="show-result" wx:if="{{crtOrNot[idd]!=item[2]}}" style="color: red;">回答错误</view>
+        
+      </view>
+    </view>
+  </view>
+
+  <!-- 提交并且上传答案 -->
+  <view class="button-group" wx:if="{{crtPage!=0&&crtPage<allTest.length}}">
+    <button bindtap="answerSubmit">提交答案</button>
+  </view>
+
+  <!-- 刷新题目查看结果等 -->
+  <view class="button-group">
+    <button bindtap="refreshQ" wx:if="{{crtPage==0}}">开始答题</button>
+    <button bindtap="refreshQ" wx:if="{{crtPage<allTest.length-1&&crtPage>0}}">刷新题目</button>
+    <button bindtap="refreshQ" wx:if="{{crtPage==allTest.length-1}}">查看结果</button>
+  </view>
+
+  <!-- 管理员权限：进入下一题 -->
+  <view class="button-group" wx:if="{{adminOpenid==openid&&crtPage<allTest.length}}">
+    <button bindtap="nextTest">下一题</button>
+  </view>
+
+  <!-- 管理员权限：题目归零重启 -->
+  <view class="button-group" wx:if="{{adminOpenid==openid}}">
+    <button bindtap="allToZero">归零</button>
+  </view>
+
+  <!-- 管理员权限：计算本页正确率 -->
+  <view class="button-group" wx:if="{{adminOpenid==openid&&crtPage!=0&&crtPage!=allTest.length}}">
+    <button bindtap="calculate">有{{man}}人答对</button>
+  </view>  
+</view>

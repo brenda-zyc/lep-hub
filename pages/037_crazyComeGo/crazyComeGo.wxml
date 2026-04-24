@@ -1,0 +1,72 @@
+<view>
+  <view wx:if="{{step==0}}">
+    <view class="welcome h1">Welcome to Crazy Come Go 0131</view>
+    <view class="option-group">
+      <view class="option left-side">
+        <view class="welcome h2">请选择词条类型</view>
+        <checkbox-group class="minute-group" bindchange="chooseCate2">
+          <checkbox wx:for="{{basicInfo.subCate}}" wx:key="id"  value="{{item}}">{{item}}</checkbox>
+        </checkbox-group>
+      </view>
+      <view class="option right-side">
+        <view class="welcome h2">请选择游戏时长</view>
+        <view class="minute-group">
+          <view class="minute" bindtap="wordPlus1" data-drt="60">1分钟</view>
+          <view class="minute" bindtap="wordPlus1" data-drt="120">2分钟</view>
+          <view class="minute" bindtap="wordPlus1" data-drt="180">3分钟</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="minute-group">
+      <view class="minute m2" bindtap="showAdd" data-chs="aw">添加词条</view>
+      <view class="minute m2" bindtap="showAdd" data-chs="sw">查看词条</view>
+    </view>
+    <view class="add-word" wx:if="{{showItem.addWord%2==1}}">
+      <input class="input-word" placeholder="请填写词条" value="{{itemName}}" placeholder-class="input-word-ph" bindinput="itemInput"></input>
+      <picker class="word-submit" range="{{basicInfo.subCate}}" bindchange="chooseCate" data-todo="submit">{{sltCate}}</picker>
+      <view class="word-submit" bindtap="itemSubmit">提交</view>
+    </view>
+    <!-- 显示所有词汇 -->
+    <view class="all-word-group" wx:if="{{showItem.showWord%2==1}}">
+      <view class="word-title">总题数{{ttl}}</view>
+      <view class="word-title" bindtap="indexIt">点我排序</view>
+      <picker class="word-title" range="{{basicInfo.subCate}}" bindchange="chooseCate" data-todo="check">{{sltCate}}</picker>
+      <input class="word-title" placeholder="输入关键字" placeholder-class="word-ph" bindinput="searchIt"></input>
+    </view>
+    <view class="all-word-group" wx:if="{{showItem.showWord%2==1}}">
+      <view class="all-word" wx:for="{{allWord}}" wx:key="id" wx:for-index="idx">
+        <view class="single-word" bindlongpress="wordDelete" data-idx="{{idx}}">{{item.name}}</view>
+      </view> 
+      <view class="more" wx:if="{{showItem.showMore==1}}" bindtap="showMore">点我加载更多</view>
+    </view>
+
+    <view style="text-align: center;">
+      <text style="font-size: 12rpx;margin-top: 50rpx;">当前版本：V1.0 / 最新版本：{{basicInfo.version}}</text>
+      <text wx:if="{{basicInfo.version!='V1.0'}}" style="font-size: 12rpx;margin-top: 10rpx;color: red;">您当前不是最新版本，请从内存中彻底清除小程序，然后重新进入</text>
+    </view>
+  </view>
+  <view wx:if="{{step==1}}">
+    <view class="this-word">{{thisWord}}</view>
+    <view class="that-word">{{timeLeft}}</view>
+    <view class="judge-group">
+      <view class="judge tru" bindtap="judgeIt" data-jdg="true">
+      </view>
+      <view class="judge fal" bindtap="judgeIt" data-jdg="false">
+      </view>
+    </view>
+  </view>
+  <view wx:if="{{step==2}}">
+    <view class="this-word"> 时间到!</view>
+  </view>
+  <view wx:if="{{step==3}}">
+    <view class="this-word">您答对了{{myRst[0]}}题</view>
+    <view class="that-word minus" bindtap="wordMinus">重开一局</view>
+    <view class="all-word-group" style="margin-top: 350rpx;">
+      <view class="all-word" wx:for="{{mychs}}" wx:key="id" wx:for-index="idx">
+        <view class="single-word">{{item}}</view>
+      </view>
+    </view>
+  </view>
+  <view></view>
+</view>

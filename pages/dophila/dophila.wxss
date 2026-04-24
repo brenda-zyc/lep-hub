@@ -1,0 +1,85 @@
+.whole{
+  margin: auto;
+}
+.whole .month-group{
+  border: 1rpx solid red;
+  margin: 20rpx 0;
+}
+.month-group .first-row{
+  display: flex;
+  justify-content: space-between;
+  margin: 20rpx;
+  font-size: 36rpx;
+}
+.first-row > image{
+  height: 40rpx;
+  width: 40rpx;
+}
+.first-row >view{
+  width: 600rpx;
+  text-align: center;
+  font-family: Microsoft Yahei;
+}
+.month-group .second-row{
+  margin: 20rpx auto;
+}
+.second-row > view{
+  margin: 20rpx auto;
+  text-align: center;
+}
+.month-group .third-row{
+  border-radius: 10rpx;
+  margin: auto;
+  display: flex;
+  justify-content: center;
+}
+.third-row > view{
+  margin: 0 20rpx;
+}
+.third-row >image{
+  height: 40rpx;
+  width: 6rpx;
+}
+.week-group{
+  margin: 20rpx;
+  white-space: nowrap;
+}
+.week-group .this-week{
+  display: inline-block;
+  width: 660rpx;
+  height: 1000rpx;
+  border: 1rpx solid red;
+  margin-right: 20rpx;
+  padding: 20rpx;
+  border-radius: 20rpx;
+}
+.this-week .week-title{
+  display: flex;
+  justify-content: center;
+}
+.week-title > view{
+  font-size: 24rpx;
+  margin: 10rpx;
+}
+.score-group{
+  display: flex;
+  justify-content: space-between;
+}
+.score-group .day-score{
+  display: flex;
+  justify-content: space-between;
+}
+.day-score .item-list > view{
+  border: 1rpx solid burlywood;
+  width: 80rpx;
+  text-align: center;
+  font-size: 24rpx;
+  height: 40rpx;
+}
+.day-score .score-array > view{
+  border: 1rpx solid burlywood;
+  width: 50rpx;
+  height: 40rpx;
+  text-align: center;
+  font-size: 24rpx;
+}

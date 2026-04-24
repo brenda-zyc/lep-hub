@@ -1,0 +1,88 @@
+.title{
+  font-size: 48rpx;
+  margin-bottom: 40rpx;
+}
+
+.greet{
+  margin: 20rpx;
+  font-size: 30rpx;
+  margin-bottom: 40rpx;
+}
+.range-group{
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  width: 500rpx;
+  /* border: solid 1rpx red;  */
+}
+.range-group .range{
+  border: brown dashed 1rpx;
+  background-color: burlywood;
+  border-radius: 10rpx;
+  width: 120rpx;
+  height: 50rpx;
+  line-height: 50rpx;
+  font-size: 24rpx;
+  margin: 10rpx;
+  text-align: center;
+}
+.qst-group{
+  /* border: solid 1rpx red; */
+  width: 600rpx;
+  margin: 30rpx auto;
+}
+.qst-name{
+  /* border: solid 1rpx red; */
+  margin-bottom: 20rpx;
+}
+.single-qst{
+  /* border: solid 1rpx blue; */
+  padding-left: 20rpx;
+  margin: 30rpx auto;
+}
+.single-name{
+  /* border: solid 1rpx green; */
+  font-size: 30rpx;
+}
+.single-answ{
+  /* border: solid 1rpx green; */
+  font-size: 24rpx;
+  margin-left: 20rpx;
+}
+.answ-cont{
+  /* width: 100%; */
+  margin: 10rpx auto;
+  display: flex;
+  justify-content: flex-start;
+  /* border: solid 1rpx green; */
+}
+radio .wx-radio-input, checkbox .wx-checkbox-input{
+  flex: none;
+}
+.company-info{
+  display: flex;
+  justify-content: center;
+}
+.comp-sub-info{
+  padding: 20rpx;
+  margin: 20rpx;
+  border: 1rpx dotted darkgoldenrod;
+  border-radius: 10rpx;
+  font-size: 24rpx;
+}
+.answ-submit{
+  width: 200rpx;
+  height: 80rpx;
+  font-size: 30rpx;
+}
+.real-name{
+  height: 40rpx;
+  width: 200rpx;
+  margin: 20rpx auto;
+  border: 1rpx solid goldenrod;
+  border-radius: 10rpx;
+}
+.real-name-ph{
+  text-align: center;
+  font-size: 24rpx;
+}

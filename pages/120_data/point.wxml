@@ -1,0 +1,10 @@
+<view class="no1-circle" bind:tap="expandit">
+  <view class="no2-circle" wx:for="{{mbList2}}" wx:key="id" wx:for-index="nm">
+    <view class="no3-circle-up">{{nm}}，金币{{mbList3[nm].punto}}枚，服务{{mbList3[nm].volta}}次</view>
+    <view class="no3-circle-dn" wx:if="{{expand}}">
+      <view class="no4-circle" wx:for="{{item}}" wx:for-item="xiangmu" wx:key="id" wx:for-index="kemu">{{kemu}}：{{xiangmu.volta}}次({{xiangmu.punto}}枚/次)</view>
+    </view>
+  </view>
+</view>
+
+

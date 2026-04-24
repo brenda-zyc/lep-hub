@@ -1,0 +1,29 @@
+.title{
+  text-align: center;
+  font-size: 48rpx;
+  margin: 40rpx;
+  font-weight: bolder;
+}
+.product-group{
+  display: flex;
+  justify-content: flex-start;
+  margin: 40rpx;
+  flex-wrap: wrap;
+}
+.product-group .product{
+  width: 160rpx;
+  height: 220rpx;
+  padding: 20rpx;
+  border-radius: 20rpx;
+  border: darkblue dashed 1rpx;
+  margin: 0 10rpx 10rpx 0;
+}
+.product > image{
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 40rpx;
+}
+.product > view{
+  font-size: 24rpx;
+  text-align: center;
+}

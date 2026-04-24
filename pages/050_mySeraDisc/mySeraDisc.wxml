@@ -1,0 +1,174 @@
+<view class="main">
+  <!-- 登录按钮 -->
+  <view class="login" wx:if="{{!userInfo&&!chsStatus}}"> 
+    <!-- <button class="icon" open-type="getUserInfo" bindgetuserinfo="showme" wx:if="{{!userInfo}}"> 2021-04-13前版本 -->
+    <button class="icon" bindtap="showme">    
+      <image src="/img/user.png"></image>
+    </button>
+    <view class="txt">点击登录</view>
+  </view>
+  <view class="login" wx:if="{{!userInfo&&chsStatus}}">
+    <form bindsubmit='submitUIJan23'>
+      <view class="item">
+        <text>请点击选择头像</text>
+        <button open-type="chooseAvatar" bindchooseavatar='cma'>
+          <image src="{{av}}"></image>
+        </button>
+      </view>
+      <view class="item">
+        <text>请点击选择昵称</text>
+        <input type="nickname" class="name" type="nickname" placeholder="或输入新昵称" placeholder-class="name-ph" bindinput="cmn" name='nickName'/>
+      </view>
+      <view style="margin: 20rpx 10rpx;">如选填新昵称，限8字符，1汉字=2字符</view>
+      <button class="btn" type="primary" form-type="submit">提交头像与昵称</button>
+    </form>
+  </view>
+  <view class="login" wx:if="{{userInfo}}">
+    <button class="icon" bindtap="itsme" disabled="{{ifPressed}}">
+      <image src="{{userInfo.avatarUrl}}"></image>
+    </button>
+    <view class="txt">{{userInfo.nickName}}</view>
+    <view class="txt" style="font-size:24rpx;line-height:30rpx;">[{{userInfo.rank}}]</view>
+  </view> 
+
+  <!-- 会员须知 -->
+  <view class="func">
+    <view class="func-title" bindtap="plusone" data-idx="0">
+      <view>会员须知</view>
+      <view>
+        <image src="/img/right.png" wx:if="{{cnt[0]%2==0}}"></image>
+        <image src="/img/down.png" wx:if="{{cnt[0]%2!=0}}"></image>
+      </view>   
+    </view>
+    <view class="func-content" wx:if="{{cnt[0]%2!=0}}">
+      <view style="font-size:24rpx;padding-left:20rpx;">
+        本页面尚未完善，具体规则请咨询现场志愿人员
+      </view>
+      
+    </view>
+  </view>
+
+  <!-- 关于夜话 -->
+  <view class="func">
+    <view class="func-title" bindtap="plusone" data-idx="1">
+      <view>关于夜话</view>
+      <view>
+        <image src="/img/right.png" wx:if="{{cnt[1]%2==0}}"></image>
+        <image src="/img/down.png" wx:if="{{cnt[1]%2!=0}}"></image>
+      </view>    
+    </view>
+    <view class="func-content" wx:if="{{cnt[1]%2!=0}}">
+      <image src="{{introPhoto[3]}}" style="height:800rpx; border:none;"></image>
+      <image src="{{introPhoto[1]}}" style="height:506rpx;" wx:if="{{cnt[1]%2!=0}}"></image>
+      <image src="{{introPhoto[2]}}" style="height:298rpx;" wx:if="{{cnt[1]%2!=0}}"></image>
+    </view>
+  </view>
+
+  <!-- 我要留言 -->
+  <view class="func"> 
+    <view class="func-title"  bindtap="plusone" data-idx="2">
+      <view>我要留言</view>
+      <view>
+        <image src="/img/right.png" wx:if="{{cnt[2]%2==0}}"></image>
+        <image src="/img/down.png" wx:if="{{cnt[2]%2!=0}}"></image>
+      </view>
+    </view>
+    <view class="certify-group" wx:if="{{cnt[2]%2!=0}}">
+      <view class="input-group">
+        <input class="input-name" placeholder="请写下你想说的话" value="{{name}}"  bindinput="inputEvent" placeholder-class="input-namePH"></input>
+        <button bindtap="msgSubmit" form-type="reset" disabled="{{!userInfo}}">提交</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 大事年表 -->
+  <view class="func">
+    <view class="func-title" bindtap="plusone" data-idx="3">
+      <view>大事年表</view>
+      <view>
+        <image src="/img/right.png" wx:if="{{cnt[3]%2==0}}"></image>
+        <image src="/img/down.png" wx:if="{{cnt[3]%2!=0}}"></image>
+      </view>    
+    </view>
+    <view class="func-content" wx:if="{{cnt[3]%2!=0}}">
+      <view class="bigEvent" wx:for="{{history}}" wx:key="id" wx:for-index="idx">
+        <view class="bb1 even" style="background-image:url({{bigEvent[2]}}); height:130rpx;" wx:if="{{idx==0}}">
+          <view class="event-even">
+            <view class="title">{{item[0]}}</view>
+            <view class="content">{{item[1]}}</view>
+          </view>
+        </view>
+        <view class="bb1 even" style="background-image:url({{bigEvent[0]}});" wx:if="{{idx%2==0&&idx!=0}}">
+          <view class="event-even">
+            <view class="title">{{item[0]}}</view>
+            <view class="content">{{item[1]}}</view>
+          </view>
+        </view>  
+        <view class="bb1 odd" style="background-image:url({{bigEvent[1]}});" wx:if="{{idx%2==1}}">
+          <view class="event-odd">
+            <view class="title">{{item[0]}}</view>
+            <view class="content">{{item[1]}}</view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 人员管理 -->
+  <!-- <view class="func" wx:if="{{userInfo.rank=='国之干吏'}}">
+    <navigator class="func-title" url="/pages/051_approve/approve">
+      <view>人员管理</view>
+      <view class="newMsg" wx:if="{{newMsg==true}}">（您有新消息）</view>
+      <view>
+        <image src="/img/right.png"></image>
+      </view>    
+    </navigator>
+  </view> -->
+
+  <!-- 人员管理2 -->
+  <view class="func" wx:if="{{userInfo.rank=='国之干吏'}}">
+    <navigator class="func-title" url="/pages/051_approveNew/approve">
+      <view>人员管理</view>
+      <view class="newMsg" wx:if="{{newOne}}">（新成员加入x{{qtt}}）</view>
+      <view>
+        <image src="/img/right.png"></image>
+      </view>    
+    </navigator>
+  </view>
+
+  <!-- 个人页面 -->
+  <!-- <view class="func" wx:if="{{userInfo}}">
+    <view class="func-title" bindtap="itsme">
+      <view>个人页面</view>
+      <view class="newMsg">（您的出题被选中了）</view>
+      <view>
+        <image src="/img/right.png"></image>
+      </view>    
+    </view>
+  </view> -->
+
+  <!-- 考试页面 -->
+  <view class="func">
+    <navigator class="func-title" url="/pages/060_contest/contest">
+      <view>飞利浦照明经销商季度测试入口</view>
+      <view>
+        <image src="/img/right.png"></image>
+      </view>    
+    </navigator>
+  </view>
+
+  <!-- 能力指数 -->
+  <!-- <view class="func" wx:if="{{userInfo}}">
+    <view class="func-title" bindtap="myAbility">
+      <view>能力指数</view>
+      <view>
+        <image src="/img/right.png"></image>
+      </view>    
+    </view>
+  </view> -->
+
+  <!-- 退出登录 -->
+  <button bindtap="quitLogin" wx:if="{{userInfo}}">退出登录</button>
+</view>
+
+<!-- <button bindtap="akotest">all kinds of test</button> -->

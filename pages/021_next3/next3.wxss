@@ -1,0 +1,551 @@
+.apply-group{
+  background-color: #f3efec;
+}
+.apply-group .head{
+  align-items: center;
+  height: 300rpx;
+  justify-content: center;
+  padding:10rpx 20rpx;
+  font-size:32rpx;
+  font-family: '汉仪雪君繁体';
+  color: white;
+}
+.head .h1{
+  display: flex;
+  justify-content: center;
+  padding:40rpx 20rpx 10rpx 20rpx;
+  font-size: 48rpx;
+}
+.h1 > input{
+  border: 1rpx #e38a91 solid;
+  background: #d1c0a5;
+  width: 65rpx;
+  height: 50rpx;
+  border-radius: 10rpx;
+  margin: 10rpx;
+}
+
+.h1 > image{
+  width: 60rpx;
+  height: 60rpx;
+  margin: 10rpx;
+}
+.head .h2{
+  display: flex;
+  justify-content: center;
+  padding:10rpx 20rpx;
+  font-size:32rpx;
+}
+.head .h3{
+  display: flex;
+  justify-content: center;
+  padding:10rpx 20rpx;
+  font-size: 48rpx;
+}
+.head > image{
+  display: block;
+  margin: auto;
+  margin-top: 20rpx;
+  height: 30rpx;
+  width: 30rpx;
+}
+.apply-group .func-unit{
+  margin:20rpx;
+  padding-top: 20rpx;
+  padding-bottom: 20rpx;
+  border-bottom: 4rpx dotted #81d8d0;
+}
+.func-unit .sub-title-group{
+  display: flex;
+  justify-content: space-between;
+}
+.sub-title-group .sub-title{
+  font-size:36rpx;
+  border-left: 20rpx solid #81d8d0;
+  padding-left: 10rpx;
+}
+.sub-title-group .applyForIt{
+  border-radius: 10rpx;
+  /* padding: 5rpx 20rpx; */
+  padding: 0 20rpx;
+  margin: 0rpx;
+  font-size: 24rpx;
+  line-height: 58rpx;
+  height: 58rpx;
+}
+.afia{
+  background-color: #d1a5b4;
+}
+.afib{
+  background-color: #81d8d0;
+}
+.join-group{
+  display: flex;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  padding: 20rpx 0 0 20rpx;
+}
+.join-group .joiner{
+  /* border: 1rpx solid red; */
+  width: 80rpx;
+  height: 120rpx;
+  margin-right: 8rpx;
+}
+.joiner > image{
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 30rpx;
+}
+.joiner > view{
+  text-align: center;
+  font-size: 16rpx;
+  line-height: 20rpx;
+}
+.input-group{
+  display: flex;
+  justify-content: flex-start;
+  margin: 0 10rpx;
+}
+
+.input-group .input1{
+  width:600rpx;
+  border: 1rpx solid #e38a91;
+  border-radius: 10rpx;
+  margin: 10rpx;
+  height: 40rpx;
+  background-color: #ddd;
+  font-size: 24rpx;
+  text-align: center;
+  line-height: 40rpx;
+}
+
+.ph-input{
+  font-size: 24rpx;
+  text-align: center;
+}
+.sub-but{
+  font-size: 24rpx;
+  height: 50rpx;
+  width: 100rpx;
+  margin: 10rpx;
+  padding: 0;
+  line-height: 50rpx;
+  background-color: #81d8d0
+}
+.sub-title-group .expand{
+  width: 50rpx;
+  height: 50rpx;
+}
+.expand > image{
+  width: 100%;
+  height: 100%;
+}
+.func-unit .nav{
+  color: #e38a91
+}
+
+.func-unit .instru{
+  font-size:24rpx;
+  display: flex;
+  justify-content: flex-start;
+  margin-top: 10rpx;
+  line-height: 40rpx;
+  padding: 0 20rpx;
+}
+.instru > input{
+  width: 300rpx;
+  border: 1rpx solid #e38a91;
+  background-color: #ddd;
+  border-radius: 10rpx;
+  height: 40rpx;
+  margin: 0 40rpx;
+}
+.instru > button{
+  background-color: #81d8d0;
+  border-radius: 10rpx;
+  padding: 0;
+  margin: 0;
+  font-size: 24rpx;
+  line-height: 42rpx;
+  height: 42rpx;
+  width: 80rpx;
+}
+.instru > image{
+  width: 30rpx;
+  height: 30rpx;
+  border-radius: 5rpx;
+  margin:8rpx 40rpx;
+}
+.func-unit .roles{
+  margin: 20rpx 0;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  font-size:30rpx;
+  justify-content: flex-start;
+}
+.roles .module-set{
+  width: 110rpx;
+  height: 60rpx;
+  margin-right: 20rpx;
+  margin-bottom: 20rpx;
+  text-align: center;
+  line-height: 60rpx;
+  font-size: 24rpx;
+  border-radius: 10rpx;
+}
+.roles .msa{
+  background-color: #d1c0a5;
+}
+.roles .msb{
+  background-color: #ddd;
+}
+.roles .instruP{
+  height: 150rpx;
+  margin-right: 20rpx;
+}
+.instruP .up{
+  background-color: #d1c0a5;
+  border-radius: 5rpx;
+  width: 220rpx;
+  height: 60rpx;
+  font-size: 24rpx;
+  line-height: 60rpx;
+  text-align: center;
+}
+.instruP .down{
+  width: 220rpx;
+  height: 60rpx;
+  line-height: 60rpx;
+  text-align: center;
+  border-bottom: #d1c0a5 dashed 1rpx;
+  display: flex;
+  align-items: center;
+}
+
+.down .down-main{
+  font-size: 20rpx;
+  width: 90%;
+  height: 60rpx;
+} 
+.down .down-del{
+  width: 30rpx;
+  height: 30rpx;
+  padding: 0;
+  display: flex;
+  align-items: center;
+}
+.down-del > button{
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  margin: 0;
+  text-align: center;
+  line-height: 30rpx;
+}
+button > image{
+  width: 100%;
+  height: 100%;
+}
+.func-unit .applied{
+  font-size: 24rpx;
+  display: flex;
+  justify-content: space-between; 
+  border-bottom: 1rpx dashed #d1c0a5;
+  margin: 20rpx 20rpx 10rpx 20rpx;
+  padding: 10rpx 10rpx 5rpx 10rpx;
+}
+.func-unit .applied-more{
+  background-color: #ddd;
+}
+.func-unit .exp{
+  color: #e38a91;
+}
+
+.applied .c1{
+  width: 150rpx;
+  display: flex;
+  justify-content: flex-start;
+}
+.c1 .del-but{
+  margin: 0;
+  padding: 0;
+  width: 30rpx;
+  height: 30rpx;
+  line-height: 30rpx;
+  margin-right: 10rpx;
+}
+.del-but> image{
+  height: 30rpx;
+  width: 30rpx;
+}
+.applied .c2{
+  width: 320rpx;
+  /* border: 1rpx solid red; */
+  text-align: center;
+}
+.applied .c3{
+  width: 150rpx;
+  font-size: 20rpx;
+}
+.input-group{
+  display: flex;
+  justify-content: space-between;
+  margin-top: 20rpx;
+}
+.input-group .butt{
+  border-radius: 10rpx;
+  margin: 0 10rpx;
+  text-align: center;
+  width:20%;
+  background-color: #d1c0a5;
+  height:60rpx;
+  line-height: 60rpx;
+  font-size: 24rpx;
+  padding: 0;
+}
+.input-group .butt-img{
+  width: 50rpx;
+  height: 50rpx;
+}
+.input-group .refresh{
+  width: 30%;
+  height:60rpx;
+  line-height: 60rpx;
+  font-size: 24rpx;
+}
+.func-unit .vt-group{
+  display: flex;
+  justify-content: space-between;
+  padding: 20rpx;
+}
+.vt-group .vt-input{
+  width: 120rpx;
+  height: 60rpx;
+}
+.vt-input > input{
+  margin: 0 10rpx 0 0;
+  background-color: #ddd;
+  border: 1rpx solid #e38a91;
+  border-radius: 10rpx;
+  height: 60rpx;
+}
+.submit-group{
+  width: 400rpx;
+  display: flex;
+  justify-content: space-between;
+}
+.submit-group > button{
+  width:120rpx;
+  height:60rpx;
+  padding:0;
+  font-size:24rpx;
+  margin-right: 20rpx;
+}
+.winner-group{
+  display: flex;
+  justify-content: flex-start;
+  margin: 20rpx;
+  flex-wrap: wrap;
+}
+.winner{
+  width: 200rpx;
+  display: flex;
+  justify-content: space-between;
+  margin-right: 10rpx;
+  margin-bottom: 20rpx;
+  padding-right: 10rpx;
+}
+.win-num{
+  width: 140rpx;
+  height: 80rpx;
+  line-height: 80rpx;
+  border-radius: 10rpx;
+  background-color: #d1c0a5;
+  font-size: 24rpx;
+  text-align: center;
+}
+.win-cnt{
+  margin: 20rpx 0;
+  height: 40rpx;
+  line-height: 40rpx;
+  width: 40rpx;
+  border-radius: 15rpx;
+  background-color: #d1a5b4;
+  text-align: center;
+}
+.func-unit .candidate-group{
+  display: flex;
+  justify-content: space-between;
+}
+.candidate-speech{
+  width: 60%;
+}
+.candidate-debate{
+  width: 35%;
+}
+.candidate-speech .button-group{
+  /* border: 1rpx solid red; */
+  width: 100%;
+}
+.candidate-debate .button-group{
+  width: 100%;
+}
+.spc-button{
+  width: 100%;
+}
+.whoFollows-group{
+  /* border: 1rpx solid red; */
+  white-space: nowrap;
+}
+.whoFollows-group .whoFollows{
+  display: inline-block;
+  padding-right: 5rpx;
+}
+.list-producer{
+  height: 50rpx;
+  font-size: 24rpx;
+  background-color: #81d8d0;
+  line-height: 50rpx;
+  margin: 10rpx 0;
+}
+.no-function{
+  display: flex;
+  justify-content: space-between;
+}
+.button-group .spc-button{
+  margin: 10rpx 0;
+  background-color: #d1c0a5;
+  font-size: 24rpx;
+  height: 40rpx;
+  line-height: 40rpx;
+}
+.button-group .spc-score{
+  margin: 10rpx 0;
+  width: 40rpx;
+  font-size: 24rpx;
+  text-align: center;
+  height: 40rpx;
+  line-height: 40rpx;
+}
+
+.award-group .award{
+  display: flex;
+  justify-content: flex-start;
+  margin: 10rpx 0;
+}
+.award .pmlogo{
+  height: 60rpx;
+  width: 60rpx;
+}
+.pmlogo > image{
+  height: 20rpx;
+  width: 20rpx;
+  margin: 20rpx;
+}
+.award .pmicon{
+  height: 60rpx;
+  display: block;
+}
+.pmicon > image{
+  height: 60rpx;
+  width: 60rpx;
+  border-radius: 10rpx;
+}
+.award .pmname{
+  font-size: 24rpx;
+  height: 60rpx;
+  display: flex;
+  align-items: center;
+  width: 150rpx;
+  margin: 0 10rpx;
+}
+.award .pmnum{
+  width: 40rpx;
+  height:60rpx;
+  font-size: 30rpx;
+  line-height: 60rpx;
+}
+.award .pmreason{
+  width: 240rpx;
+  height: 60rpx;
+  font-size: 24rpx;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+}
+.award .pminput{
+  width: 240rpx;
+  height: 40rpx;
+  margin: 10rpx 0;
+  border: #e38a91 1rpx solid;
+  border-radius: 10rpx;
+}
+.pminput2{
+  padding: 0 10rpx;
+  font-size: 24rpx;
+  color: #666;
+}
+.award .pmconfirm{
+  width: 60rpx;
+  height: 40rpx;
+  line-height: 40rpx;
+  margin: 10rpx 10rpx;
+  padding: 0;
+  font-size: 24rpx;
+  background-color: #81d8d0;
+}
+.award .pmdelete{
+  height: 40rpx;
+  width: 40rpx;
+  margin: 10rpx;
+}
+.award-group .user-plus{
+  display: flex;
+  justify-content: space-between;
+  margin: 20rpx;
+}
+
+.user-plus > picker{
+  height: 50rpx;
+  font-size: 24rpx;
+  width: 300rpx;
+  margin: auto;
+  text-align: center;
+  border-radius: 10rpx;
+  border: 1rpx solid darkgoldenrod;
+  line-height: 50rpx;
+}
+.user-plus > view{
+  width: 100rpx;
+  border-radius: 10rpx;
+  height: 50rpx;
+  line-height: 50rpx;
+  text-align: center;
+  font-size: 24rpx;
+  background-color: #81d8d0;
+}
+.wel-group{
+  height: 300rpx;
+  /* border: 1rpx solid red; */
+}
+.wel-group .wel-tit{
+  text-align: right;
+}
+.wel-group .wel-pic{
+  width: 100%;
+  height: 100%;
+}
+.wel-group .wel-tim{
+  font-size: 30rpx;
+  text-align: center;
+}
+.wel-pic .swiperitem{
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+}
+.swiperitem .pic{
+  width: 100%;
+  height: 100%;
+}

@@ -1,0 +1,232 @@
+<view class='apply-group'>
+
+  <!-- 报名抬头 -->
+  <view class='head' style="background-image:url({{bkurl}});background-size:100%;">
+    <view class='h1'>围庐夜话第{{sd.h1}}话</view>
+    <text class='h2'>暨无尽可能第 {{sd.h2}} 期</text>
+    <text class='h3'>报名记录</text>
+  </view>
+  
+  <!-- 跳转链接 -->
+  <view class="func-unit">
+    <view class='sub-title-group'>
+      <text class='sub-title'>资料汇总</text>
+    </view>
+    <view class='roles'>   
+      <view class="memory" bindtap="showInfoPhoto">
+        <image src="/img/album1.png"></image>
+      </view>
+      <view class="memory" bindtap="showInfoConcl">
+        <image src="/img/note3.png"></image>
+      </view>
+    </view>
+  </view>
+
+  <!-- 注意事项 -->
+  <view class='func-unit'>
+    <view class='sub-title-group'>
+      <text class='sub-title'>注意事项</text>
+    </view>
+    <view class='instru'>● 日期：{{sd.date}}</view>
+    <view class='instru'>● {{sd.time}}</view>
+    <view class='instru'>● {{sd.site}}</view>
+    <view class='instru'>● 主题：{{sd.topic}}</view>
+    <view class='instru'>● 辩题：{{sd.debate}}</view>
+    <view class="instru">● 人数： {{sd.realList.length+sd['旁听人员'].length}}人</view>
+    <view class='instru'>● 时长：（ {{sd.allTime}} /180分钟）</view>
+  </view>
+
+  <!-- 开放模块 -->
+  <view class='func-unit'>
+    <view class='sub-title-group'>
+      <text class='sub-title'>开放模块</text>
+    </view>
+    <view class='roles'>
+      <view class='module-set {{item%2==0?"msb":"msa"}}' wx:for='{{sd.moduleSet}}' wx:key='id' wx:for-index="idx">{{idx}}</view>
+    </view>
+  </view>
+
+  <!-- 现有报名 -->
+  <view class='func-unit'>
+    <view class='sub-title-group'>
+      <text class='sub-title'>现有报名</text>
+    </view>
+    <text class='instru'>● 参与人员</text>
+    <view class="join-group">
+      <view class="joiner" wx:for="{{sd.realList}}" wx:key="id">
+        <image src="{{item.avatarUrl}}" bindtap="indiDes" data-openid="{{item._openid}}"></image>
+        <view>{{item.nickName}}</view>
+      </view>
+    </view>
+    <text class='instru'>● 旁听人员</text>
+    <view class="join-group">
+      <view class="joiner" wx:for="{{sd['旁听人员']}}" wx:key="id">
+        <image src="{{item.avatarUrl}}" bindtap="indiDes" data-openid="{{item._openid}}"></image>
+        <view>{{item.nickName}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 现场职位 -->
+  <view class='func-unit'>
+    <view class='sub-title-group'>
+      <text class='sub-title'>现场职位</text>
+    </view>
+    <text class='instru'>● 点击职位名查看手册</text>
+    <view class='roles'>
+      <view class='instruP'  wx:for='{{sd.roles}}' wx:key='id' wx:for-index="idx" wx:if="{{idx.length<3||(sd.realList.length+sd['旁听人员'].length)>16}}">
+        <navigator class='up' url='/pages/01a_intro/intro?name={{idx}}'>{{idx}}</navigator>
+        <view class='down'>
+          <view class="down-main">{{item[0]}}</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 自由演讲 -->
+  <view class='func-unit' wx:if="{{sd.moduleSet['自由']%2==1}}">
+    <view class='sub-title-group'>
+      <text class='sub-title'>自由演讲</text>
+    </view>
+    <text class='instru'>● 任意挑选演讲主题和形式，时长5分钟，上限6人。</text>
+    <view class='applied {{idx>=6?"applied-more":""}}' wx:for='{{sd["自由演讲"]}}' wx:key='id' wx:for-index="idx">
+      <view class='c1'>
+        <text>{{item[1]}}</text>
+      </view>
+      <view class='c2'>{{item[0]}}</view>
+      <view class='c3'>{{item[2]}}</view>
+    </view>
+  </view>
+
+  <!-- 演讲训练 -->
+  <view class='func-unit' wx:if="{{sd.moduleSet['演训']%2==1}}">
+    <view class='sub-title-group'>
+      <text class="sub-title">演讲训练（核心演讲）</text>
+    </view>
+    <text class='instru'>● 以针对练习克服缺点(三种模式)，时长5分钟，上限6人。</text>
+    <view class='applied {{idx>=6?"applied-more":""}}' wx:for='{{sd["演讲训练"]}}' wx:key='id' wx:for-index="idx">
+      <view class='c1'>
+        <text>{{item[1]}}</text>
+      </view>
+      <view class='c2'>{{item[0]}}</view>
+      <view class='c3'>{{item[2]}}</view>
+    </view>
+  </view>
+
+  <!-- 材料演讲 -->
+  <view class='func-unit' wx:if="{{sd.moduleSet['材料']%2==1}}">
+    <view class='sub-title-group'>
+      <text class='sub-title'>材料演讲</text>
+    </view>
+    <text class='instru'>● 用随机给出的材料临时准备后进行演讲，时长5分钟，上限3人</text>
+    <view view class='applied {{idx>=3?"applied-more":""}}' wx:for='{{sd["材料演讲"]}}' wx:key='id' wx:for-index="idx">
+      <view class='c1'>
+        <text>{{item[1]}}</text>
+      </view>
+      <view class='c2'>{{item[0]}}</view>
+      <view class='c3'>{{item[2]}}</view>
+    </view>
+  </view>
+
+  <!-- 选题演讲 -->
+  <view class='func-unit' wx:if="{{sd.moduleSet['选题']%2==1}}">
+    <view class='sub-title-group'>
+      <text class='sub-title'>选题演讲</text>
+    </view>
+    <text class='instru'>● 从别人给的想听清单里自选题目做演讲，时长5分钟，上限3人，请到活动栏的“选题列表”里查看可选题目</text>
+    <view class='applied {{idx>=3?"applied-more":""}}' wx:for='{{sd["选题演讲"]}}' wx:key='id' wx:for-index="idx">
+      <view class='c1'>
+        <text>{{item[1]}}</text>
+      </view>
+      <view class='c2'>{{item[0]}}</view>
+      <view class='c3'>{{item[2]}}</view>
+    </view>
+  </view>
+
+  <!-- 阔步高谈 -->
+  <view class='func-unit' wx:if="{{sd.moduleSet['高谈']%2==1}}">
+    <view class='sub-title-group'>
+      <text class='sub-title'>阔步高谈（核心演讲）</text>
+    </view>
+    <text class='instru'>● 自选内容和形式做不限时演讲，每3分钟接受听众评判，上限2人，演讲过程中请点赞或者点踩</text>
+    <view class='applied {{idx>=2?"applied-more":""}}' wx:for='{{sd["阔步高谈"]}}' wx:key='id' wx:for-index="idx">
+      <view class='c1'>
+        <text>{{item[1]}}</text>
+      </view>
+      <view class='c2'>{{item[0]}}</view>
+      <view class='c3'>{{item[2]}}</view>
+    </view>
+  </view>
+
+  <!-- 辩论 -->
+  <view class='func-unit' wx:if="{{sd.moduleSet['辩论']%2==1}}">
+    <view class='sub-title-group'>
+      <text class='sub-title'>辩论</text>
+    </view>
+    <text class='instru'>● 将口才与思辨能力投入实战，时长40分钟</text>
+    <text class='instru'>● 辩题：{{sd.debate}}</text>    
+    <view class='roles'>
+      <view class='instruP'  wx:for='{{sd.dbtRoles}}' wx:key='id' wx:for-index="idx">
+        <view class='up' wx:if="{{!item[2]}}">{{idx}}</view>
+        <view class='up' wx:if="{{item[2]}}">{{item[2]}}</view>
+        <view class='down'>
+          <view class="down-main">{{item[0]}}</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 新指点江山 -->
+  <view class='func-unit'>
+    <view class='sub-title-group'>
+      <text class='sub-title'>指点江山</text>
+    </view>
+    <view class="candidate-group">
+      <view class="candidate-speech">
+        <view style="display:flex;justify-content:flex-start;">
+          <text class='instru'>● 演讲者清单</text>
+        </view>
+        <view class='button-group' wx:for='{{sd.spclist}}' wx:key='id'>
+          <button class='spc-button'data-name="{{item[1]}}" data-title="{{item[0]}}">{{item[1]}}/{{item[0]}}</button>
+          <scroll-view class="whoFollows-group" scroll-x="true">
+            <view class="whoFollows" wx:for="{{item[4]}}" wx:key="id" wx:for-item="picc">
+              <image src="{{picc.avatarUrl}}" style="width:30rpx;height:30rpx;" bindtap="indiDes" data-openid="{{picc._openid}}"></image>
+            </view>
+          </scroll-view>
+        </view>
+      </view>
+      <view class="candidate-debate">
+        <view style="display:flex;justify-content:flex-start;">
+          <text class='instru'>● 辩手清单</text>
+        </view>
+        <view class='button-group' wx:for='{{sd.dbtlist}}' wx:key='id'>
+          <button class='spc-button dbt' data-value='{{item[0]}}'  style="width:100%;">{{item[0]}} {{item[2]}}</button>
+          <scroll-view class="whoFollows-group" scroll-x="true">
+            <view class="whoFollows" wx:for="{{item[1]}}" wx:key="id" wx:for-item="picc">
+              <image src="{{picc.avatarUrl}}" style="width:30rpx;height:30rpx;" bindtap="indiDes" data-openid="{{picc._openid}}"></image>
+            </view>
+          </scroll-view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 积分情况 -->
+  <view class='func-unit'>
+    <view class='sub-title-group'>
+      <text class='sub-title'>积分情况</text>
+    </view>
+    <view class="award-group">
+      <view class="award" wx:for="{{sd.award}}" wx:key="id" wx:for-index="idx">
+        <view class="pmnum">{{item.scoreNew}}</view>
+        <view class="pmicon">
+          <image src="{{item.avatarUrl}}" bindtap="indiDes" data-openid="{{item._openid}}"></image>
+        </view>
+        <view class="pmname">{{item.nickName}}</view>
+        <view class="pmreason" wx:if="{{item.awdReason}}">{{item.awdReason}}</view>
+      </view>
+    </view>
+  </view>
+
+
+</view>

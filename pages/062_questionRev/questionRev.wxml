@@ -1,0 +1,37 @@
+<view class="container">
+  <view class="title">题目编辑</view>
+  <view class="edit-group">
+
+    <!-- 客观修改部分 -->
+    <view class="item-group" wx:for="{{dataRev}}" wx:key="id" wx:for-index="kw" wx:if="{{kw!='choice'&&kw!='question'}}">
+      <text class="sub-title">{{dataName[kw][0]}}：</text>
+      <text class='item-name item-info' wx:if="{{!dataRev[kw]}}">{{question[kw]}}</text> 
+      <picker class="item-name item-picker" wx:if="{{dataRev[kw]}}" bindchange="changeFinish" range="{{basicInfo[kw]}}" data-cat="{{kw}}">{{question[kw]}}</picker> 
+      <image class="item-logo" wx:if="{{!dataRev[kw]}}" src="/img/rev.png" bindtap="changeStatus" data-cat="{{kw}}"></image>
+      <image class="item-logo" wx:if="{{dataRev[kw]}}" src="/img/cfm.png" bindtap="changeStatus" data-cat="{{kw}}"></image>
+    </view>
+
+    <!-- 主观修改-题面 -->
+    <view class="item-group">
+      <text class="sub-title">题面：</text>
+      <text class='item-name item-qst' wx:if="{{!dataRev.question}}">{{question.question}}</text> 
+      <input class="data-input" wx:if="{{dataRev.question}}" value="{{question.question}}" bindinput="changeQst"></input>
+      <image class="item-logo" wx:if="{{!dataRev.question}}" src="/img/rev.png" bindtap="changeStatus" data-cat="question"></image>
+      <image class="item-logo" wx:if="{{dataRev.question}}" src="/img/cfm.png" bindtap="changeStatus" data-cat="question"></image> 
+    </view>
+
+    <!-- 主观修改-选项 -->
+    <view class="item-group" wx:if="{{question.type!='是非题'}}">
+      <text class="sub-title">选项：</text>
+      <view class="item-qst">
+        <view class="answ-cont" wx:for="{{question.choice}}" wx:key="id" wx:for-item="answ" wx:for-index="idx3">
+          <view>{{idx3}}.</view>
+          <view wx:if="{{!dataRev.choice}}" data-idx="{{idx3}}">{{answ}}</view>
+          <input class="data-input" wx:if="{{dataRev.choice}}" bindinput="changeOptions" value="{{answ}}" data-idx="{{idx3}}"></input>
+        </view>
+      </view>
+      <image class="item-logo" wx:if="{{!dataRev.choice}}" src="/img/rev.png" bindtap="changeStatus" data-cat="choice"></image>
+      <image class="item-logo" wx:if="{{dataRev.choice}}" src="/img/cfm.png" bindtap="changeStatus" data-cat="choice"></image>
+    </view>
+  </view>
+</view>

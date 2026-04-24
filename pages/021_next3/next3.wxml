@@ -1,0 +1,354 @@
+<view class='apply-group'>
+  <!-- 报名抬头+循环内容 -->
+  <view class='wel-group'>
+    <swiper class='wel-pic' indicator-dots="true" autoplay="true" duration="3000" circular="true">
+      <swiper-item class='swiperitem'>
+        <view class='head' style="background-image:url({{bkurl}});background-size:100%;">
+          <view class='h1'>围庐夜话{{sd.h1}}</view>
+          <text class='h2'>{{sd.h2}}</text>
+          <text class='h3'>报名表</text>
+        </view>
+      </swiper-item>
+      <swiper-item class='swiperitem' wx:for="{{pic}}" wx:key="*this" wx:for-index="spidx">
+        <image class='pic' src="{{item}}" bindtap="redirect" data-spidx="{{spidx}}"></image>
+      </swiper-item>
+    </swiper>
+  </view>
+
+  <official-account></official-account>
+  
+  <!-- 注意事项 -->
+  <view class='func-unit'>
+    <view class='sub-title-group'>
+      <text class='sub-title'>注意事项</text>
+    </view>
+    <view class='instru'>● 日期：{{sd.date}}</view>
+    
+    <view class='instru'>● {{intro.attention[0]}}</view>
+    <view class='instru'>● {{intro.attention[1]}}</view>
+
+    <view class='instru' style="color:red;">● 主题：{{sd.topic}}</view>
+    
+    <view class='instru' style="color:darkred;">● 辩题：{{sd.debate}}</view>
+    <view class="instru">● 目前人数： {{sd.realList.length+sd['旁听人员'].length}}人</view>
+    <!-- <view class='instru'>● 目前时长：（ {{sd.allTime}} /180分钟<text></text>）</view> -->
+    <view class="instru">● {{intro.attentionPlus[0]}}</view>
+  </view>
+
+  <!-- 开放模块 -->
+  <view class='func-unit'>
+    <view class='sub-title-group'>
+      <text class='sub-title'>开放模块</text>
+    </view>
+    <view class='roles' wx:if="{{userInfo.job=='内阁首辅'}}">
+      <view class='module-set {{item%2==0?"msb":"msa"}}' wx:for='{{sd.moduleSet}}' wx:key='id' wx:for-index="idx" bindtap="mrxxx" bindlongpress="moduleRelease" data-idx="{{idx}}">{{idx}}</view>
+    </view>
+    <view class='roles' wx:if="{{userInfo.job!='内阁首辅'}}">
+      <view class='module-set {{item%2==0?"msb":"msa"}}' wx:for='{{sd.moduleSet}}' wx:key='id' wx:for-index="idx" data-idx="{{idx}}">{{idx}}</view>
+    </view>
+  </view>
+
+  <!-- 现有报名 -->
+  <view class='func-unit'>
+    <view class='sub-title-group'>
+      <text class='sub-title'>现有报名</text>
+      <button class='applyForIt afib' wx:if="{{(already==0&&userInfo)||!userInfo}}" bindtap="applyForPT" disabled="{{sd.lock}}">我想旁听</button>
+      <button class='applyForIt afia' wx:if="{{already==2&&userInfo}}" bindtap="cancelPT" disabled="{{sd.lock}}">取消旁听</button>
+      <view class='applyForIt afia' wx:if="{{already==1&&userInfo}}">您已参与</view>
+    </view>
+    <text class='instru'>● 参与人员</text>
+    <view class="join-group">
+      <view class="joiner" wx:for="{{sd.realList}}" wx:key="id">
+        <image src="{{item.avatarUrl}}" bindtap="indiDes" data-openid="{{item._openid}}"></image>
+        <view>{{item._alias}}</view>
+      </view>
+    </view>
+    <text class='instru'>● 旁听人员</text>
+    <view class="join-group">
+      <view class="joiner" wx:for="{{sd['旁听人员']}}" wx:key="id">
+        <image src="{{item.avatarUrl}}" bindtap="indiDes" data-openid="{{item._openid}}"></image>
+        <view>{{item._alias}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 现场职位 -->
+  <view class='func-unit'>
+    <view class='sub-title-group'>
+      <text class='sub-title'>现场职位</text>
+      <picker class='applyForIt afib' range="{{pos1}}" data-a="roles" bindchange="applyForIt" disabled="{{sd.lock}}">点我报名</picker>
+    </view>
+    <text class='instru'>● 点击职位名查看手册，超过16人下拉刷新可选职务</text>
+    <view class='roles'>
+      <view class='instruP'  wx:for='{{sd.roles}}' wx:key='id' wx:for-index="idx" wx:if="{{idx.length<3||(sd.realList.length+sd['旁听人员'].length)>16}}">
+        <navigator class='up' url='/pages/012_intro/intro?name={{idx}}'>{{idx}}</navigator>
+        <view class='down'>
+          <view class="down-main">{{item[0]}}</view>
+          <view class="down-del">
+            <button wx:if="{{userInfo._openid==item[1]&&item[1]||userInfo._openid=='oEsN75XzWjhqdxK1ynlXtToFv4s8'}}" bindtap="itemDel" data-value="{{idx}}" data-b="roles" disabled="{{sd.lock}}"><image src="/img/del.png"></image></button>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 自由演讲 -->
+  <view class='func-unit' wx:if="{{sd.moduleSet['自由']%2==1}}">
+    <view class='sub-title-group'>
+      <text class='sub-title'>自由演讲</text>
+      <button class="applyForIt {{showApl['自由演讲']%2==1?'afia':'afib'}}" bindtap="showSpeechApl" data-spc="自由演讲" disabled="{{sd.lock}}">点我报名</button> 
+    </view>
+    <view class="apl-group" wx:if="{{showApl['自由演讲']%2!=0}}">
+      <text class='instru'>● {{intro.introduction['自由演讲']}}</text>
+      <view class='input-group'>
+        <input class='input1' value='{{name}}' placeholder='演讲题目' placeholder-class='ph-input' bindinput='spcTitleEvent1'></input>
+        <button class='sub-but' bindtap="applyForSpeech" formType='reset' data-spc="自由演讲" disabled="{{ifSubmit}}">提交</button>
+      </view>
+    </view>
+    <text class='instru'>● 任意挑选演讲主题和形式，时长5分钟，本话上限拓展为12人。</text>
+    <view class='applied exp'>
+      <view class='c1'>举例：张三</view>
+      <view class='c2'>李四的故事</view>
+      <view class='c3'>19/09/24 14:43</view>
+    </view>
+    <view class='applied {{idx>=6?"applied-more":""}}' wx:for='{{sd["自由演讲"]}}' wx:key='id' wx:for-index="idx">
+      <view class='c1'>
+        <button class='del-but' bindtap='spcDel' data-idx='{{idx}}' data-spc="自由演讲" wx:if="{{userInfo._openid==item[3]||userInfo._openid=='oEsN75XzWjhqdxK1ynlXtToFv4s8'}}">
+          <image src='/img/del.png'></image>
+        </button>
+        <text>{{item[1]}}</text>
+      </view>
+      <view class='c2'>{{item[0]}}</view>
+      <view class='c3'>{{item[2]}}</view>
+    </view>
+  </view>
+
+  <!-- 演讲训练 -->
+  <view class='func-unit' wx:if="{{sd.moduleSet['演训']%2==1}}">
+    <view class='sub-title-group'>
+      <text class="sub-title">演讲训练（核心演讲）</text>
+      <button class="applyForIt {{showApl['演讲训练']%2==1?'afia':'afib'}}" bindtap="showSpeechApl" data-spc="演讲训练" disabled="{{sd.lock}}">点我报名</button>
+    </view>
+    <view class="apl-group" wx:if="{{showApl['演讲训练']%2!=0}}">
+      <text class='instru'>● {{intro.introduction['演讲训练']}}</text>
+      <view class='input-group'>
+        <picker class='input1' range='{{modeChoice}}' bindchange='modeSLT'>{{speechTitle}}</picker>
+        <button class='sub-but' bindtap="applyForSpeech" formType='reset' data-spc="演讲训练" disabled="{{ifSubmit}}">提交</button>
+      </view>
+    </view>
+    <text class='instru'>● 以针对练习克服缺点(三种模式)，时长5分钟，上限6人。</text>
+    <view class='applied exp'>
+      <view class='c1'>举例：张三</view>
+      <view class='c2'>演讲训练-模式二</view>
+      <view class='c3'>19/09/27 18:35</view>
+    </view>
+    <view class='applied {{idx>=6?"applied-more":""}}' wx:for='{{sd["演讲训练"]}}' wx:key='id' wx:for-index="idx">
+      <view class='c1'>
+        <button class='del-but' bindtap='spcDel' data-idx='{{idx}}' data-spc="演讲训练" wx:if="{{userInfo._openid==item[3]||userInfo._openid=='oEsN75XzWjhqdxK1ynlXtToFv4s8'}}">
+          <image src='/img/del.png'></image>
+        </button>
+        <text>{{item[1]}}</text>
+      </view>
+      <view class='c2'>{{item[0]}}</view>
+      <view class='c3'>{{item[2]}}</view>
+    </view>
+  </view>
+
+  <!-- 材料演讲 -->
+  <view class='func-unit' wx:if="{{sd.moduleSet['材料']%2==1}}">
+    <view class='sub-title-group'>
+      <text class='sub-title'>材料演讲</text>
+      <button class="applyForIt {{showApl['材料演讲']%2==1?'afia':'afib'}}" bindtap="showSpeechApl" data-spc="材料演讲" disabled="{{sd.lock}}">点我报名</button>
+    </view>
+    <view class="apl-group" wx:if="{{showApl['材料演讲']%2!=0}}">
+      <text class='instru'>● {{intro.introduction['材料演讲']}}</text>
+      <view class='input-group'>
+        <button class='sub-but' style="width:300rpx;" bindtap="applyForSpeech" formType='reset' data-spc="材料演讲"  disabled="{{ifSubmit}}">确定参加请按此键提交</button>
+      </view>
+    </view>
+    <text class='instru'>● 用随机给出的材料临时准备后进行演讲，时长5分钟，上限3人</text>
+    <view class='applied exp'>
+      <view class='c1'>举例：张三</view>
+      <view class='c2'>材料演讲</view>
+      <view class='c3'>19/10/14 14:14</view>
+    </view>
+    <view view class='applied {{idx>=3?"applied-more":""}}' wx:for='{{sd["材料演讲"]}}' wx:key='id' wx:for-index="idx">
+      <view class='c1'>
+        <button class='del-but' bindtap='spcDel' data-idx='{{idx}}' data-spc="材料演讲" wx:if="{{userInfo._openid==item[3]||userInfo._openid=='oEsN75XzWjhqdxK1ynlXtToFv4s8'}}">
+          <image src='/img/del.png'></image>
+        </button>
+        <text>{{item[1]}}</text>
+      </view>
+      <view class='c2'>{{item[0]}}</view>
+      <view class='c3'>{{item[2]}}</view>
+    </view>
+  </view>
+
+  <!-- 选题演讲 -->
+  <view class='func-unit' wx:if="{{sd.moduleSet['选题']%2==1}}">
+    <view class='sub-title-group'>
+      <text class='sub-title'>选题演讲</text>
+      <button class="applyForIt {{showApl['选题演讲']%2==1?'afia':'afib'}}" bindtap="showSpeechApl" data-spc="选题演讲" disabled="{{sd.lock}}">点我报名</button>
+    </view>
+    <view class="apl-group" wx:if="{{showApl['选题演讲']%2!=0}}">
+      <text class='instru'>● {{intro.introduction['选题演讲']}}</text>
+      <view class='input-group'>
+        <!-- <input class='input1' value='{{name}}' placeholder='演讲题目 from 某某某' placeholder-class='ph-input' bindinput='spcTitleEvent1'></input> -->
+        <picker class="input1" range="{{xuantiList}}" bindchange="xuantiChs">{{speechTitle}}</picker>
+        <button class='sub-but' bindtap="applyForSpeech" formType='reset' data-spc="选题演讲" disabled="{{ifSubmit}}">提交</button>
+      </view>
+    </view>
+    <text class='instru'>● 从别人给的想听清单里自选题目做演讲，时长5分钟，上限3人，请到活动栏的“选题列表”里查看可选题目</text>
+    <!-- <navigator class='instru nav' url='../030_award/award'>● 点此查看选题演讲可选列表</navigator> -->
+    <view class='applied exp'>
+      <view class='c1'>举例：张三</view>
+      <view class='c2'>李四出的题\n from 王五</view>
+      <view class='c3'>19/09/30 11:13</view>
+    </view>
+    <view class='applied {{idx>=3?"applied-more":""}}' wx:for='{{sd["选题演讲"]}}' wx:key='id' wx:for-index="idx">
+      <view class='c1'>
+        <button class='del-but' bindtap='spcDel' data-idx='{{idx}}' data-spc="选题演讲" wx:if="{{userInfo._openid==item[3]||userInfo._openid=='oEsN75XzWjhqdxK1ynlXtToFv4s8'}}">
+          <image src='/img/del.png'></image>
+        </button>
+        <text>{{item[1]}}</text>
+      </view>
+      <view class='c2'>{{item[0]}}</view>
+      <view class='c3'>{{item[2]}}</view>
+    </view>
+  </view>
+
+  <!-- 阔步高谈 -->
+  <view class='func-unit' wx:if="{{sd.moduleSet['高谈']%2==1}}">
+    <view class='sub-title-group'>
+      <text class='sub-title'>阔步高谈（核心演讲）</text>
+      <button class="applyForIt {{showApl['阔步高谈']%2==1?'afia':'afib'}}" bindtap="showSpeechApl" data-spc="阔步高谈" disabled="{{sd.lock}}">点我报名</button>
+    </view>
+    <view class="apl-group" wx:if="{{showApl['阔步高谈']%2!=0}}">
+      <text class='instru'>● {{intro.introduction['阔步高谈']}}</text>
+      <view class='input-group'>
+        <input class='input1' value='{{name}}' placeholder='演讲题目' placeholder-class='ph-input' bindinput='spcTitleEvent1'></input>
+        <button class='sub-but' bindtap="applyForSpeech" formType='reset' data-spc="阔步高谈" disabled="{{ifSubmit}}">提交</button>
+      </view>
+    </view>
+    <text class='instru'>● 自选内容和形式做不限时演讲，每3分钟接受听众评判，上限2人，演讲过程中请点赞或者点踩</text>
+    <view class='applied exp'>
+      <view class='c1'>举例：张三</view>
+      <view class='c2'>李四的阔步高谈</view>
+      <view class='c3'>19/09/20 09:03</view>
+    </view>
+    <view class='applied {{idx>=2?"applied-more":""}}' wx:for='{{sd["阔步高谈"]}}' wx:key='id' wx:for-index="idx">
+      <view class='c1'>
+        <button class='del-but' bindtap='spcDel' data-idx='{{idx}}' data-spc="阔步高谈" wx:if="{{userInfo._openid==item[3]||userInfo._openid=='oEsN75XzWjhqdxK1ynlXtToFv4s8'}}">
+          <image src='/img/del.png'></image>
+        </button>
+        <text>{{item[1]}}</text>
+      </view>
+      <view class='c2'>{{item[0]}}</view>
+      <view class='c3'>{{item[2]}}</view>
+    </view>
+  </view>
+
+  <!-- 辩论 -->
+  <view class='func-unit' wx:if="{{sd.moduleSet['辩论']%2==1}}">
+    <view class='sub-title-group'>
+      <text class='sub-title'>辩论</text>
+      <picker class='applyForIt afib' range="{{pos2}}" data-a="dbtRoles" disabled="{{sd.lock}}" bindchange="applyForIt">点我报名</picker>
+    </view>
+    <text class='instru'>● 将口才与思辨能力投入实战，时长40分钟，组队or群殴，如采取群殴模式则无需填写，活动开始后长按席位开启选座模式</text>
+    <text class='instru'>● 辩题：{{sd.debate}}</text>    
+    <view class='roles'>
+      <view class='instruP' wx:for='{{sd.dbtRoles}}' wx:key='id' wx:for-index="idx">
+        <view class="up" bindlongpress="startSeatSet" wx:if="{{!ssStatus&&!item[2]}}">{{idx}}</view>
+        <view class="up" bindlongpress="startSeatSet" wx:if="{{!ssStatus&&item[2]}}">{{item[2]}}</view>
+        <picker class='up' style="color:red;" bindlongpress="startSeatSet" bindchange="seatSet" wx:if="{{ssStatus}}" range="{{seatChs}}" data-idx="{{idx}}">{{idx}}</picker>
+        <view class='down'>
+          <view class="down-main">{{item[0]}}</view>
+          <view class="down-del">
+            <button wx:if="{{userInfo._openid==item[1]&&item[1]||userInfo._openid=='oEsN75XzWjhqdxK1ynlXtToFv4s8'}}" bindtap="itemDel" data-value="{{idx}}" data-b="dbtRoles" disabled="{{sd.lock}}"><image src="/img/del.png"></image></button>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 新指点江山 -->
+  <view class='func-unit'>
+    <view class='sub-title-group'>
+      <text class='sub-title'>指点江山</text>
+      <view class="applyForIt afia" wx:if="{{showApl['指点江山']%2==1}}" bindtap="showSpeechApl" data-spc="指点江山">点我折叠</view>
+      <view class="applyForIt afib" wx:if="{{showApl['指点江山']%2==0}}"  bindtap="showSpeechApl" data-spc="指点江山">点我展开</view>  
+    </view>
+    <view class="candidate-group" wx:if="{{showApl['指点江山']%2!=0}}">
+      <view class="candidate-speech">
+        <view style="display:flex;justify-content:flex-start;">
+          <text class='instru'>● 演讲者清单</text>
+          <image style="width:30rpx;height:30rpx;margin-top:15rpx;" src="/img/refresh.png" bindtap="refreshFollowed" data-what="演讲"></image>
+        </view>
+        <view class='button-group' wx:for='{{spclist}}' wx:key='id'>
+          <button class='spc-button' bindtap="followIt" data-name="{{item[1]}}" data-title="{{item[0]}}" disabled="{{haveFollowed}}">{{item[1]}}/{{item[0]}}</button>
+          <scroll-view class="whoFollows-group" scroll-x="true">
+            <view class="whoFollows" wx:for="{{item[4]}}" wx:key="id" wx:for-item="picc">
+              <image src="{{picc.avatarUrl}}" style="width:30rpx;height:30rpx;" bindtap="indiDes" data-openid="{{picc._openid}}"></image>
+            </view>
+          </scroll-view>
+        </view>
+      </view>
+      <view class="candidate-debate">
+        <view style="display:flex;justify-content:flex-start;">
+          <text class='instru'>● 辩手清单</text>
+          <image style="width:30rpx;height:30rpx;margin-top:15rpx;" src="/img/refresh.png" bindtap="refreshFollowed" data-what="辩论"></image>
+        </view>
+        <view class='button-group' wx:for='{{dbtlist}}' wx:key='id'>
+          <button class='spc-button dbt' data-value='{{item[0]}}'  style="width:100%;" bindtap="followIt2" disabled="{{haveFollowed2}}">{{item[0]}} {{item[2]}}</button>
+          <scroll-view class="whoFollows-group" scroll-x="true">
+            <view class="whoFollows" wx:for="{{item[1]}}" wx:key="id" wx:for-item="picc">
+              <image src="{{picc.avatarUrl}}" style="width:30rpx;height:30rpx;" bindtap="indiDes" data-openid="{{picc._openid}}"></image>
+            </view>
+          </scroll-view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 后台操作 -->
+  <view class='func-unit' wx:if="{{userInfo.rank=='国之干吏'}}">
+    <view class='sub-title-group'>
+      <text class='sub-title'>后台操作</text>
+      <view class="applyForIt afia" wx:if="{{showApl['后台操作']%2==1}}" bindtap="showSpeechApl" bindlongpress="showAward" data-spc="后台操作">点我折叠</view>
+      <view class="applyForIt afib" wx:if="{{showApl['后台操作']%2==0}}" bindtap="showSpeechApl" bindlongpress="showAward" data-spc="后台操作">点我展开</view>
+    </view>
+    <view class="award-group" wx:if="{{showApl['后台操作']%2==1}}">
+      <view class="award" wx:for="{{sd.award}}" wx:key="id" wx:for-index="idx">
+        <view class="pmlogo" bindtap="reviseAward" data-icon="minus" data-idx="{{idx}}">
+          <image src="/img/left.png"></image>
+        </view>
+        <view class="pmnum">{{item.scoreNew}}</view>
+        <view class="pmlogo" bindtap="reviseAward" data-icon="plus" data-idx="{{idx}}">
+          <image src="/img/right.png"></image>
+        </view>
+        <view class="pmicon">
+          <image src="{{item.avatarUrl}}" bindtap="indiDes" data-openid="{{item._openid}}"></image>
+        </view>
+        <view class="pmname">{{item.nickName}}</view>
+        <input class="pminput" wx:if="{{!item.awdReason}}" placeholder-class="pminput2" placeholder="请输入原因" bindinput="awardEvent" data-idx="{{idx}}"></input>
+        <button class="pmconfirm" wx:if="{{!item.awdReason}}" bindtap="awardConfirm" data-idx="{{idx}}">确定</button>
+        <view class="pmreason" wx:if="{{item.awdReason}}">{{item.awdReason}}</view>
+        <image class="pmdelete" wx:if="{{item.awdReason}}" src="/img/delete.png" bindtap="awardDelete" data-idx="{{idx}}"></image>
+      </view>
+      <view class="user-plus">
+        <picker range='{{allUserNames}}' bindchange='addName'>{{addWho}}</picker>
+      </view>
+      
+      <button bindtap="submitAward" disabled="{{ifAwardSubmit}}">上传！</button>
+    </view>
+
+  </view>
+
+  <!-- 锁定活动 -->
+  <button wx:if="{{userInfo.job=='内阁首辅'}}" bindtap="lock" style="margin:40rpx;">锁定本次活动</button>
+
+  <!-- 结束活动 -->
+  <button type='primary' wx:if="{{userInfo.job=='内阁首辅'}}" bindtap="stat" style="margin:40rpx;">结束本次活动</button>
+  <button bindtap="test" wx:if="{{userInfo._openid=='oEsN75TcxKuB6JYiEv4gHncz1xsI'}}"></button>
+
+</view>

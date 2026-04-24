@@ -1,0 +1,6 @@
+{
+  "pageOrientation":"portrait",
+  "usingComponents": {
+    "searchMod":"/components/searchMod/searchMod"
+  }
+}

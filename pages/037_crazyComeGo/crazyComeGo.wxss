@@ -1,0 +1,156 @@
+.welcome{
+  text-align: center;
+}
+.h1{
+  font-size: 36rpx;
+  margin: 20rpx;
+}
+.h2{
+  font-size: 24rpx;
+  margin: 20rpx;
+}
+.minute-group{
+  display: flex;
+  justify-content: space-between;
+  /* border:darkgoldenrod solid 1rpx; */
+  margin: auto;
+  margin-bottom: 20rpx;
+}
+.minute{
+  font-size: 24rpx;
+  border: darkgoldenrod 1rpx solid;
+  border-radius: 10rpx;
+  height: 40rpx;
+  line-height: 40rpx;
+  width: 80rpx;
+  text-align: center;
+  margin: auto;
+}
+.h3{
+  font-size: 24rpx;
+}
+.add-word{
+  display: flex;
+  justify-content: center;
+  margin: 20rpx;
+  height: 40rpx;
+  /* border: darkgoldenrod 1rpx solid; */
+}
+.input-word{
+  border: darkgoldenrod 1rpx solid;
+  border-radius: 10rpx;
+  background-color: #eee;
+  width: 160rpx;
+  height: 40rpx;
+  margin-right: 20rpx;
+}
+.input-word-ph{
+  font-size: 24rpx;
+  text-align: center;
+}
+.word-submit{
+  border: darkgoldenrod 1rpx solid;
+  border-radius: 10rpx;
+  width: 80rpx;
+  height: 40rpx;
+  line-height: 40rpx;
+  text-align: center; 
+  margin-right: 20rpx;
+}
+.this-word{
+  height: 1rpx;
+  line-height: 300rpx;
+  font-size: 80rpx;
+  text-align: center;
+  font-weight: bolder;
+}
+.that-word{
+  height: 1rpx;
+  line-height: 500rpx;
+  font-size: 40rpx;
+  text-align: center;
+  font-weight: bolder;
+}
+.judge-group{
+  /* border: red 1rpx solid; */
+  width: 100%;
+  height: 350rpx;
+  display: flex;
+}
+.judge{
+  font-size: 80rpx;
+  border: greenyellow 1rpx solid;
+  width: 50%;
+  height: 100%;
+  text-align: center;
+  line-height: 350rpx;
+  opacity: 0.5;
+}
+.tru{
+  background-color: greenyellow;
+  
+}
+.fal{
+  background-color: yellow;
+}
+.minus{
+  border-radius: 10rpx;
+  border: darkgoldenrod 1rpx solid;
+}
+.all-word-group{
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  /* border: 1rpx dashed darkturquoise; */
+  width: 100%;
+}
+.single-word{
+  width: 135rpx;
+  border: 1rpx dashed darkturquoise;
+  height: 30rpx;
+  line-height: 30rpx;
+  border-radius: 5rpx;
+  margin: 5rpx;
+  text-align: center;
+}
+.word-title{
+  width: 150rpx;
+  font-size: 24rpx;
+  border: 1rpx solid darkslategrey;
+  border-radius: 10rpx;
+  text-align: center;
+  margin: 10rpx;
+}
+.word-ph{
+  font-size: 24rpx;
+}
+.more{
+  font-weight: bolder;
+  margin: 10rpx;
+  width: 200rpx;
+  text-align: center;
+}
+.option-group{
+  display: flex;
+  justify-content: space-evenly;
+}
+.option{
+  border: 1rpx solid saddlebrown;
+  opacity: 0.5;
+  padding: 0 20rpx;
+  border-radius: 20rpx;
+  font-weight: bolder;
+}
+.left-side{
+  background-color: greenyellow;
+  width: 300rpx;
+  margin: 20rpx;
+}
+.right-side{
+  background-color: yellow;
+  width: 350rpx;
+  margin: 20rpx 20rpx 20rpx 0;
+}
+.m2{
+  width: 120rpx;
+}

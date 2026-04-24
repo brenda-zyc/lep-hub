@@ -1,0 +1,8 @@
+<view class="title">LEP商城</view>
+<view class="product-group">
+  <view class="product" wx:for="{{list}}" wx:key="id">
+    <image src="{{item.url}}" mode=""/>
+    <view>{{item.name}}</view>
+    <view>{{item.point}}积分</view>
+  </view>
+</view>

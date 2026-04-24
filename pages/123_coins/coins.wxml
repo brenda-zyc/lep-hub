@@ -1,0 +1,63 @@
+<view>
+  <view class='h1'>{{current}}LEP会员金币操作系统</view>
+
+  <!-- 排序功能 -->
+  <view class="index">
+    <view class="rank-index" bindtap="indexIt" data-a="_alias">
+      <view>名字排序</view>
+      <image wx:if="{{rankIndex[0]==0}}" src="/img/index.png"></image>
+      <image wx:if="{{rankIndex[0]%2==0 && rankIndex[0]!=0}}" src="/img/index-up.png"></image>
+      <image wx:if="{{rankIndex[0]%2==1}}" src="/img/index-down.png"></image>
+    </view>  
+    <view class="rank-index" bindtap="indexIt" data-a="score">
+      <view>现有排序</view>
+      <image wx:if="{{rankIndex[0]==0}}" src="/img/index.png"></image>
+      <image wx:if="{{rankIndex[0]%2==0 && rankIndex[0]!=0}}" src="/img/index-up.png"></image>
+      <image wx:if="{{rankIndex[0]%2==1}}" src="/img/index-down.png"></image>
+    </view>
+    <view class="rank-index" bindtap="indexIt" data-a="scoreNew">
+      <view>变动排序</view>
+      <image wx:if="{{rankIndex[1]==0}}" src="/img/index.png"></image>
+      <image wx:if="{{rankIndex[1]%2==0 && rankIndex[1]!=0}}" src="/img/index-up.png"></image>
+      <image wx:if="{{rankIndex[1]%2==1}}" src="/img/index-down.png"></image>
+    </view>
+    <view class="rank-index" bindtap="indexIt" data-a="other">
+      <view>最终排序</view>
+      <image wx:if="{{rankIndex[1]==0}}" src="/img/index.png"></image>
+      <image wx:if="{{rankIndex[1]%2==0 && rankIndex[1]!=0}}" src="/img/index-up.png"></image>
+      <image wx:if="{{rankIndex[1]%2==1}}" src="/img/index-down.png"></image>
+    </view>      
+  </view>
+
+  <view class="award" style="color: blue; font-weight: 600;">
+    <view class="pm-name">名字</view>
+    <view class="pm-name2">现有</view>
+    <view class="pmlogo">
+      <image src="/img/left.png"></image>
+    </view>
+    <view class="pmnum">金</view>
+    <view class="pmlogo">
+      <image src="/img/right.png"></image>
+    </view>
+    <view class="pmreason">输入金币变动的理由</view>
+    <image class="pmdelete" src=""></image>
+    <view class="pm-name2">最终</view>
+  </view>
+  <view class="award" wx:for="{{allLEPer}}" wx:key="id" wx:for-index="idx">
+    <view class="pm-name">{{item._alias}}</view>
+    <view class="pm-name2">{{item.score}}</view>
+    <view class="pmlogo" bindtap="reviseAward" bind:longpress="reviseAwardLong" data-icon="minus" data-idx="{{idx}}">
+      <image src="/img/left.png"></image>
+    </view>
+    <view class="pmnum {{item.scoreNew==0?'':'pmnumA'}}">{{item.scoreNew}}</view>
+    <view class="pmlogo" bindtap="reviseAward" bind:longpress="reviseAwardLong" data-icon="plus" data-idx="{{idx}}">
+      <image src="/img/right.png"></image>
+    </view>
+    <input class="pminput" wx:if="{{!item.lockRsn}}" value="{{item.scoreRsn}}" bindinput="awardEvent" data-idx="{{idx}}"></input>
+    <button class="pmconfirm" wx:if="{{!item.lockRsn}}" bindtap="awardConfirm" bind:longpress="awardConfirmAll" data-idx="{{idx}}">确定</button>
+    <view class="pmreason" wx:if="{{item.lockRsn}}">{{item.scoreRsn}}</view>
+    <image class="pmdelete" wx:if="{{item.lockRsn}}" src="/img/delete.png" bindtap="awardDelete" data-idx="{{idx}}"></image>
+    <view class="pm-name2">{{item.score+item.scoreNew}}</view>
+  </view>
+  <button wx:if="{{openid=='oEsN75XzWjhqdxK1ynlXtToFv4s8'||openid==intro.officer||openid==intro.vpe}}" bind:tap="coinConfirm" disabled="{{!allLEPer.length}}">上传更新后的金币数</button>
+</view>

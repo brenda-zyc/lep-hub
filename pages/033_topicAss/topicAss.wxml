@@ -1,0 +1,60 @@
+<view class="main">
+  <view style="height:40rpx;"></view>
+
+  <!-- 欢迎界面 -->
+  <view class="welcome" wx:if="{{phrase==0}}">
+    <view class='welcome1' style="margin-bottom:80rpx;">欢迎来到即兴训练</view>
+    <view class='welcome2 all' bindtap="refresh" data-cate="*">所有内容</view>
+    <view class="question-group">
+      <view class='welcome2 quest' bindtap="refresh" data-cate="露易丝丝">露易丝丝</view>
+      <view class='welcome2 quest' bindtap="refresh" data-cate="BOQ">问题之书</view>
+      <view class='welcome2 quest' bindtap="refresh" data-cate="亚瑟.阿伦">亚瑟阿伦</view>
+      <view class='welcome2 quest' bindtap="refresh" data-cate="头马即兴">头马即兴</view>
+      <view class='welcome2 quest' bindtap="refresh" data-cate="夜话会员">会员提供</view>
+    </view>
+    <view class='welcome2 all' bindtap="myQuestion">我要出题</view>
+    <view class="input-group" wx:if="{{raiseQST%2}}">
+      <input class="input-frame" placeholder-class="ph-input" value="{{name}}" bindinput="myQST" placeholder="请输入你想要向大家提出的问题"></input>
+      <button bindtap="qstSubmit" form-type="reset">提交</button>
+    </view>
+    <view class='welcome2 all' bindtap="questStatus">审批题目</view>
+    <view class="censura-gruppo" wx:if="{{questQST%2}}">
+      <view class="censura-item" wx:for="{{questList}}" wx:key="id" wx:for-index="idx">
+        <view class="csr-name">{{item.name}}</view>
+        <view class="csr-from">{{item.from}}</view>
+        <button class="csr-pass" bindtap="passItem" data-idx="{{idx}}">通过</button>
+        <button class="csr-dele" bindtap="deleItem" data-idx="{{idx}}">删除</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 游戏界面 -->
+  <view class="playing" wx:if="{{phrase==1}}">
+    <view class='welcome1' style="width:100%;font-size:36rpx;">请点击一张牌</view>
+    <view class="board-array" wx:for="{{list}}" wx:key="id" wx:for-index="idx" bindtap="request" data-idx="{{idx}}">
+      <view class="pokerBack">
+        <image class="pic" src="{{pokerBack}}" wx:if="{{item.used%2==0}}"></image>
+        <view class="txt" wx:if="{{item.used%2==1}}">
+          <view>{{item.name}}</view>
+          <view style="text-align: end;">—— {{item.from}}</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="changePoker" bindtap="changePoker" data-cate="{{catelogue}}">
+      <image class="pic" src="/img/refresh.png"></image>
+      <view class="txt">换一批</view>
+    </view>
+    
+  </view>
+
+  <!-- 游戏选中界面 -->
+  <view class="myBoard" wx:if="{{phrase==2}}" bindtap="recover">
+    <view class="rec-up">{{myBoard.name}}</view>
+    <view class="rec-dn">—— {{myBoard.from}}</view>
+  </view>
+  <view class="attention" wx:if="{{phrase==2}}">点击牌面回到抽牌界面
+  </view>
+  <view class="attention2" bindtap="backToWel" wx:if="{{phrase==1}}">返回首页</view>
+  <view style="height:50rpx;"></view>
+</view>

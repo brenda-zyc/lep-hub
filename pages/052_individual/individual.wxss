@@ -1,0 +1,47 @@
+.main{
+  background-color: #f3efec;
+  padding: 20rpx;
+}
+.login .icon{
+  /* border: 1rpx solid red; */
+  height: 200rpx;
+  width: 200rpx;
+  margin: auto;
+  margin-top: 50rpx;
+  padding: 0;
+}
+.icon >image{
+  height: 200rpx;
+  width: 200rpx;
+  border-radius: 40rpx;
+}
+.login .txt{
+  /* border: 1rpx solid red; */
+  line-height: 60rpx;
+  text-align: center;
+  margin: auto;
+}
+.record{
+  margin: 20rpx auto;
+  /* border: 1rpx solid red; */
+  display: flex;
+  justify-content: flex-start;
+  padding: 20rpx;
+  border-bottom: 2rpx dashed #ccc;
+}
+.record .intro{
+  /* border: 1rpx solid red; */
+  width: 200rpx;
+  font-size: 24rpx;
+  height: 60rpx;
+  line-height: 60rpx;
+}
+.record .result{
+  /* border: 1rpx solid red; */
+  min-height: 60rpx;
+  line-height: 60rpx;
+  font-size: 30rpx;
+}
+.result > view{
+  font-size: 24rpx;
+}

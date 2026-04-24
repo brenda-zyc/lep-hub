@@ -1,0 +1,257 @@
+
+.logo{
+  /* border: 1rpx solid red; */
+  display: flex;
+  justify-content: center;
+}
+.logo > image{
+  /* border: 1rpx solid red; */
+  width: 120rpx;
+  height: 120rpx;
+  display: inline-block;
+  align-items: center;
+  padding: 20rpx;
+}
+.title >view{
+  /* border: 1rpx solid red; */
+  text-align: center;
+  font-size: 36rpx;
+  padding: 20rpx;
+}
+.intro{
+  /* border: 1rpx solid red; */
+  font-size: 24rpx;
+  background-color: #f3efec;
+  padding: 20rpx 40rpx;
+}
+.intro .sub-title{
+  line-height: 60rpx;
+  height: 60rpx;
+}
+.rule-open{
+  color: blue;
+  text-decoration-line: underline;
+  font-size: 20rpx;
+}
+.rules{
+  background-color: white;
+  margin: 20rpx;
+  border-radius: 20rpx;
+  padding: 20rpx;
+}
+.rules > text{
+  line-height: 50rpx;
+}
+.sub-rules{
+  line-height: 40rpx;
+  padding-bottom: 20rpx;
+}
+.player{
+  /* border: 1rpx solid red; */
+  display: flex;
+  justify-content: flex-start;
+  padding: 20rpx 40rpx;
+  background-color: white;
+  border-radius: 20rpx;
+  flex-wrap: wrap;
+}
+.player .indi{
+  /* border: 1rpx solid red; */
+  width: 100rpx;
+  position: relative;
+}
+
+.indi > image{
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 10rpx;
+  margin: 10rpx 10rpx;
+}
+.indi > view{
+  text-align: center;
+  font-size: 20rpx;
+}
+.search-list{
+  width: 100rpx;
+}
+.indi2 >image{
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 10rpx;
+  margin: 10rpx 10rpx;
+}
+.indi2 > view{
+  text-align: center;
+}
+.player-input{
+  border: 1rpx solid gray;
+  border-radius: 10rpx;
+  background-color: whitesmoke;
+  margin-top: 30rpx;
+  width: 160rpx;
+}
+.phclass{
+  padding-left: 20rpx;
+}
+.del{
+  position: absolute;
+  top: -20rpx;
+  left: -20rpx;
+}
+.raise-group{
+  /* border: 1rpx dashed darksalmon; */
+  display: flex;
+  justify-content: space-between;
+}
+.raise-group .input-group{
+  padding: 0rpx;
+  /* border: 1rpx rebeccapurple dotted; */
+}
+.input-group .db-input{
+  border: 1rpx solid #333;
+  border-radius: 5rpx;
+  margin-bottom: 20rpx;
+  height: 80rpx;
+  width: 450rpx;
+  background-color: wheat;
+}
+.input-group .ph-db{
+  font-size: 20rpx;
+  line-height: 80rpx;
+  padding-right: 10rpx;
+}
+.raise-group >button{
+  margin: 10rpx;
+  width: 80rpx;
+  height: 50rpx;
+  font-size: 20rpx;
+  line-height: 50rpx;
+}
+.debate-group .text-group{
+  display: flex;
+  justify-content: flex-start;
+}
+.debate-group .debate-box{
+  border: dotted 1rpx saddlebrown;
+  border-radius: 10rpx;
+  margin: 10rpx 0 0 0;
+  padding: 5rpx;
+  font-size: 20rpx;
+}
+.debate-box >view{
+  margin-bottom: 5rpx;
+}
+.debate-box .first-line{
+  display: flex;
+  justify-content: space-between;
+}
+.follow-group{
+  display: flex;
+  justify-content: space-between;
+}
+.follow-group > image{
+  width: 30rpx;
+  height: 30rpx;
+}
+.follow-group > view{
+  height: 30rpx;
+  line-height: 30rpx;
+  margin-left: 10rpx;
+}
+.weight{
+  font-weight: 600;
+}
+.w-show{
+  border-top: darkred dashed 1rpx;
+  padding: 20rpx 20rpx 0 20rpx ;
+}
+.red{
+  color: darkred;
+  padding-left: 20rpx;
+}
+.blue{
+  color: darkslateblue;
+  padding-left: 20rpx;
+}
+.rules .r-plus{
+  margin-bottom: 20rpx;
+}
+.new-start{
+  display: flex;
+  justify-content: space-between;
+  margin: 0 20rpx 20rpx 20rpx;
+  
+}
+.new-start > input{
+  border: darkslateblue 1rpx solid;
+  border-radius: 10rpx;
+  width: 450rpx;
+  height: 40rpx;
+  background-color: wheat;
+}
+.new-start .new-start-ph{
+  text-align: center;
+}
+.new-start > view{
+  text-align: center;
+  background-color: #1aad19;
+  color: white;
+  width: 80rpx;
+  height: 40rpx;
+  font-size: 20rpx;
+  line-height: 40rpx;
+  border: darkslateblue 1rpx solid;
+  border-radius: 10rpx;
+
+}
+.side-group{
+  display: flex;
+  justify-content: flex-start;
+  height: 180rpx;
+  margin-bottom: 20rpx;
+  border-bottom: darkred dashed 1rpx;
+}
+.side-group > text{
+  width: 80rpx;
+  font-weight: bolder;
+}
+.side-group .pn{
+  height: 60rpx;
+  line-height: 60rpx;
+  width: 120rpx;
+  font-size: 24rpx;
+  background-color: #1aad19;
+  border-radius: 10rpx;
+  color: white;
+  text-align: center;
+  margin: 20rpx;
+
+}
+.sd-image{
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 20rpx;
+}
+.sd-name{
+  width: 80rpx;
+  font-size: 20rpx;
+  text-align: center;
+}
+.index-group{
+  display: flex;
+  justify-content: center;
+  margin-top: 20rpx;
+}
+.rank-index{
+  margin: 20rpx;
+  display: flex;
+  justify-content: space-around;
+}
+.rank-index .index-name{
+  font-size: 24rpx;
+  line-height: 30rpx;
+}
+.rank-index .index-pic{
+  width:30rpx;
+  height:30rpx;
+}

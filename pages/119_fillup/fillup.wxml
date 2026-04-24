@@ -1,0 +1,149 @@
+<view class="apply-form">
+  <view class="title-group">
+    <view>{{toBeApply[0]}} {{toBeApply[1]}}</view> 
+    <view class="clear-all" bind:tap="clearAllMSG">
+      <text>点我清空全部信息</text> 
+    </view>
+  </view>
+
+  <!-- 名字 --> 
+  <view class="info-group">
+    <view class="info-name">名字/Name：</view>
+    <input class="info-input" type="text" placeholder="中文昵称" placeholder-class="info-ph" wx:if="{{!tmInfo.name[0]||tmInfo.name[0].length==0||tmInfo.name==undefined}}" bindinput="infoInput" data-ipt="name" data-ipti="0"/>
+    <input class="info-input" type="text" placeholder="English Name" placeholder-class="info-ph" wx:if="{{!tmInfo.name[0]||tmInfo.name[0].length==0||tmInfo.name==undefined}}" bindinput="infoInput" data-ipt="name" data-ipti="1"/>
+    <view class="info-cfm" wx:if="{{!tmInfo.name[0]||tmInfo.name[0].length==0||tmInfo.name==undefined}}" bindtap="infoSubmit" data-ipt="name">确定</view>
+    <view class="info-input fns" wx:if="{{tmInfo.name[0]}}">{{tmInfo.name[0]}}</view>
+    <view class="info-input fns" wx:if="{{tmInfo.name[1]}}">{{tmInfo.name[1]}}</view>
+    <view class="info-cfm2" wx:if="{{tmInfo.name[0]}}" bindtap="changeInfo" data-ite="name">更改</view>
+  </view>
+
+  <!-- 俱乐部 -->
+  <view class="info-group">
+    <view class="info-name">俱乐部/Club：</view>
+    <input class="info-input single-input" type="text" placeholder="建议写主俱乐部与英文缩写，或写“无”" placeholder-class="info-ph" wx:if="{{!tmInfo.club||tmInfo.club.length==0||tmInfo.club==undefined}}" bindinput="infoInput" data-ipt="club"/>
+    <view class="info-cfm" wx:if="{{!tmInfo.club||tmInfo.club.length==0||tmInfo.club==undefined}}" bindtap="infoSubmit" data-ipt="club">确定</view>
+    <view class="info-input fns single-input" wx:if="{{tmInfo.club}}">{{tmInfo.club}}</view>
+    <view class="info-cfm2" wx:if="{{tmInfo.club}}" bindtap="changeInfo" data-ite="club">更改</view>
+  </view>
+
+  <!-- 教育抬头 -->
+  <view class="info-group">
+    <view class="info-name">抬头/Title：</view>
+    <input class="info-input single-input" type="text" placeholder="指的是已完成头马路径，例：IP3/EH2" placeholder-class="info-ph" wx:if="{{!tmInfo.title||tmInfo.title.length==0||tmInfo.title==undefined}}" bindinput="infoInput" data-ipt="title"/>
+    <view class="info-cfm" wx:if="{{!tmInfo.title||tmInfo.title.length==0||tmInfo.title==undefined}}" bindtap="infoSubmit" data-ipt="title">确定</view>
+    <view class="info-input fns single-input" wx:if="{{tmInfo.title}}">{{tmInfo.title}}</view>
+    <view class="info-cfm2" wx:if="{{tmInfo.title}}" bindtap="changeInfo" data-ite="title">更改</view>
+  </view>
+
+  <!-- 自我简介-中 -->
+  <!-- <view class="info-group">
+    <view class="info-name">自我标贴：</view>
+    <input class="info-input single-input" type="text" placeholder="三个自我标贴或简短自我介绍" placeholder-class="info-ph" wx:if="{{!tmInfo.tags[0]||tmInfo.tags[0].length==0||tmInfo.tags==undefined}}"  bindinput="infoInput" data-ipt="tags" data-ipti="0"/>
+    <view class="info-input fns single-input" wx:if="{{tmInfo.tags[0]}}">{{tmInfo.tags[0]}}</view>
+    <view class="info-cfm2" wx:if="{{tmInfo.tags[0]}}" bindtap="changeInfo" data-ite="tags">更改</view>
+    <view class="info-cfm" wx:if="{{!tmInfo.tags[0]||tmInfo.tags[0].length==0||tmInfo.tags==undefined}}" bindtap="infoSubmit" data-ipt="tags">确定</view>
+  </view> -->
+
+  <!-- 自我简介-英 -->
+  <!-- <view class="info-group">
+    <view class="info-name">Self-Tags：</view>
+    <input class="info-input single-input" type="text" placeholder="Three of your tags or self introduction" placeholder-class="info-ph" wx:if="{{!tmInfo.tags[1]||tmInfo.tags[1].length==0||tmInfo.tags==undefined}}" bindinput="infoInput" data-ipt="tags" data-ipti="1"/>
+    <view class="info-input fns single-input" wx:if="{{tmInfo.tags[1]}}">{{tmInfo.tags[1]}}</view>
+    <view class="info-cfm2" wx:if="{{tmInfo.tags[0]}}" bindtap="changeInfo" data-ite="tags">更改</view>
+    <view class="info-cfm" wx:if="{{!tmInfo.tags[0]||tmInfo.tags[0].length==0||tmInfo.tags==undefined}}" bindtap="infoSubmit" data-ipt="tags">确定</view>
+  </view> -->
+
+  <!-- 备稿演讲 -->
+  <view class="info-group" wx:if="{{cate=='dPS'}}">
+    <view class="info-name">备稿/PS：</view>
+    <view class="ps-group">
+      <view class="ps-name">
+        <input class="info-input single-input" type="text" placeholder="演讲题目/Speech Topic" data-ipt="spcName" placeholder-class="info-ph" bindinput="infoInput" wx:if="{{myProject.finish!=1}}"/>
+        <view class="info-input fns single-input" wx:if="{{myProject.finish==1}}">{{mySPCName}}</view>
+      </view>
+      <view class="pathway-choose" wx:if="{{myProject.finish!=1}}">
+        <picker class="info-input pc1" range="{{pathName}}" bindchange="pathwayChs" data-pwc="0">
+          <view wx:if="{{pathInfo[0]==''}}">选路径</view>
+          <view wx:if="{{pathInfo[0]!=''}}">{{pathInfo[0]}}</view>
+        </picker>
+        <picker class="info-input pc1" range="{{level}}" bindchange="pathwayChs" data-pwc="1">
+            <view wx:if="{{pathInfo[1]==-1}}">选级别</view>
+            <view wx:if="{{pathInfo[1]!=-1}}">{{pathInfo[1]+1}}</view>            
+        </picker>
+        <picker class="info-input pc2" range="{{edu[pathInfo[0]][pathInfo[1]]}}" bindchange="pathwayChs" data-pwc="2">
+            <view wx:if="{{pathInfo[2]==''}}">选项目</view>
+            <view wx:if="{{pathInfo[2]!=''}}">{{pathInfo[2]}}</view>             
+        </picker>
+      </view>
+      <view class="pathway-choose" wx:if="{{myProject.finish==1}}">
+        <view class="info-input fns pc1">{{pathInfo[0]}}</view>
+        <view class="info-input fns pc1">{{pathInfo[1]+1}}</view>
+        <view class="info-input fns pc2">{{pathInfo[2]}}</view>
+      </view>
+    </view>
+
+    <view class="info-cfm" bindtap="infoSubmit" wx:if="{{myProject.finish==-1}}" data-ipt="pathway">确定</view>
+    <view class="info-cfm2 " bindtap="changeInfo" wx:if="{{myProject.finish==1}}" data-ite="pathway">更改</view>
+  </view>
+
+  <!-- 分享嘉宾 -->
+  <view class="info-group" wx:if="{{cate=='aGS'}}">
+    <view class="info-name">分享/GS：</view>
+    <input class="info-input pc3" type="text" placeholder="分享题目/Sharing Topic" placeholder-class="info-ph" bindinput="infoInput" data-ipt="sharing" data-ipti="topic" wx:if="{{!other3}}"/>
+    <input class="info-input pc4" type="text" placeholder="时长/time" placeholder-class="info-ph" bindinput="infoInput" data-ipt="sharing" data-ipti="time" wx:if="{{!other3}}"/>
+    <view class="info-input fns pc3" wx:if="{{other3}}">{{dataInput2.topic}}</view>
+    <view class="info-input fns pc4" wx:if="{{other3}}">{{dataInput2.time}}</view>
+    <view class="info-cfm" data-ipt="sharing" bind:tap="infoSubmit" wx:if="{{!other3}}">确定</view>
+    <view class="info-cfm2" data-ipt="sharing" bind:tap="changeInfo" wx:if="{{other3}}">更改</view>
+  </view>
+
+  <!-- 语法官 -->
+  <view class="info-group" wx:if="{{phase=='dGRM'}}">
+    <view class="info-name">日词/WoD：</view>
+    <input class="info-input single-input" type="text" placeholder="每日一词/Word of the day" placeholder-class="info-ph" bindinput="infoInput"  data-ipt="word" data-ipti="topic" wx:if="{{!other3}}"/>
+    <!-- <input class="info-input" type="text" placeholder="释意/Definition" placeholder-class="info-ph" bindinput="infoInput" />
+    <input class="info-input" type="text" placeholder="用法/Usage" placeholder-class="info-ph" bindinput="infoInput" /> -->
+    <view class="info-input fns pc3" wx:if="{{other3}}">{{dataInput2.topic}}</view>
+    <view class="info-cfm" data-ipt="word" bind:tap="infoSubmit" wx:if="{{!other3}}">确定</view>
+    <view class="info-cfm2" data-ipt="word" bind:tap="changeInfo" wx:if="{{other3}}">更改</view>
+  </view>  
+
+  <!-- 即兴主持和特别环节 --> 
+  <view class="info-group" wx:if="{{phase=='bTTM'||phase=='cSPC'}}">
+    <view class="info-name">主题/Topic：</view>
+    <input class="info-input pc3" type="text" placeholder="主题/Topic" placeholder-class="info-ph" bindinput="infoInput" data-ipt="ttm" data-ipti="topic" wx:if="{{!other3}}"/>
+    <input class="info-input pc4" type="text" placeholder="时长/time" placeholder-class="info-ph" bindinput="infoInput" data-ipt="ttm" data-ipti="time" wx:if="{{!other3}}"/>
+    <view class="info-input fns pc3" wx:if="{{other3}}">{{dataInput2.topic}}</view>
+    <view class="info-input fns pc4" wx:if="{{other3}}">{{dataInput2.time}}</view>
+    <view class="info-cfm" data-ipt="ttm" bind:tap="infoSubmit" wx:if="{{!other3}}">确定</view>
+    <view class="info-cfm2" data-ipt="ttm" bind:tap="changeInfo" wx:if="{{other3}}">更改</view>
+  </view>
+
+  <!-- 报名按钮 -->
+  <button class="info-submit" type="primary" bindtap="allSubmit" disabled="{{!ics}}">提交所有信息 Submit All</button>
+  <view class="att" wx:for="{{intro.fillinAtt}}" wx:key="id">{{item}}</view>
+
+	<!-- 备稿目标 -->
+	<view class="target-group" wx:if="{{cate=='dPS'&&pathInfo[2]!=''}}">
+    <view class="target-para">
+			<view class="tp-title">描述/Description</view>
+			<view class="tp-content">{{myProject['description']}}</view>
+    </view>
+    <view class="target-para">
+			<view class="tp-title">目标/Purpose</view>
+			<view class="tp-content">{{myProject['purpose']}}</view>
+    </view>
+    <view class="target-para">
+			<view class="tp-title">概述/Overview</view>
+			<view class="tp-content">{{myProject['overview']}}</view>
+    </view>
+    <view class="target-para">
+			<view class="tp-title">备注/Notes</view>
+			<view class="tp-content">{{myProject['notes']}}</view>
+    </view>		
+    <view class="target-para">
+			<view class="tp-title">要求/Requirements</view>
+			<view class="tp-content" wx:for="{{myProject['requirements']}}" wx:key="id">■ {{item}}</view>
+    </view>
+  </view>
+</view>

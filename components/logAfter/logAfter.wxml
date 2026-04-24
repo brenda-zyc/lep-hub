@@ -1,0 +1,12 @@
+<view>
+  <view class="login" wx:if="{{userInfo}}">
+    <button class="icon" bindtap="itsme" disabled="{{ifPressed}}">
+      <image src="{{userInfo.avatarUrl}}"></image>
+    </button>
+    <slot name='mytest1'></slot>
+    <view class="txt">{{userInfo.nickName}}</view>
+    <view class="txt" style="font-size:24rpx;line-height:30rpx;">[{{userInfo.rank}}]</view>
+    <slot></slot>
+    <slot></slot>
+  </view> 
+</view>

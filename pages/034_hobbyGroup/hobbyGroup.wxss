@@ -1,0 +1,360 @@
+
+.logo{
+  /* border: 1rpx solid red; */
+  display: flex;
+  justify-content: center;
+}
+.logo > image{
+  /* border: 1rpx solid red; */
+  width: 120rpx;
+  height: 120rpx;
+  display: inline-block;
+  align-items: center;
+  padding: 20rpx;
+}
+.title >view{
+  /* border: 1rpx solid red; */
+  text-align: center;
+  font-size: 36rpx;
+  padding: 20rpx;
+}
+.intro{
+  /* border: 1rpx solid red; */
+  font-size: 24rpx;
+  background-color: #f3efec;
+  padding: 20rpx 40rpx;
+}
+.intro .sub-title{
+  line-height: 60rpx;
+  height: 60rpx;
+}
+.rule-open{
+  color: blue;
+  text-decoration-line: underline;
+  font-size: 20rpx;
+}
+.rules{
+  background-color: white;
+  margin: 20rpx;
+  border-radius: 20rpx;
+  padding: 20rpx;
+}
+.sub-rules{
+  line-height: 40rpx;
+  padding-bottom: 20rpx;
+}
+.player{
+  /* border: 1rpx solid red; */
+  display: flex;
+  justify-content: flex-start;
+  padding: 20rpx 40rpx;
+  background-color: white;
+  border-radius: 20rpx;
+  flex-wrap: wrap;
+}
+.player .indi{
+  /* border: 1rpx solid red; */
+  width: 100rpx;
+  position: relative;
+}
+
+.indi > image{
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 10rpx;
+  margin: 10rpx 10rpx;
+}
+.indi > view{
+  text-align: center;
+  font-size: 20rpx;
+}
+.search-list{
+  width: 100rpx;
+}
+.indi2 >image{
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 10rpx;
+  margin: 10rpx 10rpx;
+}
+.indi2 > view{
+  text-align: center;
+}
+.player-input{
+  border: 1rpx solid gray;
+  border-radius: 10rpx;
+  background-color: whitesmoke;
+  margin-top: 30rpx;
+  width: 160rpx;
+}
+.phclass{
+  padding-left: 20rpx;
+}
+.del{
+  position: absolute;
+  top: -20rpx;
+  left: -20rpx;
+}
+
+
+.schedule-group{
+  /* display: flex; */
+  text-align: center;
+  font-weight: bold;
+  padding-top: 20rpx;
+}
+.indi-group{
+  border: dotted darkgoldenrod 5rpx;
+  border-radius: 20rpx;
+  margin: 20rpx;
+  background-color: #f3efec;
+  min-height: 100rpx;
+}
+.indi-top{
+  display: flex;
+  border-bottom: darkgoldenrod 1rpx dotted;
+}
+.my-info{
+  /* border: black 1rpx solid; */
+  margin: 10rpx;
+}
+.my-info > image{
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 20rpx;
+  border: darkgoldenrod 1rpx solid;
+  text-align: center;
+}
+.my-info > view{
+  width: 80rpx;
+  font-size: 20rpx;
+  text-align: center;
+}
+.progress-bar{
+  /* padding-left: 40rpx; */
+  text-align: center;
+  /* padding-top: 10rpx; */
+}
+.pb3{
+  /* border: 1rpx solid greenyellow; */
+  margin-top: 5rpx;
+  display: flex;
+  justify-content: flex-start;
+  padding-right: 50rpx;
+}
+.pb1 >image{
+  width: 7rpx;
+  height: 20rpx;
+}
+.pb2> image{
+  width: 6rpx;
+  height: 12rpx;
+}
+.pb2 > text{
+  font-size: 20rpx;
+}
+.pb3 > image{
+  width: 1rpx;
+  height: 10rpx;
+  justify-content: right;
+  padding-top: 5rpx;
+  /* border: green 1rpx solid; */
+}
+.pb3 > text{
+  font-size: 16rpx;
+  margin-left: 10rpx;
+  /* border: black 1rpx solid;  */
+}
+.edit-group{
+  display: flex;
+  justify-self: start;
+  font-size: 20rpx;
+}
+.my-title{
+  /* border: red 1rpx solid; */
+  width: 85%;
+  padding-top: 20rpx;
+
+}
+.my-title > view{
+  text-align: center;
+  font-size: 30rpx;
+  font-weight: bold;
+}
+.my-title .season{
+  display: flex;
+}
+.season> view{
+  width: 24%;
+  text-align: center;
+}
+.show-progress{
+  display: flex;
+}
+.show-progress .show-progress-title{
+  /* border: darkgoldenrod 1rpx dotted; */
+  width: 80%;
+}
+
+.show-flag{
+  width: 40rpx;
+  height: 40rpx;
+}
+.show-idx{
+  border-radius: 20rpx;
+  border: 1rpx dashed darkgoldenrod;
+  margin-left: 30rpx;
+}
+
+.indi-bot{
+  display: flex;
+  padding-left: 20rpx;
+  border-bottom: darkgoldenrod 1rpx dotted;
+
+}
+.indi-bot .target-left{
+  width: 160rpx;
+  font-size: 24rpx;
+  /* border: darkgoldenrod 1rpx dotted; */
+  padding-top: 10rpx;
+}
+.indi-bot .target-right{
+  width: 560rpx;
+  /* border: darkgoldenrod 1rpx dotted; */
+  /* text-align: center; */
+}
+
+.target-right .single-note{
+  font-size: 20rpx;
+  margin-top: 5rpx;
+  margin-bottom: 10rpx;
+}
+.single-note > image{
+  width: 40rpx;
+  height: 40rpx;
+}
+.target-left .item-h1{
+  font-size: 24rpx; 
+  height:45rpx; 
+  font-weight: bold;
+  height: 45rpx;
+  margin-top: 5rpx;
+}
+.target-left .item-h2{
+  font-size: 20rpx; 
+  padding-left: 10rpx;
+  height: 30rpx;
+}
+.display-group{
+  display: flex;
+  justify-content: end;
+  margin-top: 10rpx;
+  /* border: red 1rpx solid; */
+  height: 50rpx;
+}
+.display-group2{
+  display: flex;
+  justify-content: space-between;
+  /* margin-top: 10rpx; */
+  /* border: greenyellow 1rpx solid; */
+  /* height: 50rpx; */
+}
+.display-season{
+  display: flex;
+  width: 120rpx;
+  /* height: 55rpx; */
+  justify-content: flex-start;
+  padding: 5rpx;
+  font-size: 24rpx;
+  /* border: red 1rpx solid; */
+}
+.edit-input{
+  width: 100rpx;
+  height: 35rpx;
+  border: 1rpx solid #111;
+  border-radius: 10rpx;
+  background-color: #eeeeee;
+}
+.edit-confirm{
+  width: 75rpx;
+  height: 45rpx;
+  line-height: 45rpx;
+  padding: 0;
+  margin: 0 10rpx;
+  font-size: 20rpx;
+}
+.input-ph{
+  font-size: 24rpx;
+  text-align: center;
+  line-height: 40rpx;
+}
+.edit-image{
+  height: 45rpx;
+  width: 45rpx;
+}
+.rank-index{
+  margin: 20rpx;
+  display: flex;
+  justify-content: space-around;
+}
+.invest-group{
+  height: 5000rpx;
+  border: blue 1 rpx solid;
+  margin: 10rpx;
+}
+.invest-group .sector{
+  /* height: 300rpx; */
+  border: springgreen 1rpx solid;
+  margin-bottom: 40rpx;
+  border-radius: 20rpx;
+}
+.sector .sector-title{
+  text-align: center;
+  font-size: 36rpx;
+  font-weight: 600;
+  margin: 20rpx 0;
+}
+.sector .sector-button{
+  display: flex;
+  justify-content: center;
+  border: tan 1rpx solid;
+  margin: 10rpx 0;
+}
+.sector-button .label{
+  border: darkblue 4rpx solid;
+  width: 25%;
+  height: 50rpx;
+  line-height: 50rpx;
+  text-align: center;
+}
+.sector .sector-content{
+  /* height: 100rpx; */
+  border-radius: 20rpx;
+}
+.sector-content .content-title{
+  text-align: center;
+  font-size: 32rpx;
+  font-weight: 600;
+  margin: 20rpx 0;
+}
+.sector-content .content-note{
+  margin:20rpx 10rpx;
+
+}
+.sector-content .content-group{
+  margin: 20rpx 10rpx;
+  
+}
+.content-group .title{
+  font-weight: 600;
+  font-size: 32rpx;
+  text-align: center;
+  margin-bottom: 20rpx;
+}
+.content-group .content{
+  background-color: cornsilk;
+  padding: 10rpx;
+  border-radius: 20rpx;
+  margin-bottom: 20rpx;
+
+}

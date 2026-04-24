@@ -1,0 +1,52 @@
+<view class="main">
+  <view class="login"> 
+    <view class="icon">
+      <image src="{{userInfo.avatarUrl}}"></image>
+    </view>
+    <view class="txt" style="margin-top:10rpx;">{{userInfo.nickName}}</view>
+    <view class="txt" style="font-size:24rpx;">[{{userInfo.rank}}]</view>
+  </view>
+  <!-- 官职 -->
+  <view class='record'>
+    <view class='intro'>所授官职</view>
+    <view class='intro'></view>
+    <view class="result" wx:if="{{userInfo.job}}">{{userInfo.job}}</view>
+    <view class="result" wx:if="{{!userInfo.job}}">无官一身轻</view>
+  </view>
+  <!-- 爵位 -->
+  <view class='record'>
+    <view class='intro'>获封爵位</view>
+    <view class='intro'></view>
+    <view class="result" wx:if="{{userInfo.lord}}">{{userInfo.lord}}</view>
+    <view class="result" wx:if="{{!userInfo.lord}}">白身</view>
+  </view>
+  <!-- 出席 -->
+  <view class='record'>
+    <view class='intro'>出席次数</view>
+    <view class='intro'></view>
+    <view class="result">{{userInfo.visit}} 次</view>
+  </view>
+  <!-- 积分 -->
+  <view class='record'>
+    <view class='intro'>个人积分</view>
+    <view class='intro'></view>
+    <view class="result">{{userInfo.score}} 分</view>
+  </view>
+  <!-- 出题 -->
+  <view class='record'>
+    <view class='intro'>所出选题</view>
+    <view class="result">
+      <view wx:for="{{suaXtList}}" wx:key="id">
+        {{item.title}} {{item.min}}-{{item.max}}
+      </view>
+    </view>
+  </view>
+  <view class='record'>
+    <view class='intro'>所供书籍</view>
+    <view class="result">
+      <view wx:for="{{suaBkList}}" wx:key="id">
+        {{item.status}} / {{item._bookName}}
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,61 @@
+.title-group{
+  /* border: gold 1rpx solid; */
+  height: 240rpx;
+}
+.title-group > view{
+  text-align: center;
+}
+.answer-group{
+  /* border: gold 1rpx solid; */
+  font-size: 24rpx;
+}
+.photo-array{
+  display: flex;
+  justify-content: space-evenly;
+  margin: 20rpx 0;
+}
+.both{
+  height: 300rpx;
+  width: 300rpx;
+  border-radius: 50rpx;
+}
+.img-if{
+  border: royalblue 10rpx solid;
+}
+.img-not{
+  border: green 1rpx solid;
+}
+.show-result{
+  height: 200rpx;
+  line-height: 200rpx;
+  font-size: 24rpx;
+}
+.button-group{
+  /* border: gold 1rpx solid; */
+  display: flex;
+  justify-content: center;
+  margin: 30rpx 0;
+}
+.button-group > button{
+  width: 150rpx;
+  height: 60rpx;
+  border-radius: 10rpx;
+  line-height: 60rpx;
+  font-size: 24rpx;
+}
+.photo-array .real-ans{
+  height: 200rpx;
+  width: 200rpx;
+  border-radius: 20rpx;
+}
+.img-if{
+  border: royalblue 10rpx solid;
+}
+.img-not{
+  border: green 1rpx solid;
+}
+.qst-des{
+  text-align: center;
+  font-size: 30rpx;
+  margin: 20rpx 0;
+}

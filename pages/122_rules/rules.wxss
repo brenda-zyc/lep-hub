@@ -1,0 +1,19 @@
+.whole{
+  margin: 20rpx;
+}
+.label-group{
+  display: flex;
+  justify-content: space-around;
+}
+.label-group .label{
+  border: 1rpx dashed green;
+  width: 80rpx;
+  text-align: center;
+}
+.terms-group{
+  margin: 20rpx;
+}
+.terms-group > view{
+  margin: 20rpx 0;
+  border-bottom: green;
+}

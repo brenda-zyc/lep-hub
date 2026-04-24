@@ -1,0 +1,64 @@
+<view class="expansion">
+  <view class="expansion-show">
+    <text>筛选显示条件</text>
+    <image wx:if="{{!qstSearch[0]}}" src="/img/left.png" bindtap="searchOption" data-qstS="0"></image>
+    <image wx:if="{{qstSearch[0]}}" src="/img/down.png" bindtap="searchOption" data-qstS="0"></image>
+  </view>
+
+  <!-- 产品大类选择 -->
+  <checkbox-group wx:if="{{qstSearch[0]}}" class="qst-choice" bindchange="checkQst0">
+    <checkbox class="my-choice" value="{{item}}" wx:for="{{qstRange}}" wx:key="id" checked="{{chooseAll[0]}}" wx:for-index="qstIdx" wx:if="{{qstIdx!=8}}">{{item}}</checkbox>
+    <checkbox class="my-choice" value="{{item}}" wx:for="{{qstRange}}" wx:key="id" checked="{{cq08}}" wx:for-index="qstIdx" wx:if="{{qstIdx==8}}">{{item}}</checkbox>
+  </checkbox-group>
+
+  <!-- 题型选择 -->
+  <checkbox-group wx:if="{{qstSearch[0]}}" class="qst-choice" bindchange="checkQst1">
+    <checkbox class="my-choice" value="{{item}}" wx:for="{{qstType}}" wx:key="id" checked="{{chooseAll[1]}}">{{item}}</checkbox>
+  </checkbox-group>
+
+  <!-- 难度选择 -->
+  <checkbox-group wx:if="{{qstSearch[0]}}" class="qst-choice" bindchange="checkQst2">
+    <checkbox class="my-choice" value="{{item}}" wx:for="{{qstDiff}}" wx:key="id" checked="{{chooseAll[2]}}">{{item}}</checkbox>
+  </checkbox-group>
+
+  <!-- 出题人选择 -->
+  <checkbox-group wx:if="{{qstSearch[0]}}" class="qst-choice" bindchange="checkQst3">
+    <checkbox class="my-choice" value="{{item}}" wx:for="{{designIn}}" wx:for-index="dsiIdx" wx:if="{{dsiIdx!='全选/不选'}}" wx:key="id" checked="{{chooseAll[3]}}" >{{dsiIdx}}</checkbox>
+    <checkbox class="my-choice" value="{{item}}" wx:for="{{designIn}}" wx:for-index="dsiIdx" wx:if="{{dsiIdx=='全选/不选'}}" wx:key="id" checked="{{cq00}}">{{dsiIdx}}</checkbox>
+  </checkbox-group>
+
+  <!-- 按关键字搜索 -->
+  <view class="expansion-show">
+    <text>按关键字搜索</text>
+    <image wx:if="{{!qstSearch[1]}}" src="/img/left.png" bindtap="searchOption" data-qstS="1"></image>
+    <image wx:if="{{qstSearch[1]}}" src="/img/down.png" bindtap="searchOption" data-qstS="1"></image>
+  </view>
+  <view class="search-group" wx:if="{{qstSearch[1]}}">
+    <input type="text" placeholder="请输入你要查找的内容" bindinput="searchByKeyword" placeholder-class="search-ph"></input>
+  </view>
+
+  <!-- 符合要求的题库 -->
+  <view class="base-group">
+    <view class="chosen-data">已显示{{dataChosen.length}}题 / 符合条件共{{chosenQtt}}题（题库总计{{allQst}}题）</view>
+    <view class="single-qst" wx:for="{{dataChosen}}" data-chs="{{chs}}" wx:for-index="chs" bindtap="editQuestion" wx:key="id" bindlongpress="deleteQuestion">
+      <view class="single-name">
+        <text>出题：{{item.raiserName}}</text>
+        <text>难度：{{item.difficulty[0]}}</text>
+        <text>分类：{{item.class}}</text>
+      </view>  
+      <view class="single-name">
+        <text>题型：{{item.type}}</text>
+        <text>状态：{{item.status}}</text>
+        <text>答案：{{item.answer}}</text>
+      </view> 
+      <view class="single-name">题面：{{item.question}}</view>
+      <view class="single-answ" wx:if="{{item.type!='是非题'}}">
+        <view class="answ-cont" wx:for="{{item.choice}}" wx:key="id" wx:for-item="answ" wx:for-index="idx3">
+          <view>{{idx3}}.</view>
+          <view>{{answ}}</view>
+        </view>
+      </view>
+    </view>
+    <view class="show-more" wx:if="{{showMore.question}}" bindtap="showMoreContent" data-note="question">点我加载更多</view>
+  </view>
+</view>

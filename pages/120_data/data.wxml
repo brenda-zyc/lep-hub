@@ -1,0 +1,69 @@
+<view class="background">
+  <!-- 往期会议2026H1 -->
+  <view class='chan-group' wx:for="{{history}}" wx:key="id">
+    <view class='title' bindtap="collapse" data-list="往期" data-beg="{{item[1]}}" data-end="{{item[2]}}" data-name="{{item[0]}}">
+      <view class="h1">往期会议{{item[0]}}</view>
+      <view class="tri">
+        <image wx:if="{{showList[item[0]]%2==0}}" src="/img/left.png"></image>
+        <image wx:if="{{showList[item[0]]%2==1}}" src="/img/down.png"></image>
+      </view>
+    </view>
+    <view class="name2 n2" >
+      <navigator class="act-unit" wx:for="{{allHis[item[0]]}}" wx:key="id" wx:for-item="subitem" url="/pages/121_history/history?idx={{subitem.h1}}&name={{item[0]}}" wx:for-index="idx">{{subitem.h1}}期-{{subitem.subname}}</navigator>
+    </view>
+  </view>
+
+
+  <!-- 往期会议2025H2 -->
+  <!-- <view class='chan-group'>
+    <view class='title' bindtap="collapse" data-list="往期">
+      <view class="h1">往期会议2025H2</view>
+      <view class="tri">
+        <image wx:if="{{showList['往期']%2==0}}" src="/img/left.png"></image>
+        <image wx:if="{{showList['往期']%2==1}}" src="/img/down.png"></image>
+      </view>
+    </view>
+    <view class="name2 n2" >
+      <navigator class="act-unit" wx:for="{{act25h2}}" wx:key="id" url="/pages/121_history/history?idx={{item.h1}}" wx:for-index="idx">{{item.h1}}期-{{item.subname}}</navigator>
+    </view>
+  </view> -->
+  <!-- 往期会议2025H1 -->
+  <!-- <view class='chan-group'>
+    <view class='title' bindtap="collapse" data-list="往期">
+      <view class="h1">往期会议2025H1</view>
+      <view class="tri">
+        <image wx:if="{{showList['往期']%2==0}}" src="/img/left.png"></image>
+        <image wx:if="{{showList['往期']%2==1}}" src="/img/down.png"></image>
+      </view>
+    </view>
+    <view class="name2 n2" >
+      <navigator class="act-unit" wx:for="{{act25h1}}" wx:key="id" url="/pages/121_history/history?idx={{item.h1}}" wx:for-index="idx">{{item.h1}}期-{{item.subname}}</navigator>
+    </view>
+  </view> -->
+  <!-- 往期会议2024H2 -->
+  <!-- <view class='chan-group'> 
+    <view class='title' bindtap="collapse" data-list="往期">
+      <view class="h1">往期会议2024H2</view>
+      <view class="tri">
+        <image wx:if="{{showList['往期']%2==0}}" src="/img/left.png"></image>
+        <image wx:if="{{showList['往期']%2==1}}" src="/img/down.png"></image>
+      </view>
+    </view>
+    <view class="name2 n2" >
+      <navigator class="act-unit" wx:for="{{act24h2}}" wx:key="id" url="/pages/121_history/history?idx={{item.h1}}" wx:for-index="idx">{{item.h1}}期-{{item.subname}}</navigator>
+    </view>
+  </view> -->
+  <!-- 往期会议2024H1 -->
+  <!-- <view class='chan-group'>
+    <view class='title' bindtap="collapse" data-list="往期">
+      <view class="h1">往期会议2024H1</view>
+      <view class="tri">
+        <image wx:if="{{showList['往期']%2==0}}" src="/img/left.png"></image>
+        <image wx:if="{{showList['往期']%2==1}}" src="/img/down.png"></image>
+      </view>
+    </view>
+    <view class="name2 n2" >
+      <navigator class="act-unit" wx:for="{{act24h1}}" wx:key="id" url="/pages/121_history/history?idx={{item.h1}}" wx:for-index="idx">{{item.h1}}期-{{item.subname}}</navigator>
+    </view>
+  </view> -->
+</view>

@@ -1,0 +1,32 @@
+<view class='apply-group'>
+<!-- 现任官员团队 -->
+<view class='h1'>现任与历任官员团队</view>
+<view class='func-unit' wx:for="{{offTitle}}" wx:key="id" wx:for-index="idx">
+  <view class='sub-title-group'>
+    <view class="h2">
+      <view>● 任期：{{item}} <text wx:if="{{item==current}}" style="font-weight: 1000;">（现任）</text></view>
+      <view>● 时间：{{officer[item].time}}</view>
+    </view>
+  </view>
+  <view class='team-group1'>
+    <view class="president">
+      <text class='name n1'>{{officer[item].a.title[0]}}</text>
+      <text class="name n1">{{officer[item].a.title[1]}}</text>
+      <view class='but pre'>
+        <image class="pic p1" src="{{officer[item].a.avatarUrl}}"></image>
+      </view>
+      <text class="name n1">{{officer[item].a.name}}</text>
+    </view>
+    <view class="otherOff">
+      <view class='officer' wx:for="{{officer[item]}}" wx:key="id" wx:for-item="indi" wx:for-index="ix2" wx:if="{{ix2!='a'&&ix2!='time'}}">
+        <text class='name n2'>{{indi.title[0]}}</text>
+        <text class="name n2">{{indi.title[1]}}</text>
+        <view class='but nopre'>
+          <image class="pic p2" src="{{indi.avatarUrl}}"></image>
+        </view>
+        <text class="name n2">{{indi.name}}</text>
+      </view>
+    </view>
+  </view>
+</view>
+</view>

@@ -1,0 +1,126 @@
+<view class="main">
+  <!-- 图标 -->
+  <view class="logo"> 
+    <image src="cloud://seradisccloud-100-4oka3.7365-seradisccloud-100-4oka3-1300058667/hobbyGroup/flag2023.png"></image>
+  </view>
+  <!-- 主体部分 -->
+  <view class="flag-module">
+    <!-- 全员总进度 -->
+    <view class="schedule-group">
+      <view>全体成员总进度 <text style="font-size: 30rpx;">{{rateAll[0]}}%</text></view>
+      <!-- 全体人员总进度表 -->
+      <view class="progress-bar pb1">
+        <image wx:for="{{rateAll[1]}}" wx:key="id" src="/img/green.png"></image>
+        <image wx:for="{{100-rateAll[1]}}" wx:key="id" src="/img/gray.png"></image>
+      </view>
+      <!-- 编辑时间示意 -->
+      <view style="font-size: 20rpx; display: flex;justify-content: center;">
+        <view style="margin-right: 20rpx; font-weight: bold;">上次编辑： </view>
+        <view style="margin-right: 20rpx; color: red;"> 30天以上 </view>
+        <view style="margin-right: 20rpx; color: orange;"> 7天以上 </view>
+        <view style="margin-right: 20rpx; color: blueviolet;"> 1-7天 </view>
+        <view style="margin-right: 20rpx; color: blue;"> 1天以内 </view>
+      </view>
+    </view>
+
+    <!-- 团队成绩 -->
+    <view class="team-group">
+      <view class="team-info {{idx==abc?'tib':'tia'}}" wx:for="{{teamRate}}" wx:key="id" wx:for-index="idx" data-abc="{{idx}}" bindtap="showTeamRes">
+        <view>{{idx}}队：{{teamRate[idx]}}%</view>
+        <view style="font-size: 20rpx; margin-top: 10rpx;">队员：{{teamList[idx].length}}人</view>
+        <view style="font-size: 20rpx; margin-top: 10rpx;">队长：{{myData.captains[idx]}}</view>
+      </view>
+    </view>
+
+    <!-- 排序功能 -->
+    <view class="index">
+      <view style="font-size: 24rpx; margin-top: 20rpx;">单击上方队伍查看队员</view>
+      <view class="rank-index" bindtap="indexIt" data-a="ind">
+        <view>排名排序</view>
+        <image wx:if="{{rankIndex[0]==0}}" src="/img/index.png"></image>
+        <image wx:if="{{rankIndex[0]%2==0 && rankIndex[0]!=0}}" src="/img/index-up.png"></image>
+        <image wx:if="{{rankIndex[0]%2==1}}" src="/img/index-down.png"></image>
+      </view>
+      <view class="rank-index" bindtap="indexIt" data-a="edt">
+        <view>时间排序</view>
+        <image wx:if="{{rankIndex[1]==0}}" src="/img/index.png"></image>
+        <image wx:if="{{rankIndex[1]%2==0 && rankIndex[1]!=0}}" src="/img/index-up.png"></image>
+        <image wx:if="{{rankIndex[1]%2==1}}" src="/img/index-down.png"></image>
+      </view>      
+    </view>
+
+    <!-- 时间流逝百分比 -->
+    <view class="time">
+      <view style="width:110rpx; text-align:right;"> 时间 {{rop}}%</view>
+      <view class="progress-bar pb2" style="justify-content: center; width: 100%;">
+        <image wx:for="{{rop}}" wx:key="id" src="/img/green.png"></image>
+        <image wx:for="{{100-rop}}" wx:key="id" src="/img/gray.png"></image>
+      </view>
+    </view>
+
+    <!-- 个人进度表集合 -->
+    <view class="indi-group" wx:for="{{allFlag}}" wx:key="id" wx:for-index="idx" wx:if="{{allFlag[idx].show==true}}">
+
+      <!-- 个人信息 -->
+      <view class="indi-top" wx:if="{{item.cont}}">
+        <view class="my-info">
+          <image src="{{item.avatarUrl}}"></image>
+          <view>{{item.nickName}}</view>
+        </view>
+        <view class="my-title">
+          <view class="show-progress">
+            <view class="show-flag show-idx">{{item.team[0]}}</view>
+            <view class="show-progress-title">个人总进度 <text style="font-size: 24rpx;">{{item.finish[0]}}% <text style="margin-left: 40rpx;">难度 {{item.difficulty}}，排名 {{item.myIndex}}</text></text></view>
+            <image class="show-flag" src="/img/left.png" wx:if="{{!(showFlag[idx]%2)}}" bindtap="showFlagIndi" data-idx="{{idx}}"></image>
+            <image class="show-flag" src="/img/down.png" wx:if="{{showFlag[idx]%2}}" bindtap="showFlagIndi" data-idx="{{idx}}"></image>
+          </view>
+          <view class="progress-bar pb2">
+            <image wx:for="{{item.finish[1]}}" wx:key="id" src="/img/green.png"></image>
+            <image wx:for="{{100-item.finish[1]}}" wx:key="id" src="/img/gray.png"></image>
+          </view>
+          <view class="example">共 {{item.flag.length}} 组 {{item.qtt}} 条，上次操作：<text style="color: {{myColor[idx]}};">{{item.zEdit[0][1]}}</text>，考核度：<text style="color: green;" wx:if="{{item.finish[3]>=checkRate}}">{{item.finish[3]}}%</text><text wx:if="{{item.finish[3]<checkRate}}">{{item.finish[3]}}%</text></view>
+        </view>
+      </view>
+
+      <!-- 逐个条目 -->
+      <view class="indi-bot {{sub.rate==100?'hundred':''}}" wx:key="id" wx:for="{{item.flag}}" wx:for-item="sub" wx:for-index="sidx" wx:if="{{showFlag[idx]%2}}" data-idx="{{idx}}" data-sidx="{{sidx}}">
+        <view class="target-left">
+          <view class="item-h1">{{sub.name}}</view>
+          <view class="item-h2">目标：{{sub.tar}} {{sub.unit}}</view>
+          <view class="item-h2">当前：{{sub.now}} {{sub.unit}}</view> 
+        </view>
+        <view class="target-right">
+          <view class="display-group">
+            <button disabled="{{protect2k}}" bindtap="plusOne" wx:if="{{isAdmin && tbeAll[idx][sidx][0]==false}}" data-sidx="{{sidx}}" data-idx="{{idx}}">
+              <image src="{{myData.picture.forw}}"></image>
+            </button>
+            <button disabled="{{protect2k}}" bindtap="minusOne" wx:if="{{isAdmin &&tbeAll[idx][sidx][0]==true}}" data-sidx="{{sidx}}" data-idx="{{idx}}">
+              <image src="{{myData.picture.back}}"></image>
+            </button>
+            <view class="display-season" wx:key="id" wx:for="{{4}}" wx:for-index="fidx">
+              {{season[fidx]}}: {{sub.ssn[fidx]}}
+            </view>
+            <image src="{{myData.picture.cale}}" bindtap="showHistory" data-sidx="{{sidx}}" data-idx="{{idx}}"></image>
+          </view>
+          <view class="display-group2">
+            <view class="progress-bar pb3">
+              <image wx:for="{{sub.rate}}" wx:key="id" src="/img/green.png"></image>
+              <image wx:for="{{100-sub.rate}}" wx:key="id" src="/img/gray.png"></image>
+              <view>{{sub.rate}}%</view>
+            </view>
+            <view class="edit-group">
+              <view>上次推进：<text style="color: {{allColor[idx][sidx]}};">{{sub.zEdit[0][1]}}</text></view>
+            </view>
+          </view>
+
+          <view class="single-note">
+            <view>备注：{{sub.note}}</view>
+          </view>
+          <view class="show-history" wx:if="{{tbeAll[idx][sidx][1]}}">
+            <view wx:for="{{sub.zEdit}}" wx:for-item="zdt" wx:key="key" wx:if="{{zdt[1]!='尚未开始'}}">{{zdt[1]}}</view>
+          </view>
+        </view>
+      </view> 
+    </view>
+  </view>
+</view>

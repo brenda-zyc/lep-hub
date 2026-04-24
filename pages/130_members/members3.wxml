@@ -1,0 +1,41 @@
+<!-- 现任官员团队 -->
+<view class='h1'>{{current}}LEP会员与友人管理界面</view>
+<loginMod bind:myevent="onMyEvent" wx:if="{{!userInfo}}"></loginMod>
+
+<view class='func-unit' wx:if="{{userInfo}}">
+  <view class='team-group'>
+    <view class='member ma' wx:for="{{basicInfo.members}}" wx:key="id" wx:for-index="ix2">
+      <view bind:tap="changeToFriOrMem" data-idx="members" data-idy="friends" data-idz="{{ix2}}">
+        <view class="name">{{item.alias}}</view>
+        <image class="pic" src="{{item.avatarUrl}}"></image>
+        <view class="name">{{item.title}}</view>
+      </view>
+    </view>
+  </view> 
+</view>
+
+<view class='func-unit' wx:if="{{userInfo}}">
+  <view class='team-group'>
+    <view class='member ma' wx:for="{{basicInfo.otherTM}}" wx:key="id" wx:for-index="ix2">
+      <view bind:tap="changeToFriOrMem" data-idx="friends" data-idy="members" data-idz="{{ix2}}">
+        <view class="name">{{item.club}}</view>
+        <view class="name">{{item.alias}}</view>
+        <image class="pic" src="{{item.avatarUrl}}"></image>
+        <view class="name">{{item.title}}</view>
+      </view>
+    </view>
+  </view> 
+</view>
+
+<view class='func-unit' wx:if="{{userInfo}}">
+  <view class='team-group'>
+    <view class='member ma' wx:for="{{basicInfo.guest}}" wx:key="id" wx:for-index="ix2">
+      <view bind:tap="changeToFriOrMem" data-idx="friends" data-idy="members" data-idz="{{ix2}}">
+        <view class="name">{{item.club}}</view>
+        <view class="name">{{item.alias}}</view>
+        <image class="pic" src="{{item.avatarUrl}}"></image>
+        <view class="name">{{item.title}}</view>
+      </view>
+    </view>
+  </view> 
+</view>

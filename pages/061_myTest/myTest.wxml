@@ -1,0 +1,102 @@
+<view class="container">
+  <view class="greet" wx:if="{{myPaper}}">{{userInfo.nickName}}，祝你考出好成绩！</view>
+  <view class="title">OEM渠道产品知识测试</view>
+  <view class="title" wx:if="{{myPaper}}">{{myPaper.dateChs[0]}}年{{myPaper.dateChs[1]}}_{{myPaper.version}}</view>
+  <view class="title" wx:if="{{myAnswer}}">{{myAnswer.dateChs[0]}}年{{myAnswer.dateChs[1]}}_{{myAnswer.version}}</view>
+  <view class="range-group" wx:if="{{myPaper}}"> 
+    <view class="range" wx:for="{{myPaper.myProduct}}" wx:key="id">{{item}}</view>
+  </view>
+  <view class="range-group" wx:if="{{myAnswer}}"> 
+    <view class="range" wx:for="{{myAnswer.myProduct}}" wx:key="id">{{item}}</view>
+    
+  </view> 
+  <!-- <text>{{myAnswer.test}}</text> -->
+  <view class="greet" style="color: red;margin-top: 40rpx;" wx:if="{{myPaper}}">考试过程中请不要接电话哟~</view>
+  <view class="greet" style="margin-top: 40rpx;" wx:if="{{myAnswer}}">您的完卷时间是{{myAnswer.rTime}}，得{{myAnswer.result}}分</view>
+  <!-- <view class="greet" style="margin-top: 40rpx;" wx:if="{{myAnswer}}">在新的算法中，您的分数是{{tScore['单选题']+tScore['多选题']+tScore['是非题']}}分</view> -->
+
+  <!-- 单选题做题 -->
+  <view class="qst-group" wx:if="{{myPaper}}">
+    <view class="qst-name">单选题（共{{myPaper.score[0]}}题，每题{{myPaper.score[3]}}分）</view>
+    <view class="single-qst" wx:for="{{myPaper.singleQ}}" wx:key="id" wx:for-index="idx">
+      <view class="single-name">{{idx+1}}. {{item.question}}</view>
+      <radio-group class="single-answ" bindchange="productChs" data-idx="{{idx}}" data-cat="单选题">
+        <radio class="answ-cont" value="{{idx2}}" wx:for="{{item.choice}}" wx:key="id" wx:for-item="choi" wx:for-index="idx2">
+          <text >{{idx2}}. </text>
+          <text >{{choi}}</text>
+        </radio>
+      </radio-group>
+    </view>
+  </view>
+  <!-- 单选题对答案 -->
+  <view class="qst-group" wx:if="{{myAnswer}}">
+    <view class="qst-name">单选题（共{{myAnswer.score[0]}}题，每题{{myAnswer.score[3]}}分，得{{tScore['单选题']}}分）</view>
+    <view class="single-qst" wx:for="{{myAnswer.singleQ}}" wx:key="id" wx:for-index="idx">
+      <view class="single-name">{{idx+1}}. {{item.question}}</view>
+      <view class="single-answ" data-idx="{{idx}}" data-cat="单选题">
+        <view class="answ-cont" value="{{idx2}}" wx:for="{{item.choice}}" wx:key="id" wx:for-item="choi" wx:for-index="idx2">{{idx2}}. {{choi}}</view>
+      </view>
+      <view class="single-name" wx:if="{{rorw['单选题'][idx]=='正确'}}" style="color: royalblue;margin: 20rpx;">{{rorw['单选题'][idx]}}，你的回答：{{myAnswer.myAnsw['单选题'][idx]}}，正确答案：{{item.answer}}</view>
+      <view class="single-name" wx:if="{{rorw['单选题'][idx]=='错误'}}" style="color: red;margin: 20rpx;">{{rorw['单选题'][idx]}}，你的回答：{{myAnswer.myAnsw['单选题'][idx]}}，正确答案：{{item.answer}}</view>
+    </view>
+  </view>
+  <!-- 多选题做题 -->
+  <view class="qst-group" wx:if="{{myPaper}}">
+    <view class="qst-name">多选题（共{{myPaper.score[1]}}题，每题{{myPaper.score[4]}}分）</view>
+    <view class="single-qst" wx:for="{{myPaper.multiQ}}" wx:key="id" wx:for-index="idx">
+      <view class="single-name">{{idx+1}}. {{item.question}}</view>
+      <checkbox-group class="single-answ" bindchange="productChs" data-idx="{{idx}}" data-cat="多选题">
+        <checkbox class="answ-cont" value="{{idx2}}" wx:for="{{item.choice}}" wx:key="id" wx:for-item="choi" wx:for-index="idx2">{{idx2}}. {{choi}}</checkbox>
+      </checkbox-group>
+    </view>
+  </view>
+  <!-- 多选题对答案 -->
+  <view class="qst-group" wx:if="{{myAnswer}}">
+    <view class="qst-name">多选题（共{{myAnswer.score[1]}}题，每题{{myAnswer.score[4]}}分，得{{tScore['多选题']}}分）</view>
+    <view class="single-qst" wx:for="{{myAnswer.multiQ}}" wx:key="id" wx:for-index="idx">
+      <view class="single-name">{{idx+1}}. {{item.question}}</view>
+      <view class="single-answ" data-idx="{{idx}}" data-cat="多选题">
+        <view class="answ-cont" value="{{idx2}}" wx:for="{{item.choice}}" wx:key="id" wx:for-item="choi" wx:for-index="idx2">{{idx2}}. {{choi}}</view>
+      </view>
+      <view class="single-name" wx:if="{{rorw['多选题'][idx]=='正确'}}" style="color: royalblue;margin: 20rpx;">{{rorw['多选题'][idx]}}，你的回答：{{myAnswer.myAnsw['多选题'][idx]}}，正确答案：{{item.answer}}</view>
+      <view class="single-name" wx:if="{{rorw['多选题'][idx]=='错误'}}" style="color: red;margin: 20rpx;">{{rorw['多选题'][idx]}}，你的回答：{{myAnswer.myAnsw['多选题'][idx]}}，正确答案：{{item.answer}}</view>
+    </view>
+  </view>
+  <!-- 是非题做题 -->
+  <view class="qst-group" wx:if="{{myPaper}}">
+    <view class="qst-name">是非题（共{{myPaper.score[2]}}题，每题{{myPaper.score[5]}}分）</view>
+    <view class="single-qst" wx:for="{{myPaper.tfQ}}" wx:key="id" wx:for-index="idx">
+      <view class="single-name">{{idx+1}}. {{item.question}}</view>
+      <radio-group class="single-answ" bindchange="productChs" data-idx="{{idx}}" data-cat="是非题">
+        <radio  class="answ-cont" value="{{choi}}" wx:for="{{q3}}" wx:key="id" wx:for-item="choi">{{choi}}</radio>
+      </radio-group>
+    </view>
+  </view>
+  <!-- 是非题对答案 -->
+  <view class="qst-group" wx:if="{{myAnswer}}">
+    <view class="qst-name">是非题（共{{myAnswer.score[2]}}题，每题{{myAnswer.score[5]}}分，得{{tScore['是非题']}}分）</view>
+    <view class="single-qst" wx:for="{{myAnswer.tfQ}}" wx:key="id" wx:for-index="idx">
+      <view class="single-name">{{idx+1}}. {{item.question}}</view>
+      <!-- <view class="single-answ" data-idx="{{idx}}" data-cat="是非题">
+        <view class="answ-cont" value="{{choi}}" wx:for="{{q3}}" wx:key="id" wx:for-item="choi">{{choi}}</view>
+      </view> -->
+      <view class="single-name" wx:if="{{rorw['是非题'][idx]=='正确'}}" style="color: royalblue;margin: 20rpx;">{{rorw['是非题'][idx]}}，你的回答：{{myAnswer.myAnsw['是非题'][idx]}}，正确答案：{{item.answer}}</view>
+      <view class="single-name" wx:if="{{rorw['是非题'][idx]=='错误'}}" style="color: red;margin: 20rpx;">{{rorw['是非题'][idx]}}，你的回答：{{myAnswer.myAnsw['是非题'][idx]}}，正确答案：{{item.answer}}</view>
+    </view>
+  </view>
+
+  <!-- 公司信息 -->
+  <view class="company-info" wx:if="{{myPaper}}">
+    <picker class="comp-sub-info" range="{{spRegion}}" bindchange="spCH" data-spIdx="0">
+      <view wx:if="{{!spInfo[0]}}">请选择大区</view>
+      <view wx:if="{{spInfo[0]}}">{{spInfo[0]}}</view>
+    </picker>
+    <picker class="comp-sub-info" range="{{spRange[spInfo[0]]}}" bindchange="spCH" data-spIdx="1">
+      <view wx:if="{{!spInfo[1]}}">请选择公司</view>
+      <view wx:if="{{spInfo[1]}}">{{spInfo[1]}}</view>
+    </picker>
+  </view>
+  <input class="real-name" placeholder="请输入真名" bindinput="nInp" placeholder-class="real-name-ph"></input>
+
+  <button class="answ-submit" form-type="submit" type="primary" bindtap="answSubmit" wx:if="{{myPaper}}">提交考卷</button> 
+</view>

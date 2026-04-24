@@ -1,0 +1,37 @@
+.all{
+  padding-left: 5rpx;
+}
+.format{
+  /* width: 600rpx; */
+  /* border: springgreen 1rpx solid; */
+  display: inline-flex;
+  justify-content: flex-start;
+  /* white-space: nowrap; */
+  font-size: 20rpx;
+}
+.c0{
+  width: 45rpx;
+  border-right: 1rpx gray solid;
+  border-bottom: 1rpx gray solid;
+}
+.c1{
+  width: 25rpx;
+  border-right: 1rpx gray solid;
+  border-bottom: 1rpx gray solid;
+}
+.c11{
+  background-color: seashell;
+  width: 25rpx;
+  border-right: 1rpx gray solid;
+  border-bottom: 1rpx gray solid;
+}
+.c2{
+  background-color: seashell;
+  width: 60rpx;
+  border-right: 1rpx gray solid;
+  border-bottom: 1rpx gray solid;
+}
+.c4{
+  width: 400rpx;
+  border-right: 1rpx gray solid;
+}

@@ -1,0 +1,161 @@
+<view class="container">
+  <view class="title">飞利浦照明</view>
+  <view class="title">OEM渠道产品知识测试</view>
+
+  <!-- 登录按钮 -->
+  <view class="login"> 
+    <loginMod wx:if="{{!userInfo}}" bind:myevent="onMyEvent"></loginMod>
+    <logAfter wx:if="{{userInfo}}"></logAfter>
+    <view class="txt" wx:if="{{userInfo}}">欢迎使用，祝你考出好成绩</view>
+  </view>
+
+  <!-- 推出试卷 -->
+  <view class="contest-module" wx:if="{{userInfo.job=='Design-in'}}">
+    <view class="button {{buttonSet[0]%2==0?'bs1':'bs2'}}" data-idx="0" bindtap="plus1">推出试卷</view>
+    <view class="expansion" wx:if="{{buttonSet[0]%2}}">
+      <view class="qst-date">
+        <picker range="{{date[0]}}" bindchange="dateCH" data-idx3="0">{{dateChs[0]}}</picker>
+        <picker range="{{date[1]}}" bindchange="dateCH" data-idx3="1">{{dateChs[1]}}</picker>
+        <input placeholder="填备注" placeholder-class="ph-note" bindinput="paperNote"></input>
+      </view>
+      <view class="qst-nam">
+        <view>单选</view>
+        <view>多选</view>
+        <view>是非</view>
+      </view>
+      <view class="qst-nam">
+        <input placeholder="数量" placeholder-class="ph-qst" bindinput="numInp" data-idx2="0" value="{{name}}"></input>
+        <input placeholder="数量" placeholder-class="ph-qst" bindinput="numInp" data-idx2="1" value="{{name}}"></input>
+        <input placeholder="数量" placeholder-class="ph-qst" bindinput="numInp" data-idx2="2" value="{{name}}"></input>
+      </view>
+      <view class="qst-nam">
+        <input placeholder="分数" placeholder-class="ph-qst" bindinput="numInp" data-idx2="3" value="{{name}}"></input>
+        <input placeholder="分数" placeholder-class="ph-qst" bindinput="numInp" data-idx2="4" value="{{name}}"></input>
+        <input placeholder="分数" placeholder-class="ph-qst" bindinput="numInp" data-idx2="5" value="{{name}}"></input>
+      </view>
+      <view class="qst-scall">总分： {{score[0]*score[3]+score[1]*score[4]+score[2]*score[5]}}</view>
+      <checkbox-group class="qst-choice" bindchange="productChs">
+        <checkbox class="my-choice" value="{{item}}" wx:for="{{qstRange}}" wx:key="id" wx:for-index="idx" wx:if="{{idx!=8}}">{{item}}</checkbox>
+      </checkbox-group>
+      <button bindtap="submitTestPaper" form-type="reset">确定生成试卷</button>
+    </view>
+  </view>
+
+  <!-- 随机训练 -->
+  <!-- <view class="contest-module" wx:if="{{userInfo.job=='Design-in'}}">
+    <view class="button {{buttonSet[1]%2==0?'bs1':'bs2'}}" data-idx="1" bindtap="plus1">随机训练</view>
+    <view class="expansion" wx:if="{{buttonSet[1]%2}}">
+      <checkbox-group class="qst-choice" bindchange="productChs">
+        <checkbox class="my-choice" value="{{item}}" wx:for="{{qstRange}}" wx:key="id">{{item}}</checkbox>
+      </checkbox-group>
+      <button bindtap="randomTest">开始随机出题</button>
+    </view>
+  </view> -->
+
+  <!-- 查看试卷 -->
+  <view class="contest-module" wx:if="{{userInfo.job=='Design-in'}}">
+    <view class="button {{buttonSet[2]%2==0?'bs1':'bs2'}}" data-idx="2" bindtap="plus1">查看试卷</view>
+    <view class="expansion" wx:if="{{buttonSet[2]%2}}">
+      <view wx:for="{{allPaper}}" wx:key="id" wx:for-index="idx" bindtap="showReplyer" data-idx="{{idx}}">
+        <view class="single-paper">
+          <view>
+            <image src="/img/locked.png" wx:if="{{item.locked}}"></image>
+          <image src="/img/unlocked.png" wx:if="{{!item.locked}}" catchtap="navigateToEditPaper" catchlongpress="deletePaper" data-pid="{{item._id}}" data-idx="{{idx}}"></image>
+          {{item.dateChs[0]}}{{item.dateChs[1]}}经销商测试{{item.version}}</view>
+          <view class="company-info" wx:if="{{showReplyer[idx]}}">
+            <picker class="comp-sub-info" range="{{spRegion}}" bindchange="spCH" data-spIdx="0">
+              <view wx:if="{{!spInfo[0]}}">区域</view>
+              <view wx:if="{{spInfo[0]}}">{{spInfo[0]}}</view>
+            </picker>
+            <picker class="comp-sub-info" range="{{spRange[spInfo[0]]}}" bindchange="spCH" data-spIdx="1">
+              <view wx:if="{{!spInfo[1]}}">公司</view>
+              <view wx:if="{{spInfo[1]}}">{{spInfo[1]}}</view>
+            </picker>
+          </view> 
+        </view>
+        <view wx:if="{{showReplyer[idx]}}"> 
+          <view wx:for="{{thisPaper}}" wx:key="id" wx:for-item="papa" style="display: flex;" wx:for-index="idx5" data-idx="{{idx5}}" bindtap="lookupAnswer" data-cat="所有记录">
+            <view style="font-size: 20rpx; margin-left: 20rpx; width: 35rpx;">{{idx5+1}}</view>
+            <view class="record-time">{{papa.rTime}}</view>
+            <view class="record-name" style="width: 200rpx;" wx:if="{{papa.realName}}">{{papa.realName}}</view>
+            <view class="record-name" style="width: 200rpx;" wx:if="{{!papa.realName}}">{{papa.nickName}}</view>
+            <view class="record-name" style="width: 100rpx;">{{papa.spInfo[1]}}</view>
+            <view class="record-rslt" style="width: 40rpx;">{{papa.result}}</view>
+          </view>
+          <view class="show-more" wx:if="{{showMore.allReply}}" bindtap="showMoreContent" data-note="allReply">点我加载更多</view>
+        </view>
+      </view>
+      <view class="show-more" wx:if="{{showMore.allTest}}" bindtap="showMoreContent" data-note="allTest">点击加载更多</view>
+    </view>
+  </view>
+
+  <!-- 查看题库 -->
+  <view class="contest-module" wx:if="{{userInfo.job=='Design-in'}}">
+    <view class="button {{buttonSet[3]%2==0?'bs1':'bs2'}}" data-idx="3" bindtap="plus1">查看题库</view> 
+    <view class="expansion" wx:if="{{buttonSet[3]%2}}">
+      <searchMod qstRange="{{qstRange}}" qstDiff="{{qstDiff}}" qstType="{{qstType}}" designIn="{{designIn}}" cq0="{{cq0}}" cq1="{{cq1}}" cq2="{{cq2}}" cq3="{{cq3}}" edit="1"></searchMod>
+    </view>
+  </view>
+
+  <!-- 充实题库 -->
+  <view class="contest-module" wx:if="{{userInfo.job=='Design-in'}}">
+    <view class="button {{buttonSet[4]%2==0?'bs1':'bs2'}}" data-idx="4" bindtap="plus1">充实题库</view>
+    <view class="expansion" wx:if="{{buttonSet[4]%2}}">
+      <radio-group class="qst-choice" bindchange="myChoiceClass">
+        <radio class="my-choice" value="{{item}}" wx:for="{{qstRange}}" wx:key="id" wx:for-index="idx" wx:if="{{idx!=8}}">{{item}}</radio>
+      </radio-group>
+      <radio-group class="qst-choice" bindchange="myChoiceType">
+        <radio class="my-choice" value="{{item}}" wx:for="{{qstType}}" wx:key="id">{{item}}</radio>
+      </radio-group>
+      <radio-group class="qst-choice" bindchange="myChoiceDiff">
+        <radio class="my-choice" value="{{item}}" wx:for="{{qstDiff}}" wx:key="id">{{item}}</radio>
+      </radio-group>
+      <textarea class="input-qst" placeholder="请输入题面" focus="true" placeholder-class="ph-input" bindinput="qstName" value="{{name}}"></textarea>
+      <view class="input-ans-group" wx:if="{{myType!='是非题'}}" >
+        <textarea class="input-ans" placeholder="{{idx}}选项" focus="true" placeholder-class="ph-input" data-idx="{{idx}}" wx:key="id" wx:for="{{myAnswer}}" wx:for-index="idx" value="{{name}}" bindinput="qstChoice"></textarea>
+      </view>
+      <textarea class="input-ans right-ans" placeholder="请输入答案，举例“A”或者“ACD”" placeholder-class="ph-input" focus="true"  wx:if="{{myType!='是非题'}}" bindinput="qstRight" value="{{name}}"></textarea>
+      <textarea class="input-ans right-ans" placeholder="请输入答案，举例“是”或者“否”" placeholder-class="ph-input" focus="true"  wx:if="{{myType=='是非题'}}" bindinput="qstRight" value="{{name}}"></textarea>      
+      <button bindtap="submitQST" form-type="reset">确定生成题目</button>
+    </view>
+  </view>
+
+  <!-- 开始做题 -->
+  <view class="contest-module">
+    <view class="button {{buttonSet[5]%2==0?'bs1':'bs2'}}" data-idx="5" bindtap="plus1">开始做题</view>
+    <view class="expansion" wx:if="{{buttonSet[5]%2}}">
+      <view class="my-paper-group" wx:for="{{latestPaper}}" wx:key="id" bindtap="navigateToTest" wx:for-index="idx4" data-idx4="{{idx4}}">
+        OEM渠道产品知识测试{{item.dateChs[0]}}年{{item.dateChs[1]}}试题{{item.version}}
+      </view>
+    </view>
+  </view>
+
+  <!-- 历史成绩 -->
+  <view class="contest-module">
+    <view class="button {{buttonSet[6]%2==0?'bs1':'bs2'}}" data-idx="6" bindtap="plus1" bindlongpress="answerLocking">历史成绩<image wx:if="{{answerLock}}" style="width: 30rpx;height: 30rpx; margin-top: 20rpx;" src="/img/locked.png"></image></view>
+    <view class="expansion" wx:if="{{buttonSet[6]%2}}">
+      <!-- <view>您还没有考试记录</view> -->
+      <view class="record-group">
+        <view class="record-time">时间</view>
+        <view class="record-name">名称</view>
+        <view class="record-rslt">成绩</view>
+      </view>
+      <view class="record-group" wx:for="{{scoreHistory}}" wx:key="id" bindtap="lookupAnswer" wx:for-index="idx6" data-idx="{{idx6}}" data-cat="我的记录">
+        <view class="record-time">{{item.rTime}}</view>
+        <view class="record-name">{{item.dateChs[0]}}{{item.dateChs[1]}}经销商测试{{item.version}}</view>
+        <view class="record-rslt">{{item.result}}</view>
+      </view>
+      <view class="show-more" wx:if="{{showMore.myReply}}" bindtap="showMoreContent" data-note="myReply">点击加载更多</view>
+    </view>
+  </view>
+  <view class="test-button" wx:if="{{userInfo.nickName=='印尼山药蛋'}}">
+    <button bindtap="test">测试专用键1</button>
+    <button bindtap="test2">测试专用键2</button>
+  </view>
+
+  <!-- 版本记录 -->
+  <text style="font-size: 12rpx;margin-top: 50rpx;">当前版本：V{{version}} / 最新版本：V0.3.7</text>
+  <text wx:if="{{version!='0.3.7'}}" style="font-size: 12rpx;margin-top: 10rpx;color: red;">您当前不是最新版本，请从内存中彻底清除小程序，然后重新进入</text>
+</view>
+  <!-- 退出登录 --> 
+<button bindtap="quitLogin" wx:if="{{userInfo}}">退出登录</button> 

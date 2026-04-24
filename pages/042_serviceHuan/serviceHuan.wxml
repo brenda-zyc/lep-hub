@@ -1,0 +1,61 @@
+<view class="container">
+  <view class="title">
+    <view>{{huange.name}}</view>
+  </view>
+  <view class="info-group">
+    <view class="info-le">
+      <image class="avatar" src="{{huange.info.avatarUrl}}"></image>
+    </view>
+    <view class="info-ri">
+      <view class="info-text" wx:for="{{huange.info}}" wx:key="id" wx:for-index="idx" wx:if="{{idx!='avatarUrl'}}">{{idx}}： {{item}}</view>
+    </view>
+  </view>
+
+  <view class="sche-group">
+    <view class="selectDate">
+      <view class="goleft iconfont icon-jianzuo" bindtap="prevMonth">《</view>
+      <view class="date-wrap">
+        {{year}}年{{month}}月
+      </view>
+      <view class="goright iconfont icon-jianzuo" bindtap="nextMonth">》</view>
+    </view>
+    <view class="week">
+      <view class="single-day-s" wx:for="{{weekArr}}" wx:for-index="index" wx:for-item="item" wx:key="key">{{item}}</view>
+    </view>
+    <view class="date">
+      <block wx:for="{{dateArr}}" wx:for-index="index" wx:for-item="item" wx:key="key">
+        <view style="{{index ==0?'margin-left:'+ 79 *firstDay +'rpx;':''}}" class="normal {{index+1==day?'today':''}} {{index+1==day&&isClock?'clockOn':''}}"><view class="day">{{item}}</view></view>
+      </block>
+    </view>
+  </view>
+
+  <view class="item-group">
+    <view class="first-line">可选清单</view>
+    <view class="item-list">
+      <view class="item-single" wx:for="{{huange.project}}" wx:key="id" wx:for-index="idx">
+        <view class="first-column fc1" wx:if="{{idx!='aaa'}}">{{idx}}</view>
+        <view class="other-column fc1" wx:if="{{idx=='aaa'}}">{{item.demand}}</view>
+        <view class="other-column wd1">{{item.ability}}</view>
+        <view class="other-column wd1">{{item.teaching}}</view>
+        <view class="other-column wd1">{{item.discount}}</view>
+        <view class="other-column wd2">{{item.note}}</view>
+      </view>
+    </view>
+    <view class="item-add">
+      <button bindtap="addSwitch" wx:if="{{aSwit==false}}">点我增加项目</button>
+      <view class="input-group" wx:if="{{aSwit==true}}">
+        <input style="width: 200rpx;" placeholder="项目名称" bindinput="itemInput" data-ii="name"/>
+        <input style="width: 200rpx;" placeholder="教学/陪练" bindinput="itemInput" data-ii="type"/>
+        <input style="width: 200rpx;" placeholder="能力S/A/B/C" bindinput="itemInput" data-ii="ability"/>
+        <input style="width: 200rpx;" placeholder="教学S/A/B/C" bindinput="itemInput" data-ii="teaching"/>
+        <input style="width: 200rpx;" placeholder="遮口" bindinput="itemInput" data-ii="discount"/>
+      </view>
+      <view class="input-group" wx:if="{{aSwit==true}}">
+        <input style="width: 420rpx;" placeholder="备注" bindinput="itemInput" data-ii="note"/>
+      </view>
+      <button bindtap="submitItem" form-type="reset" wx:if="{{aSwit==true}}">提交</button>
+    </view>
+  </view>
+  <view></view>
+  <view></view>
+</view>

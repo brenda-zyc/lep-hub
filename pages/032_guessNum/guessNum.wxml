@@ -1,0 +1,43 @@
+<view class="main">
+  <!-- 欢迎界面 -->
+  <view class="welcome" wx:if="{{phrase==0}}">
+    <view class='welcome1'>欢迎来到</view>
+    <view class='welcome1'>猜数字游戏</view>
+    <view class='welcome2' bindtap="nextStep" data-phrase="0">开始游戏</view>
+  </view>
+  <!-- 说明界面 -->
+  <view class='welcome' wx:if="{{phrase==1}}" bindtap="nextStep" data-phrase="1">
+    <view class='welcome1'>第一步</view>
+    <view class='welcome1'>您需要先抽一张牌</view>
+    <view class='welcome2' bindtap="nextStep" data-phrase="1">老老实实去抽牌</view>
+  </view>
+  <!-- 游戏界面 -->
+  <view class="playing" wx:if="{{phrase>1}}">
+    <view class="board" wx:if="{{myBoard}}">
+      <image src="{{myBoard}}"></image>
+    </view>
+    <view class="board" wx:if="{{!myBoard}}">
+      <image src="{{pokerBack}}" bindtap="myBoard"></image>
+    </view>
+
+    <view class="operation-group">
+      <view class="poker">
+        <image src="{{pokerBack}}"></image>
+        <view>弃牌 {{oldPoker}}</view>
+      </view>
+      <view class="button-group">
+        <view class="changePoker" bindtap="changePoker">换一张牌</view>
+        <view class="refresh" bindtap="refresh">
+          <image src="/img/refresh.png"></image>
+        </view>
+        <view class="playingNum">{{54-oldPoker-newPoker}} 人正在游戏中</view>
+        <view class="quit" bindtap="quitGame">重置或结束游戏</view>
+        <view class="quit" bindtap="resetGame">官方键</view>
+      </view>
+      <view class="poker">
+        <image src="{{pokerBack}}"></image>
+        <view>新牌 {{newPoker}}</view>
+      </view>
+    </view>
+  </view>
+</view>

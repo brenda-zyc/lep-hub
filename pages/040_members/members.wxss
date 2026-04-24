@@ -1,0 +1,126 @@
+.apply-group{
+  border: 1rpx solid #f3efec;
+  margin: 0;
+  background-color: #f3efec;
+}
+.apply-group .func-unit{
+  margin:20rpx;
+  padding: 20rpx 0;
+  border-bottom: 4rpx dotted #81d8d0;
+
+}
+.sub-title-group .h1{
+  padding:40rpx 20rpx 10rpx 20rpx;
+  font-size: 48rpx;
+}
+.sub-title-group .h2{
+  padding: 20rpx;
+  font-size: 30rpx;
+  margin-bottom: 20rpx;
+  color: #666;
+}
+.func-unit .team-group1{
+  display: flex;
+  justify-content: start;
+  margin-bottom: 20rpx;
+  flex-wrap: wrap;
+}
+.team-group1 .officer{
+  width: 210rpx;
+  margin-right: 20rpx;
+  margin-bottom: 20rpx;
+  /* border: 1rpx solid red; */
+}
+.officer .but{
+  display: flex;
+  justify-content: center;
+  width: 210rpx;
+  height: 120rpx;
+  border-radius: 20rpx;
+  border: 2rpx dashed darkgoldenrod;
+  padding: 10rpx 0;
+} 
+/* .pic-del{
+  position: relative;
+  height: 0rpx;
+  right: -110rpx;
+  top: -130rpx;
+}
+.pic-del > image{
+  width: 30rpx;
+  height: 30rpx;
+} */
+.but .pic1{
+  width: 60rpx;
+  height: 120rpx;
+  border-radius: 20rpx;
+  margin-right: 10rpx;
+  /* border: 1rpx solid red; */
+}
+.but .pic2{
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 20rpx;
+  /* border: 1rpx solid red; */
+}
+.officer .name{
+  color: #666;
+  height: 50rpx;
+  line-height: 50rpx;
+  width: 210rpx;
+  display: flex;
+  font-size: 28rpx;
+  justify-content: center;
+  /* border: 1rpx solid red; */
+}
+
+.team-group2{
+  margin-top: 40rpx;
+}
+.team-group2 .member{
+  display: flex;
+  justify-content: start;
+  border-bottom: 1rpx solid #81d8d0;
+}
+.tg-1{
+  width: 80rpx;
+  text-align: center;
+  font-size: 24rpx;
+  /* border: 1rpx solid red; */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.tg-2{
+  width: 160rpx;
+}
+.tg-3{
+  width: 100rpx;
+}
+.avatar{
+  padding-top: 10rpx;
+}
+.avatar > image{
+  width:30rpx;
+  height:30rpx;
+  padding-top:5rpx;
+}
+.avatar .pic{
+  display: block;
+  width: 60rpx;
+  height: 60rpx;
+  border-radius: 15rpx;
+  align-items: center;
+  margin: auto;
+}
+.avatar .name{
+  color: #666;
+  height: 30rpx;
+  line-height: 30rpx;
+  font-size: 20rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: center;
+  /* border: 1rpx solid red; */
+}

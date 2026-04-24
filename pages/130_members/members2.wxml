@@ -1,0 +1,63 @@
+<!-- 现任官员团队 -->
+<view class='h1'>{{current}}LEP访客排排坐</view>
+<loginMod bind:myevent="onMyEvent" wx:if="{{!userInfo}}"></loginMod>
+<view class="desk" wx:if="{{userInfo}}">
+  <view>欢迎来到LEP双语头马俱乐部</view>
+  <view>请随意点击你喜爱的座位号落座</view>
+</view>
+<view class="adjust-number" wx:if="{{openid=='oEsN75XzWjhqdxK1ynlXtToFv4s8'||userInfo._openid==basicInfo.officer}}">
+  <image bind:tap="changeFive" src="/img/up2.png" data-drt="上移"/>
+  <image bind:tap="changeFive" src="/img/down2.png" data-drt="下移"/>
+</view>
+
+<view wx:if="{{shouldChange}}">
+  <view class="info-group">
+    <image style="width: 200rpx;height: 200rpx; margin: 20rpx;" src="{{userInfo.avatarUrl}}"/>
+  </view>
+  <view style="font-size: 24rpx;text-align: center;">你选择了{{series+1}}号位，请完善个人信息</view>
+  <!-- 名字 -->
+  <view class="info-group">
+    <view class="info-name">名字/Name：</view>
+    <input class="info-input single-input" type="text" placeholder="尽量输入中文4字符内，英文8字符内" placeholder-class="info-ph" wx:if="{{!userInfo.tmInfo.name[0]||userInfo.tmInfo.name[0].length==0||userInfo.tmInfo.name==undefined}}" bindinput="infoInput" data-ipt="name" data-ipti="0"/>
+    <view class="info-cfm" wx:if="{{!userInfo.tmInfo.name[0]||userInfo.tmInfo.name[0].length==0||userInfo.tmInfo.name==undefined}}" bindtap="infoSubmit" data-ipt="name">确定</view>
+    <view class="info-input fns single-input" wx:if="{{userInfo.tmInfo.name[0]}}">{{userInfo.tmInfo.name[0]}}</view>
+    <view class="info-cfm2" wx:if="{{userInfo.tmInfo.name[0]}}" bindtap="changeInfo" data-ite="name">更改</view>
+  </view>
+
+  <!-- 俱乐部 -->
+  <view class="info-group">
+    <view class="info-name">俱乐部/Club：</view>
+    <input class="info-input single-input" type="text" placeholder="四字符内，多俱乐部者，请填“XXX等”" placeholder-class="info-ph" wx:if="{{!userInfo.tmInfo.club||userInfo.tmInfo.club.length==0||userInfo.tmInfo.club==undefined}}" bindinput="infoInput" data-ipt="club"/>
+    <view class="info-cfm" wx:if="{{!userInfo.tmInfo.club||userInfo.tmInfo.club.length==0||userInfo.tmInfo.club==undefined}}" bindtap="infoSubmit" data-ipt="club">确定</view>
+    <view class="info-input fns single-input" wx:if="{{userInfo.tmInfo.club}}">{{userInfo.tmInfo.club}}</view>
+    <view class="info-cfm2" wx:if="{{userInfo.tmInfo.club}}" bindtap="changeInfo" data-ite="club">更改</view>
+  </view>
+
+  <!-- 教育抬头 -->
+  <view class="info-group">
+    <view class="info-name">抬头/Title：</view>
+    <input class="info-input single-input" type="text" placeholder="大写+数字，多抬头以/分隔，例：IP3/EH2" placeholder-class="info-ph" wx:if="{{!userInfo.tmInfo.title||userInfo.tmInfo.title.length==0||userInfo.tmInfo.title==undefined}}" bindinput="infoInput" data-ipt="title"/>
+    <view class="info-cfm" wx:if="{{!userInfo.tmInfo.title||userInfo.tmInfo.title.length==0||userInfo.tmInfo.title==undefined}}" bindtap="infoSubmit" data-ipt="title">确定</view>
+    <view class="info-input fns single-input" wx:if="{{userInfo.tmInfo.title}}">{{userInfo.tmInfo.title}}</view>
+    <view class="info-cfm2" wx:if="{{userInfo.tmInfo.title}}" bindtap="changeInfo" data-ite="title">更改</view>
+  </view>
+  <!-- 报名按钮 -->
+  <button class="info-submit" type="primary" bindtap="allSubmit" disabled="{{!ics}}">提交所有信息 Submit All</button>
+</view>
+
+<view class='func-unit' wx:if="{{userInfo}}">
+  <view class='team-group'>
+    <view class='member {{allGuests[ix2+100]?"ma":"mb"}}' wx:for="{{basicInfo.qttGuest}}" wx:key="id" wx:for-index="ix2">
+      <view wx:if="{{allGuests[ix2+100]}}" bind:tap="changeToFriends" data-idx="{{ix2}}" bind:longpress="delFriends">
+        <view class="name" style="font-size: 20rpx;">{{ix2+101}}</view>
+        <image class="pic" src="{{allGuests[ix2+100].avatarUrl}}"></image>
+        <view class="name" wx:if="{{allGuests[ix2+100]}}">{{allGuests[ix2+100].tmInfo.name[0]}}</view>
+      </view>
+      <view wx:if="{{!allGuests[ix2+100]}}" bind:tap="sitDown" data-series="{{ix2}}">
+        <view class="name" style="font-size: 20rpx;">{{ix2+101}}</view>
+        <image class="pic" src="/img/ganbu.png"></image>
+        <view class="name">点我入座</view>
+      </view>
+    </view>
+  </view> 
+</view>

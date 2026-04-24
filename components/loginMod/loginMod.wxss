@@ -1,0 +1,64 @@
+.login {
+  background-color: #f3efec;
+  padding: 40rpx;
+}
+.login .icon{
+  height: 200rpx;
+  width: 200rpx;
+  margin: auto;
+  padding: 0;
+  background-color: #f3efec;
+}
+button::after{
+  border: none;
+  /* background-color: #f3efec; */
+}
+.icon >image{
+  border: none;
+  height: 200rpx;
+  width: 200rpx;
+  border-radius: 40rpx;
+}
+.login .txt{
+  /* border: 1rpx solid red; */
+  line-height: 60rpx;
+  text-align: center;
+  margin: auto;
+}
+.login > button{
+  margin-top: 20rpx;
+}
+.login .item{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20rpx 0 20rpx 20rpx;
+  border-bottom: 1rpx solid #222;
+  height: 70rpx;
+}
+.fontS30{
+  font-size: 30rpx;
+}
+.item > button{
+  margin: 0;
+  background: none;
+  height: auto;
+  line-height: 1;
+  margin-right: 20rpx;
+}
+.item > button > image{
+  width: 70rpx;
+  height: 70rpx;
+  border-radius: 50%;
+}
+.item > input{
+  background-color: whitesmoke;
+  width: 300rpx;
+  border-radius: 10rpx;
+  border: 1rpx wheat dashed;
+  text-align: right;
+  padding-right: 10rpx;
+}
+.item .name-ph{
+  text-align: center;
+}

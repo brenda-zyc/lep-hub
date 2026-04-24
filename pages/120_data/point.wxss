@@ -1,0 +1,33 @@
+.no1-circle{
+  margin: 10rpx;
+}
+.no2-circle{
+  margin: 10rpx;
+  background-color: blanchedalmond;
+}
+.no3-circle-up{
+  font-size: 24rpx;
+  font-weight: 600;
+}
+.no3-circle-dn{
+  padding: 5rpx;
+  display:flex;
+  flex-wrap: wrap;
+  /* border: 1rpx solid blue; */
+}
+.no4-circle{
+  font-size: 20rpx;
+  width: 200rpx;
+  /* border: 1rpx solid brown; */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-right: 20rpx;
+}
+.test{
+  display: flex;
+  justify-content: flex-start;
+}
+.test > view{
+  width: 60rpx;
+}

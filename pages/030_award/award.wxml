@@ -1,0 +1,319 @@
+<view class='apply-group'>
+  <!-- 报名抬头 -->
+</view>
+<loginMod wx:if="{{!userInfo}}" bind:myevent="onMyEvent"></loginMod>
+<view class='wel-group'>
+  <swiper class='wel-pic' indicator-dots="true" autoplay="true" duration="3000" circular="true">
+    <swiper-item class='swiperitem' wx:for="{{intro.slidingPhoto}}" wx:key="id">
+      <image class='pic' src="{{item}}"></image>
+    </swiper-item>
+  </swiper>
+  <view class='head'>
+    <view class='h1'>L.E.P.双语头马俱乐部活动平台</view>
+    <navigator style="font-size: 24rpx; text-align: center;" url="/pages/050_mySeraDisc/mySeraDisc">版本 V1.8.17</navigator>
+    <view class='h3' wx:if="{{userInfo}}" bind:tap="itsme">
+      <text>欢迎你，{{userInfo.nickName}}</text>  <image src="{{userInfo.avatarUrl}}"></image></view>
+    <!-- <text class='h3' wx:if="{{!userInfo}}">请先登录</text> -->
+    
+  </view>
+</view>
+<!-- <view class="background" wx:if="{{userInfo}}"> -->
+  <view class="background">
+  <!-- L.E.P. -->
+  <view class='chan-group'>
+    <view class='title' bindtap="collapse" data-list="头马">
+      <view class="h1">L.E.P. Toastmasters V2.0</view>
+      <view class="tri">
+        <image wx:if="{{showList['头马']%2==0}}" src="/img/left.png"></image>
+        <image wx:if="{{showList['头马']%2==1}}" src="/img/down.png"></image>
+      </view>
+    </view>
+    <view class="name2 n2" wx:if="{{showList['头马']%2==1}}">
+      <navigator class="act-unit2" url="/pages/110_nextA/nextA+">
+        <image src="/img/no-1b.png"></image>
+        <view>本场</view>
+      </navigator>
+      <navigator class="act-unit2" url="/pages/111_nextB/nextB+">
+        <image src="/img/no-2b.png"></image>
+        <view>下场</view>
+      </navigator>
+      <navigator class="act-unit2" url="/pages/130_members/members">
+        <image src="/img/memberLEP.png"></image>
+        <view>会员</view>
+      </navigator>
+      <navigator class="act-unit2" url="/pages/140_officers/officers">
+        <image src="/img/ganbu.png"></image>
+        <view>官员</view>
+      </navigator>
+      <navigator class="act-unit2" url="/pages/130_members/members3">
+        <image src="/img/admin515151.png"></image>
+        <view>管理</view>
+      </navigator>
+      <navigator class="act-unit2" url="/pages/120_data/data">
+        <image src="/img/history.png"></image>
+        <view>往期</view>
+      </navigator>
+      <navigator class="act-unit2" url="/pages/190_products/products">
+        <image src="/img/shopping.png"></image>
+        <view>周边</view>
+      </navigator>
+      <navigator class="act-unit2" url="/pages/130_members/members2">
+        <image src="/img/foot.png"></image>
+        <view>访客</view>
+      </navigator>
+      <navigator class="act-unit2" url="/pages/112_nextC/nextC">
+        <image src="/img/conc-b.png"></image>
+        <view>统计</view>
+      </navigator>
+      <navigator class="act-unit2" url="/pages/044_pfAdvance/pfAdvance">
+        <image src="/img/flag_51.png"></image>
+        <view>拔旗</view>
+      </navigator>
+      <navigator class="act-unit2" url="/pages/122_rules/rules">
+        <image src="/img/rule2_51.png"></image>
+        <view>章程</view>
+      </navigator>   
+      <navigator class="act-unit2" url="/pages/123_coins/coins">
+        <image src="/img/coins_51.png"></image>
+        <view>金币</view>
+      </navigator>   
+    </view>
+  </view>
+
+  <!-- 兴趣小组 -->
+  <view class='chan-group'>
+    <view class='title' bindtap="collapse" data-list="小组">
+      <view class="h1">兴趣小组</view>
+      <view class="tri">
+        <image wx:if="{{showList['小组']%2==0}}" src="/img/left.png"></image>
+        <image wx:if="{{showList['小组']%2==1}}" src="/img/down.png"></image>
+      </view>
+    </view>
+    <view class="name2 n2" wx:if="{{showList['小组']%2==1}}">
+      <view class="hobbyGroup">
+        <!-- <navigator class="hobby" wx:for="{{hobbyGroup}}" wx:key="id" wx:if="{{item._alias=='外语'}}" url="/pages/034_hobbyGroupWY/hobbyGroupWY">
+          <image src="{{item.logo}}"></image>
+          <view>{{item._alias}}</view>
+        </navigator>
+        <navigator class="hobby" wx:for="{{hobbyGroup}}" wx:key="id" wx:if="{{item._alias=='突变'}}" url="/pages/044_pfAdvance/pfAdvance">
+          <image src="{{item.logo}}"></image>
+          <view>{{item._alias}}</view>
+        </navigator>         -->
+        <navigator class="hobby" wx:for="{{hobbyGroup}}" wx:key="id" url="/pages/034_hobbyGroup/hobbyGroup?data={{item._id}}" wx:if="{{item._alias!='飞利浦'&&item._alias!='拔旗+'}}">
+          <image src="{{item.logo}}"></image>
+          <view>{{item._alias}}</view>
+        </navigator>
+        <navigator class="hobby" wx:for="{{hobbyGroup}}" wx:key="id" url="/pages/060_contest/contest" wx:if="{{item._alias=='飞利浦'}}">
+          <image src="{{item.logo}}"></image>
+          <view>{{item._alias}}</view>        
+        </navigator>
+        <navigator class="hobby" wx:for="{{hobbyGroup}}" wx:key="id" url="/pages/044_pfAdvance/pfAdvance" wx:if="{{item._alias=='拔旗+'}}">
+          <image src="{{item.logo}}"></image>
+          <view>{{item._alias}}</view>        
+        </navigator>
+      </view>
+    </view>
+  </view>
+
+  <!-- 选题列表 -->
+  <view class='chan-group'>
+    <!-- 大标题 -->
+    <view class='title' bindtap="collapse" data-list="选题">
+      <view class="h1">选题列表</view>
+      <view class="tri">
+        <image wx:if="{{showList['选题']%2==0}}" src="/img/left.png"></image>
+        <image wx:if="{{showList['选题']%2==1}}" src="/img/down.png"></image>
+      </view>
+    </view>
+    <!-- 状态栏/出题按钮 -->
+    <view class="name" wx:if="{{showList['选题']%2==1}}">
+      <view class="pic-del"></view>
+      <view class="score">
+        <view>分值</view>
+        <view bindtap="indexit" data-value="3">
+          <image wx:if="{{sele_i[3]==0}}" style="width:30rpx;height:30rpx;padding-top:5rpx;" src="/img/index.png"></image>
+          <image wx:if="{{sele_i[3]%2==0 && sele_i[3]!=0}}" style="width:30rpx;height:30rpx;padding-top:5rpx;" src="/img/index-up.png"></image>
+          <image wx:if="{{sele_i[3]%2==1}}" style="width:30rpx;height:30rpx;padding-top:5rpx;" src="/img/index-down.png"></image>
+          <!-- <image src="/img/index.png"></image> -->
+        </view>
+      </view>
+      <view class="dominator">
+        <view>出题人</view>
+        <view bindtap="indexit" data-value="1">
+          <image wx:if="{{sele_i[1]==0}}" style="width:30rpx;height:30rpx;padding-top:5rpx;" src="/img/index.png"></image>
+          <image wx:if="{{sele_i[1]%2==0 && sele_i[1]!=0}}" style="width:30rpx;height:30rpx;padding-top:5rpx;" src="/img/index-up.png"></image>
+          <image wx:if="{{sele_i[1]%2==1}}" style="width:30rpx;height:30rpx;padding-top:5rpx;" src="/img/index-down.png"></image>
+        </view>
+      </view>
+      <view class="spc-title form-title">
+        <view style="text-align:center;width:250rpx;" bindtap="indexit" data-value="0">题目</view>
+        <view class="chuti" bindtap="chuti" data-list="选题">我也要出题</view>
+      </view>
+      <view class="favor">
+        <image class="follow" src="/img/heart1.png"></image>
+      </view>
+    </view>
+    <!-- 出题栏 -->
+    <view class="name" wx:if="{{showList['选题']%2==1&&chutiList['选题']%2==1}}">
+      <input class="n1" bindinput="input1" placeholder="最低" placeholder-class="n2" value="{{name}}"></input>
+      <input class="n1" bindinput="input2" placeholder="最高" placeholder-class="n2" value="{{name}}"></input>
+      <input class="n3" bindinput="input3" placeholder="想要出的题目" placeholder-class="n2" value="{{name}}"></input>
+      <button class="button" bindtap="submit" form-type="reset" data-chs="选题">提交</button>
+    </view>
+    <!-- 清单栏 -->
+    <view class='name' wx:if="{{showList['选题']%2==1}}" wx:for='{{xuanti}}' wx:key='id' wx:for-index="idx">
+      <view class="pic-del" bindtap="delItem" data-value='{{idx}}' data-chs="选题">
+        <image class="pic-del-icon" src="/img/delete.png" wx:if="{{item.openid==userInfo._openid||userInfo._openid=='oEsN75XzWjhqdxK1ynlXtToFv4s8'}}"></image>
+      </view>
+      <view class="score">
+        {{item.min}}-{{item.max}}
+        <view class="cishu {{!item.selected?'':'cs2'}}">{{item.selected}}次</view>
+      </view>
+      <view class="dominator">
+        <view>{{item.name}}</view>
+        <view class="days">{{item.days}} 天</view>
+      </view>
+      <view class="spc-title">
+        <view>{{item.title}}</view>
+        <view class="fanList" wx:for="{{item.fan}}" wx:key="id" wx:for-item="pezzo">
+          <image src="{{pezzo.avatarUrl}}" bindtap="indiDes" data-openid="{{pezzo.openid}}"></image>
+        </view>
+      </view>
+      <view class="favor" wx:if="{{item.ifFollowGT}}" bindtap="disFollowGT" data-idx="{{idx}}">
+        <image class="follow" src="/img/heart1.png"></image>
+        <view class="{{item.fan.length>=10?'gaotan':''}}">{{item.fan.length}}赞</view>
+      </view>
+      <view class="favor" wx:if="{{!item.ifFollowGT}}" bindtap="followGT" data-idx="{{idx}}">
+        <image class="follow" src="/img/heart0.png"></image>
+        <view class="{{item.fan.length>=10?'gaotan':''}}">{{item.fan.length}}赞</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 书籍借阅 -->
+  <view class='chan-group'>
+    <!-- 大标题 -->
+    <view class='title' bindtap="collapse" data-list="书籍">
+      <view class="h1">书籍借阅</view>
+      <view class="tri">
+        <image wx:if="{{showList['书籍']%2==0}}" src="/img/left.png"></image>
+        <image wx:if="{{showList['书籍']%2==1}}" src="/img/down.png"></image>
+      </view>
+    </view>
+
+    <!-- 状态栏/供书按钮 -->
+    <view class="name" wx:if="{{showList['书籍']%2==1}}">
+      <view class="pic-del"></view>
+      <view class="dominator">
+        <view>借阅人</view>
+      </view>
+      <view class="spc-title form-title">
+        <view style="text-align:center;width:250rpx;">书名</view>
+        <view class="chuti" bindtap="chuti" data-list="书籍">我也要供书</view>
+      </view>
+    </view>
+    <view style="margin-left:50rpx;font-size:24rpx;" wx:if="{{showList['书籍']%2==1}}">● 长按借阅人启动借书模式，借阅前请与当前借阅人沟通</view>
+    <!-- 供书栏 -->
+    <view class="name" wx:if="{{showList['书籍']%2==1&&chutiList['书籍']%2==1}}">
+      <input class="n1" bindinput="sjInput1" placeholder="借/捐/罚" placeholder-class="n2" value="{{name}}" style="width:120rpx;"></input>
+      <input class="n3" bindinput="sjInput2" placeholder="请填写书名" placeholder-class="n2" value="{{name}}"></input>
+      <button class="button" bindtap="submit" form-type="reset" data-chs="书籍">提交</button>
+    </view>
+    <!-- 清单栏 -->
+    <view class='name' wx:if="{{showList['书籍']%2==1&&item.activated}}" wx:for='{{shuben}}' wx:key='id' wx:for-index="idx">
+      <view class="pic-del" bindtap="delItem" data-value='{{idx}}' data-chs="书籍">
+        <image class="pic-del-icon" src="/img/delete.png" wx:if="{{item.owner.openid==userInfo._openid||userInfo._openid=='oEsN75XzWjhqdxK1ynlXtToFv4s8'}}"></image>
+      </view>
+      <view class="dominator" wx:if="{{bcStatus!=true}}" bindlongpress="startBookChange" bindtap="sbc" bindtouchstart="ts" bindtouchend="te" data-bid="{{item.borrower.openid}}" data-bookName="{{item._bookName}}" data-idx="{{idx}}">
+        <image src="{{item.borrower.avatarUrl}}" bindtap="indiDes" data-openid="{{item.borrower.openid}}"></image>
+        <view>{{item.borrower.nickName}}</view>
+      </view>
+      <picker class="dominator" wx:if="{{bcStatus==true}}" bindchange="bookChange" range="{{mName}}" data-bookName="{{item._bookName}}" data-idx="{{idx}}">
+        <text style="color:blue; border-bottom:1rpx solid blue;">{{item.borrower.nickName}}</text>
+      </picker>
+      <view class="spc-title" style="width:500rpx;">
+        <view class="bookStatus">
+          <image src="/img/shuben_jied.png" wx:if="{{item.status=='借'}}"></image>
+          <image src="/img/shuben_juan.png" wx:if="{{item.status=='捐'}}"></image>
+          <image src="/img/shuben_fare.png" wx:if="{{item.status=='罚'}}"></image> 
+          <view>【{{item._bookName}}】</view>
+        </view>
+        <view class="reader">
+          <view wx:for="{{item.handler}}" wx:key="id" wx:for-item="sect">
+            <image style="width:36rpx;height:36rpx;border-radius:10rpx;margin-top:8rpx;" src="{{sect.avatarUrl}}" bindtap="indiDes" data-openid="{{sect.openid}}"></image>
+          </view>
+        </view>
+      </view>
+    </view>    
+  </view>
+
+  <!-- 往期活动 -->
+  <view class='chan-group'>
+    <view class='title' bindtap="collapse" data-list="往期">
+      <view class="h1">夜话往事</view>
+      <view class="tri">
+        <image wx:if="{{showList['往期']%2==0}}" src="/img/left.png"></image>
+        <image wx:if="{{showList['往期']%2==1}}" src="/img/down.png"></image>
+      </view>
+    </view>
+    <view class="name2 n2" wx:if="{{showList['往期']%2==1}}">
+      <navigator class="act-unit" wx:for="{{allAct}}" wx:key="id" url="/pages/031_history/history?idx={{idx}}" wx:for-index="idx">第{{item.h1}}话</navigator>
+    </view>
+  </view>
+
+  <!-- 娱乐时间 -->
+  <view class='chan-group'>
+    <view class='title' bindtap="collapse" data-list="娱乐">
+      <view class="h1">娱乐时间</view>
+      <view class="tri">
+        <image wx:if="{{showList['娱乐']%2==0}}" src="/img/left.png"></image>
+        <image wx:if="{{showList['娱乐']%2==1}}" src="/img/down.png"></image>
+      </view>
+    </view>
+    <view class="name2 n2" wx:if="{{showList['娱乐']%2==1}}">
+      <navigator class="act-unit2 act-unit3" wx:for="{{gameGroup}}" wx:key="id" url="{{item.link}}">
+        <image src="{{item.logo}}"></image>
+        <view>{{item.name}}</view>
+      </navigator>
+    </view>
+  </view>
+
+  <!-- 备用模块 -->
+  <view class='chan-group'>
+    <view class='title' bindtap="collapse" data-list="备用">
+      <view class="h1">备用模块</view>
+      <view class="tri">
+        <image wx:if="{{showList['备用']%2==0}}" src="/img/left.png"></image>
+        <image wx:if="{{showList['备用']%2==1}}" src="/img/down.png"></image>
+      </view>
+    </view>
+    <view class="name2 n2" wx:if="{{showList['备用']%2==1}}">
+      <navigator class="act-unit2 act-unit3" url="/pages/010_next1/next1">
+        <image src="/img/no-1b.png"></image>
+        <view>夜话报名</view>
+      </navigator>
+      <navigator class="act-unit2 act-unit3" url="/pages/050_mySeraDisc/mySeraDisc">
+        <image src="/img/no-2b.png"></image>
+        <view>夜话咨讯</view>
+      </navigator>
+      <navigator class="act-unit2 act-unit3" url="/pages/040_members/members">
+        <image src="/img/ganbu.png"></image>
+        <view>管理框架</view>
+      </navigator>
+      <navigator class="act-unit2 act-unit3" url="/pages/042_serviceHuan/serviceHuan">
+        <image src="/img/handLeft.png"></image>
+        <view>欢哥用人</view>
+      </navigator>
+      <navigator class="act-unit2 act-unit3" url="/pages/051_approveNew/approve2">
+        <image src="/img/rev.png"></image>
+        <view>状态切换</view>
+      </navigator>
+      <navigator class="act-unit2 act-unit3" url="/pages/112_nextC/nextC">
+        <image src="/img/submit.png"></image>
+        <view>状态切换</view>
+      </navigator>         
+    </view>  
+  </view>
+  <!-- 退出登录 -->
+  <button bindtap="quitLogin" wx:if="{{userInfo}}">退出登录</button>
+</view>

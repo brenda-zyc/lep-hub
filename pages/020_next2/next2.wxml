@@ -1,0 +1,11 @@
+<view class='apply-group'>
+
+  <!-- 报名抬头 -->
+  <view class='head' style="background-image:url({{bkurl}});background-size:100%;">
+    <view class='h1'>围庐夜话</view>
+    <!-- <text class='h2'>暨无尽可能第{{sd.h2}}期</text> -->
+    <text class="h2">夜话5.0积极筹划中~</text>
+    <!-- <text class='h3'>报名表</text> -->
+    <image src="/img/del2.png" bindtap="headDelete" wx:if="{{intro.series!=''&&userInfo.job=='首辅'}}"></image>
+  </view>
+</view>

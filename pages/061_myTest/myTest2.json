@@ -1,0 +1,5 @@
+{
+  "usingComponents": {
+    "searchMod":"/components/searchMod/searchMod"
+  }
+}

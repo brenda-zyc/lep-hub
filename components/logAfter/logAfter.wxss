@@ -1,0 +1,27 @@
+.login {
+  background-color: #f3efec;
+  padding: 40rpx;
+}
+.login .icon{
+  height: 200rpx;
+  width: 200rpx;
+  margin: auto;
+  padding: 0;
+  background-color: #f3efec;
+}
+button::after{
+  border: none;
+  /* background-color: #f3efec; */
+}
+.icon >image{
+  border: none;
+  height: 200rpx;
+  width: 200rpx;
+  border-radius: 40rpx;
+}
+.login .txt{
+  /* border: 1rpx solid red; */
+  line-height: 60rpx;
+  text-align: center;
+  margin: auto;
+}

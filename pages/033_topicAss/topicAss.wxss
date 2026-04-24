@@ -1,0 +1,197 @@
+.main{
+  background-color: #f6f6f6;
+}
+
+.welcome{
+  width: 700rpx;
+  /* height: 1100rpx; */
+  /* border: 1rpx solid red; */
+  margin: auto;
+  margin-bottom: 300rpx;
+}
+.welcome1{
+  font-size: 60rpx;
+  margin: 30rpx auto;
+  text-align: center;
+}
+.welcome2{
+  background-color: #81d8d0;
+  /* border: saddlebrown 1rpx solid; */
+  height: 80rpx;
+  line-height: 80rpx;
+  text-align: center;
+  font-size: 36rpx;
+}
+.welcome .all{
+  width: 300rpx;
+  margin: 50rpx auto 30rpx auto;
+  border-radius: 25rpx;
+}
+.question-group{
+  margin: 0 auto;
+  /* border: 1rpx solid red; */
+  display: flex;
+  justify-content: flex-start;
+  width: 320rpx;
+  flex-wrap: wrap;
+}
+.question-group .quest{
+  width: 130rpx;
+  height: 60rpx;
+  line-height: 60rpx;
+  font-size: 24rpx;
+  margin: 20rpx auto;
+  background-color: rosybrown;
+  border-radius: 15rpx;
+}
+.input-group{
+  /* border: saddlebrown 1rpx solid; */
+  width: 500rpx;
+  margin: auto;
+}
+.input-group .input-frame{
+  border: saddlebrown 1rpx solid;
+  border-radius: 5rpx;
+  height: 100rpx;
+  width: 400rpx;
+  margin: auto;
+}
+.input-group .ph-input{
+  font-size: 24rpx;
+  text-align: center;
+  background-color: bisque;
+}
+.input-group >button{
+  width: 150rpx;
+  background-color: #81d8d0;
+  height: 50rpx;
+  line-height: 50rpx;
+  border-radius: 10rpx;
+  font-size: 32rpx;
+  margin: 20rpx auto;
+}
+.censura-gruppo{
+  /* height: 20rpx; */
+  margin:auto;
+}
+.censura-item{
+  display: flex;
+  border: saddlebrown 1rpx solid;
+  justify-content: center;
+  margin: 10rpx auto;
+  border-radius: 10rpx;
+}
+.csr-name{
+  width: 300rpx;
+  margin: 10rpx;
+  font-size: 24rpx;
+}
+.csr-from{
+  width: 100rpx;
+  font-size: 24rpx;
+  /* border: coral 1rpx solid; */
+  margin: 10rpx;
+}
+.csr-pass{
+  width: 80rpx;
+  height: 50rpx;
+  border-radius: 10rpx;
+  background-color: bisque;
+  margin: 10rpx;
+  line-height: 50rpx;
+  font-size: 24rpx;
+}
+.csr-dele{
+  width: 80rpx;
+  height: 50rpx;
+  border-radius: 10rpx;
+  background-color: bisque;
+  margin: 10rpx;
+  line-height: 50rpx;
+  font-size: 24rpx;
+}
+.playing{
+  /* border: saddlebrown 1rpx solid; */
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding: 0 50rpx;
+}
+.playing .board-array{
+  /* border: 1rpx solid red; */
+  padding: 25rpx 20rpx;
+}
+.board-array .pokerBack{
+  width: 100rpx;
+  height: 140rpx;
+  border: 1rpx solid red;
+  border-radius: 5rpx;
+  padding: 5rpx;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.pokerBack .pic{
+  width: 100%;
+  height: 100%;
+}
+.pokerBack .txt{
+  padding: 5rpx;
+  font-size: 12rpx;
+  /* line-height: 140rpx; */
+}
+
+.myBoard{
+  margin: auto;
+  width: 560rpx;
+  height: 700rpx;
+  padding: 50rpx;
+  border-radius: 20rpx;
+  border: 10rpx double darkred;
+  line-height: 100rpx;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.changePoker{
+  width: 150rpx;
+  height: 100rpx;
+  margin: auto;
+  margin-top: 50rpx;
+  /* border: 1rpx solid red; */
+}
+.changePoker .pic{
+  display: block;
+  margin: auto;
+  width: 50rpx;
+  height: 50rpx;
+}
+.changePoker .txt{
+  margin: auto;
+  text-align: center;
+  font-size: 24rpx;
+}
+.myBoard .rec-up{
+  /* border: 1rpx solid red; */
+  font-size: 48rpx;
+}
+.myBoard .rec-dn{
+  margin: 20rpx 20rpx 0 0;
+  text-align: end;
+  /* border: 1rpx solid red; */
+  font-size: 36rpx;
+}
+.attention{
+  text-align: center;
+  font-size: 24rpx;
+  margin-top: 20rpx;
+}
+.attention2{
+  text-align: center;
+  font-size: 24rpx;
+  margin-top: 20rpx;
+  color: blue;
+  text-decoration:underline;
+}
+
+

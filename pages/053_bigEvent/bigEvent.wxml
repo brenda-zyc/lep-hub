@@ -1,0 +1,10 @@
+<view class="main">
+
+  <view class="bamboo-01">
+    <image src="/img/bamboo01.jpg"></image>
+  </view>
+  <view class="bamboo-01">
+    <image src="/img/bamboo02.jpg"></image>
+  </view>
+  <view></view>
+</view>

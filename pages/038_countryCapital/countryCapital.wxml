@@ -1,0 +1,47 @@
+<view class="main">
+  <!-- 欢迎界面 -->
+  <view class="welcome" wx:if="{{phrase==0||phrase==1}}">
+    <view class="welcome3" wx:if="{{userInfo}}">
+      <image src="{{userInfo.avatarUrl}}"></image>
+      <text> {{userInfo.nickName}}</text>
+    </view>
+    <view class='welcome1'>国家首都猜猜看</view>
+    <view class='welcome1'>Country VS Capital</view>
+    <view class="welcome2" bindtap="showme" wx:if="{{!userInfo}}">请先登录</view>
+    <view class='welcome1 wc1-p' wx:if="{{phrase==1}}">请选择题目类型</view>
+    <view class="choose-diffy">
+      <picker class='diffy' wx:if="{{phrase==1}}" bindchange="questionChoose" range="{{catelogue}}" data-part="0">{{question[0]}}</picker>
+      <view style="line-height: 60rpx;">=></view>
+      <picker class='diffy' wx:if="{{phrase==1}}" bindchange="questionChoose" range="{{catelogue}}" data-part="1">{{question[1]}}</picker>
+    </view>
+    <view class='welcome1 wc1-p' wx:if="{{phrase==1}}">请选择大洲</view>
+    <view class="choose-diffy">
+      <picker class='diffy' range="{{continent}}" bindchange="questionChoose" data-part="2">{{question[2]}}</picker>
+    </view>    
+    <view class='welcome2' wx:if="{{phrase==1}}" bindtap="startAnswer">开始回答</view>
+  </view>
+
+  <!-- 游戏界面 -->
+  <view class="playing" wx:if="{{phrase==2||phrase==3}}">
+    <view class='welcome1'>
+      <text wx:if="{{phrase==2}}">国家首都猜猜看-{{question[2]}}</text>
+      <text wx:if="{{phrase==3}}">您答对了 {{crtQtt}} 题</text>
+    </view>
+    <view class="word-group" wx:for="{{finalList}}" wx:key="id" wx:for-index="idx" wx:key="id" bindlongpress="showTotal">
+      <view class="word1">
+        <view>题{{idx+1}}/5 {{item[0][0]}}</view>
+        <view wx:if="{{phrase==3}}" style="color: saddlebrown;">
+        <text class="{{crtOrNot[idx]=='正确'?'crt':'crtN'}}">{{crtOrNot[idx]}}</text>
+        ，答案：{{item[0][1]}}</view>
+      </view>
+      <view class="answer-group">
+        <view class="answer {{myAnswer[idx]==key?'anslt':''}}" wx:for="{{item[1]}}" wx:key="id"  wx:for-index="key" wx:for-item="value" bindtap="chooseAnswer" data-choice="{{key}}" data-number="{{idx}}">{{key}}.{{value}}</view>
+      </view>
+      <view wx:for="{{item[2]}}" wx:for-item="tot"  wx:key="id" wx:if="{{showRealAns}}">
+        <view style="line-height: 50rpx;margin-left: 40rpx; color: saddlebrown;">{{tot}}</view>
+      </view>
+    </view>
+    <button wx:if="{{phrase==2}}" class="answer-submit" bindtap="submitAnswer">提交</button>
+    <button wx:if="{{phrase==3}}" class="answer-submit" bindtap="reset">返回</button>    
+  </view>
+</view>

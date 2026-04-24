@@ -1,0 +1,112 @@
+<view class="main">
+  <view class="logo">
+    <image src="{{myData.logo}}"></image>
+  </view>
+
+  <view class="title">
+    <view>{{myData.name}}</view>
+  </view>
+
+  <!-- 小组简介 -->
+  <view class="intro">
+    <!-- <view class="sub-title">难度指数：
+      <text wx:for="{{myData.rating.difficulty}}" wx:key="id">★</text>
+    </view>
+    <view class="sub-title">佛系指数：
+      <text wx:for="{{myData.rating.freedom}}" wx:key="id">★</text>
+    </view> -->
+    <view class="sub-title">面向人群：{{myData.popularity}}</view>
+    <!-- <view class="sub-title">现任组长：{{myData.player[0].nickName}}</view> -->
+    <!-- <view class="sub-title">打卡规则：
+      <text class="rule-open" wx:if="{{ruleSwitch}}" bindtap="rs">点我阅读</text>
+      <text class="rule-open" style="color: darkblue;" wx:if="{{!ruleSwitch}}" bindtap="rs">点我收起</text>
+    </view> -->
+    <!-- <view class="rules" wx:if="{{!ruleSwitch}}">
+      <view class="sub-rules" wx:for="{{myData.rules}}" wx:key="id">{{item}}</view>
+    </view> -->
+    <!-- <view class="sub-title">小组成员：
+      <text class="rule-open" wx:if="{{playerSwitch}}" bindtap="ps">点我查看</text>
+      <text class="rule-open" style="color: darkblue;" wx:if="{{!playerSwitch}}" bindtap="ps">点我收起</text>
+    </view>
+    <view class="player" wx:if="{{!playerSwitch}}">
+      <view class="indi" wx:for="{{myData.player}}" wx:for-index="idx" wx:key="id" bindtap="indiDes" bindlongpress="captain" data-openid="{{item._openid}}" data-idx="{{idx}}">
+        <image class="del" src="/img/delete.png" style="width:40rpx;height:40rpx;" catchtap="minusConfirm" catchtouchmove="true" wx:if="{{minusOld}}" data-idx="{{idx}}"></image>
+        <image src="{{item.avatarUrl}}"></image>
+        <view>{{item.nickName}}</view>
+      </view>
+      <view class="indi"  wx:if="{{!minusOld}}" bindtap="plusNewOne">
+        <image src="/img/plus2.png" style="height:40rpx;width:40rpx;margin:25rpx;padding:5rpx;border:6rpx solid black;border-radius:20rpx;"></image>
+        <view>纳新</view>
+      </view>
+      <view class="indi" wx:if="{{!plusNew}}" bindtap="minusOldOne">
+        <image src="/img/minus2.png" style="height:40rpx;width:40rpx;margin:25rpx;padding:5rpx;border:6rpx solid black;border-radius:20rpx;"></image>
+        <view>辞旧</view>
+      </view>
+      <input class="player-input" placeholder="输入关键字" placeholder-class="phclass" bindinput="inputEvent" wx:if="{{plusNew}}"></input>
+    </view> -->
+
+    <!-- <view class="player" wx:if="{{plusNew}}" style="margin-top:20rpx;">
+      <view class="search-list" wx:for="{{playerList}}" wx:key="id" bindtap="addPlayer" data-userInfo="{{item}}" wx:if="{{playerList}}">
+        <view class='indi2'>
+          <image src="{{item.avatarUrl}}"></image>
+          <view>{{item.nickName}}</view>
+        </view>
+      </view>
+      <view wx:if="{{!playerList||playerList.length==0}}">暂无查询结果</view>
+    </view> -->
+  </view>
+</view>
+<view class="invest-group">
+  <view class="sector">
+    <view class="sector-title">学习要求</view>
+    <view class="sector-button">
+      <view class="label" wx:for="{{myData.demand}}" wx:key="id" wx:for-index="lvl" bind:tap="chooseLevel" data-level="{{lvl}}" data-sector="demand">{{lvl}}</view>
+    </view>
+    <view class="sector-content">
+      <view class="content-group">
+        <view class="title">{{myDemandLevel}}</view>
+        <view class="content" wx:for="{{myDemand}}" wx:key="id">
+          <view style="padding: 5rpx;line-height: 45rpx;">{{item}}</view>
+        </view>
+      </view>
+    </view>
+  </view>
+  <view class="sector">
+    <view class="sector-title">课程大纲</view>
+    <view class="sector-button">
+      <view class="label" wx:for="{{myData.syllabus}}" wx:key="id" wx:for-index="lvl" bind:tap="chooseLevel" data-level="{{lvl}}" data-sector="syllabus">{{lvl}}</view>
+    </view>
+    <view class="sector-content">
+      <view class="content-title">{{mySyllabus.level}} {{mySyllabus.title}}</view>
+      <view class="content-note">{{mySyllabus.note}}</view>
+      <view class="content-group">
+        <view class="content" wx:for="{{mySyllabus.lesson}}" wx:key="id">
+          <view wx:for="{{item}}" style="padding: 5rpx;" wx:for-item="subItem" wx:key="id" wx:for-index="idx">
+            <view wx:if="{{idx==0}}" style="font-weight: 600;">{{subItem}}</view>
+            <view wx:if="{{idx!=0}}" style="line-height: 45rpx;">{{subItem}}</view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+  <view class="sector">
+    <view class="sector-title">必读书目</view>
+    <view class="sector-button">
+      <view class="label" wx:for="{{myData.book}}" wx:key="id" wx:for-index="lvl" bind:tap="chooseLevel" data-level="{{lvl}}" data-sector="book">{{lvl}}</view>
+    </view>
+    <view class="sector-button">
+      <view class="label">A类 </view>
+      <view class="label">B类</view>
+      <view class="label">C类</view>
+      <view class="label">D类</view>
+    </view>
+    <view class="sector-content">
+      <view class="content-group">
+        <view class="title">{{myBookLevel}}</view>
+        <view class="content" wx:for="{{myBook}}" wx:key="id">
+          <view style="padding:5rpx;line-height:45rpx;">{{item[0]}} {{item[1]}} {{item[2]}}</view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

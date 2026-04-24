@@ -1,0 +1,211 @@
+<view class='apply-group'>
+  <!-- 报名抬头+循环内容 -->
+  <view class='wel-group'>
+    <swiper class='wel-pic' indicator-dots="true" autoplay="true" duration="3000" circular="true">
+      <swiper-item class='swiperitem'>
+        <view class='head' style="background-image:url({{bkurl}});background-size:100%;">
+          <view class='h1'>{{sd.ttl.ttlH1[sd.eng]}}</view>
+          <text class='h2'>{{sd.ttl.ttlH2a[sd.eng]}}{{intro.series+1}}{{sd.ttl.ttlH2b[sd.eng]}}</text>
+          <text class='h3'>{{sd.ttl.agd[sd.eng]}}</text>
+        </view>
+      </swiper-item>
+      <swiper-item class='swiperitem'>
+        <image class='pic' src="{{ysm}}"></image>
+      </swiper-item>
+      <!-- <swiper-item class='swiperitem' wx:for="{{slidingPhoto}}" wx:key="*this" wx:for-index="spidx">
+        <image class='pic' src="{{item}}"></image>
+      </swiper-item> -->
+    </swiper>
+  </view>
+  <loginMod bind:myevent="onMyEvent" wx:if="{{!userInfo}}"></loginMod>
+</view>  
+<view class='apply-group' wx:if="{{userInfo}}">
+  <!-- 注意事项 -->
+  <view class='func-unit'>
+    <view class='sub-title-group'>
+      <text class='sub-title'>{{sd.att.ttl[sd.eng]}}</text>
+      <!-- <view bindtap="nextOne">下一话 -></view> -->
+    </view>
+    <view class='instru'>● {{sd.att.time[sd.eng]}} {{sd.att.time[2]}} {{sd.att.time[3]}}（No.{{intro.series+1}}）</view>
+    <view class='instru'>● {{sd.att.place[sd.eng]}}</view>
+    <view class='instru' style="color:red;" bind:tap="addTopic">● {{sd.att.topic[sd.eng]}} {{sd.att.topic[2]}} <text bind:tap="delTopic" style="margin-left: 20rpx;" wx:if="{{sd.att.topic[2]}}"> ❌</text></view>
+    <view class="instru" wx:if="{{!sd.att.topic[2]}}">
+      <input bindinput="inputTopic" type="text"/><text class="instru-text1" bind:tap="cfmTopic">确定</text>
+    </view>
+    <view class='instru' style="color:red;">● {{sd.att.word[sd.eng]}} {{sd.att.word[2]}}</view>
+    <view class="instru">● {{sd.att.popu[sd.eng]}} {{sd.allRoler.length}}人</view>
+    <view class='instru'>● {{sd.att.drt[sd.eng]}} {{sd.allTime}} {{['分钟','Min'][sd.eng]}}<text></text></view>
+    <view class="instru" bindtap="changeLang">● {{sd.att.lang[sd.eng]}}</view>
+    <navigator class='instru' url="/pages/118_agenda/agenda">● 点我生成议程 ☜</navigator>
+  </view>
+
+  <!-- 开放模块 -->
+  <!-- <view class='func-unit'>
+    <view class='sub-title-group'>
+      <text class='sub-title'>{{sd.att.modSet[sd.eng]}}</text>
+    </view>
+    <view class='roles'>
+      <view class='module-set {{item[2]%2==0?"msb":"msa"}}' wx:for='{{sd.moduleSet}}' wx:key='id' wx:for-index="idx" bindtap="mrxxx" bindlongpress="moduleRelease" data-idx="{{idx}}">{{item[sd.eng]}}</view>
+    </view>
+  </view> -->
+</view>
+
+<!-- 以下内容登录后可见 -->
+
+<view class='apply-group' wx:if="{{userInfo}}">
+  <!-- 现有报名 -->
+  <view class='func-unit'>
+    <view class='sub-title-group'>
+      <text class='sub-title'>{{sd.att.attend[sd.eng]}}</text>
+      <view class='applyForIt afib' bind:tap="navToApply" data-cate="obs" data-phase="test">我想旁听</view>
+    </view>
+    <text class='instru'>● 角色担当</text>
+    <view class="join-group">
+      <view class="joiner" wx:for="{{sd.allRoler}}" wx:key="id">
+        <image src="{{item[1]}}" bindtap="indiDes" data-openid="{{item[2]}}"></image>
+        <view>{{item[0]}}</view>
+      </view>
+    </view>
+    <text class='instru'>● 旁听人员</text>
+    <view class="join-group">
+      <view class="joiner" wx:for="{{sd.obs}}" wx:key="id">
+        <image src="{{item.avatarUrl}}" bindtap="indiDes" data-openid="{{item._openid}}"></image>
+        <view>{{item.nickName}}</view>
+        <!-- <image class="del-pt" bindtap="delApl" src="/img/del.png" wx:if="{{userInfo._openid==sub.taker._openid||openid=='oEsN75XzWjhqdxK1ynlXtToFv4s8'}}" data-cate="{{cate}}" data-phase="{{phase}}"></image> -->
+      </view>
+      
+    </view>
+  </view>
+
+  <!-- 角色报名 -->
+  <view class='func-unit' wx:for="{{sd.roles}}" wx:key="id" wx:for-index="cate" wx:if="{{cate=='dPS'&&sd.moduleSet.PS[2]%2==1}}">
+    <view class='sub-title-group'>
+      <view class='sub-title'>{{item[sd.eng]}}</view>
+      <view class="sub-title-small">
+        <image src="/img/minus02.png" bind:tap="adjustPSTime" data-adj="减少"/>
+        <view>篇均时: {{sd.dPS[0].time}}</view>
+        <image src="/img/plus02.png" bind:tap="adjustPSTime" data-adj="增加"/>
+      </view>
+      <view class="sub-title-small">
+        <image src="/img/minus02.png" bind:tap="adjustPS" data-adj="减少"/>
+        <view>备稿数: {{sd.dPS.length}}</view>
+        <image src="/img/plus02.png" bind:tap="adjustPS" data-adj="增加"/>
+      </view>
+    </view>
+    <view class="ptpt-group">
+      <view class="ptpt-indi2" wx:for="{{sd.dPS}}" wx:key="id" wx:for-item="sub" wx:for-index="phase">
+        <!-- 演讲人 -->
+        <view class="ps-name ps-n2">
+          <view class="ptpt-name {{sub.status%2==0?'msb':'msa'}}" bind:longpress="suspendRoles" data-cate="{{cate}}" data-sub="{{sub}}" data-phase="{{phase}}">{{sub.name[sd.eng]}} {{phase+1}} <text style="font-size: 12rpx;">{{sub.score}}</text> </view>
+        	<view class="ptpt-apply" wx:if="{{sub.taker.nickName==''||sub.taker==undefined}}">
+          	<image src="/img/rose1.png" bindtap="navToApply" wx:if="{{sub.status%2}}" data-cate="{{cate}}" data-phase="{{phase}}"></image>
+        	</view>
+        	<view class="info-group" bindtap="showInfoIndi" wx:if="{{sub.taker!=undefined&&sub.taker.nickName!=''}}">
+          	<image class="info-avatar" src="{{sub.taker.avatarUrl}}"></image>
+          	<view class="info-name-class">
+            	<view class="info-name">{{sub.taker.tmInfo.name[sd.eng]}}</view>
+            	<view class="info-class">{{sub.taker.tmInfo.title}}</view>
+          	</view>
+          	<image class="del-apl" bindtap="delApl" src="/img/del.png" wx:if="{{openid=='oEsN75XzWjhqdxK1ynlXtToFv4s8'||openid==intro.officer}}" data-cate="{{cate}}" data-phase="{{phase}}"></image>
+        	</view>
+        </view>
+        <!-- 项目 -->
+				<view class="ps-info">
+					<view bindtap="minOneX" data-tnx="{{phase}}">{{['标题','Title'][sd.eng]}}：《{{sd.dPS[phase].mySPCName}}》</view>
+					<view bindtap="addOneX" data-tnx="{{phase}}">{{['路径','Pathway'][sd.eng]}}：{{sd.dPS[phase].myProject.pi}} {{sd.dPS[phase].myProject.pjName}}</view>
+					<view bind:tap="confirmOneX" data-tnx="{{phase}}">{{['目标','Purpose'][sd.eng]}}：{{sd.dPS[phase].myProject.purpose}}</view>
+					<view></view>
+				</view>
+        <!-- 个评 -->
+        <view class="ps-name ps-n2">
+          <view class="ptpt-name {{sub.status%2==0?'msb':'msa'}}" bind:longpress="suspendRoles" data-cate="dIE" data-sub="{{sub}}" data-phase="{{phase}}">{{sd.dIE[phase].name[sd.eng]}} {{phase+1}} <text style="font-size: 12rpx;">{{sd.dIE[phase].score}}</text> </view>
+        	<view class="ptpt-apply" wx:if="{{sd.dIE[phase].taker.nickName==''||sd.dIE[phase].taker==undefined}}">
+          	<image src="/img/rose1.png" bindtap="navToApply" wx:if="{{sd.dIE[phase].status%2}}" data-cate="dIE" data-phase="{{phase}}"></image>
+        	</view>
+        	<view class="info-group" bindtap="showInfoIndi" wx:if="{{sd.dIE[phase].taker!=undefined&&sd.dIE[phase].taker.nickName!=''}}">
+          	<image class="info-avatar" src="{{sd.dIE[phase].taker.avatarUrl}}"></image>
+          	<view class="info-name-class">
+            	<view class="info-name">{{sd.dIE[phase].taker.tmInfo.name[sd.eng]}}</view>
+            	<view class="info-class">{{sd.dIE[phase].taker.tmInfo.title}}</view>
+          	</view>
+          	<image class="del-apl" bindtap="delApl" src="/img/del.png" wx:if="{{openid=='oEsN75XzWjhqdxK1ynlXtToFv4s8'||openid==intro.officer}}" data-cate="dIE" data-phase="{{phase}}"></image>
+        	</view>        
+        </view>        
+      </view>
+    </view>
+  </view> <!-- 备稿 -->
+
+  <view class='func-unit' wx:for="{{sd.roles}}" wx:key="id" wx:for-index="cate" wx:if="{{cate=='aGS'&&sd.moduleSet.GS[2]%2==1}}">
+    <view class='sub-title-group'>
+      <view class='sub-title'>{{item[sd.eng]}}</view>
+      <!-- <view class="sub-title-small">点击玫瑰摘取角色</view> -->
+    </view>
+    <view class="ptpt-group">
+      <view class="ptpt-indi2" wx:for="{{sd.aGS}}" wx:key="id" wx:for-item="sub" wx:for-index="phase">
+        <!-- 演讲人 -->
+        <view class="ps-name ps-n2">
+          <view class="ptpt-name {{sub.status%2==0?'msb':'msa'}}" bind:longpress="suspendRoles" data-cate="{{cate}}" data-sub="{{sub}}" data-phase="{{phase}}">{{sub.name[sd.eng]}}<text style="font-size: 12rpx;">{{sub.score}}</text> </view>
+        	<view class="ptpt-apply" wx:if="{{sub.taker.nickName==''||sub.taker==undefined}}">
+          	<image src="/img/rose1.png" bindtap="navToApply" wx:if="{{sub.status%2}}" data-cate="{{cate}}" data-phase="{{phase}}"></image>
+        	</view>
+        	<view class="info-group" bindtap="showInfoIndi" wx:if="{{sub.taker!=undefined&&sub.taker.nickName!=''}}">
+          	<image class="info-avatar" src="{{sub.taker.avatarUrl}}"></image>
+          	<view class="info-name-class">
+            	<view class="info-name">{{sub.taker.tmInfo.name[sd.eng]}}</view>
+            	<view class="info-class">{{sub.taker.tmInfo.title}}</view>
+          	</view>
+          	<image class="del-apl" bindtap="delApl" src="/img/del.png" wx:if="{{openid=='oEsN75XzWjhqdxK1ynlXtToFv4s8'||openid==intro.officer}}" data-cate="{{cate}}" data-phase="{{phase}}"></image>
+        	</view>        
+        </view>
+        <!-- 项目 -->
+				<view class="ps-info" style="margin: 20rpx 40rpx;">
+					<view>{{['主题','Content'][sd.eng]}}：《{{sd.att.sharing[2]}}》 </view>
+          <view>{{['时长','Time'][sd.eng]}}:  {{sd.att.sharing[3]}}分钟</view>
+				</view>
+      </view>
+    </view>
+  </view> <!-- 分享 -->
+
+  <view class='func-unit' wx:for="{{sd.roles}}" wx:key="id" wx:for-index="cate" wx:if="{{cate!='dPS'&&cate!='aGS'}}">
+    <view class='sub-title-group'>
+      <view class='sub-title'>{{item[sd.eng]}}</view>
+      <!-- <view class="sub-title-small">点击玫瑰摘取角色</view> -->
+    </view>
+    <view class="ptpt-group">
+      <view class="ptpt-indi" wx:for="{{sd[cate]}}" wx:key="id" wx:for-item="sub" wx:for-index="phase">
+        <view class="ptpt-name {{sub.status%2==0?'msb':'msa'}}" bind:longpress="suspendRoles" data-cate="{{cate}}" data-sub="{{sub}}" data-phase="{{phase}}">{{sub.name[sd.eng]}} <text style="font-size: 12rpx;">{{sub.score}}</text> </view>
+        
+        <view class="ptpt-apply" wx:if="{{sub.taker.nickName==''||sub.taker==undefined}}">
+          <image src="/img/rose1.png" bindtap="navToApply" wx:if="{{sub.status%2}}" data-cate="{{cate}}" data-phase="{{phase}}"></image>
+        </view>
+
+        <view class="info-group" bindtap="showInfoIndi" wx:if="{{sub.taker!=undefined&&sub.taker.nickName!=''}}">
+          <image class="info-avatar" src="{{sub.taker.avatarUrl}}"></image>
+          <view class="info-name-class">
+            <view class="info-name">{{sub.taker.tmInfo.name[sd.eng]}}</view>
+            <view class="info-class">{{sub.taker.tmInfo.title}}</view>
+          </view>
+          <image class="del-apl" bindtap="delApl" src="/img/del.png" wx:if="{{openid=='oEsN75XzWjhqdxK1ynlXtToFv4s8'||openid==intro.officer}}" data-cate="{{cate}}" data-phase="{{phase}}"></image>
+        </view>
+      </view>
+    </view>
+  </view> <!-- 其他 -->
+
+  <!-- 流程简报 -->
+  <view class='func-unit'>
+    <view class='sub-title-group'>
+      <text class='sub-title'>文档生成</text>
+    </view>
+    <view class="apl-group" wx:if="{{showApl['自由演讲']%2!=0}}">
+      <navigator class='instru' url="/pages/118_agenda/agenda">● 点我生成日程 ☜</navigator>
+      <text class='instru'>● 点我生成海报 ☜</text>
+      <text class='instru'>● 角色信息一览 ☜</text>
+    </view>
+  </view>
+
+  <!-- 结束活动 -->
+  <button type='primary' wx:if="{{userInfo.job=='内阁首辅'}}" bindtap="stat" style="margin:40rpx;">结束本次活动</button>
+  <button bindtap="test" wx:if="{{userInfo._openid=='oEsN75TcxKuB6JYiEv4gHncz1xsI'}}"></button>
+
+</view>
+<view style="font-size: 24rpx; text-align: center;">您当前的版本是V1.0.1</view>

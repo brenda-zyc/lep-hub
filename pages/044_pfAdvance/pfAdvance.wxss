@@ -1,0 +1,434 @@
+
+.logo{
+  /* border: 1rpx solid red; */
+  display: flex;
+  justify-content: center;
+}
+.logo > image{
+  /* border: 1rpx solid red; */
+  width: 120rpx;
+  height: 120rpx;
+  display: inline-block;
+  align-items: center;
+  padding: 20rpx;
+}
+.title >view{
+  /* border: 1rpx solid red; */
+  text-align: center;
+  font-size: 36rpx;
+  padding: 20rpx;
+}
+.intro{
+  /* border: 1rpx solid red; */
+  font-size: 24rpx;
+  background-color: #f3efec;
+  padding: 20rpx 40rpx;
+}
+.intro .sub-title{
+  line-height: 60rpx;
+  height: 60rpx;
+}
+.rule-open{
+  color: blue;
+  text-decoration-line: underline;
+  font-size: 20rpx;
+}
+.rules{
+  background-color: white;
+  margin: 20rpx;
+  border-radius: 20rpx;
+  padding: 20rpx;
+}
+.sub-rules{
+  line-height: 40rpx;
+  padding-bottom: 20rpx;
+}
+.player{
+  /* border: 1rpx solid red; */
+  display: flex;
+  justify-content: flex-start;
+  padding: 20rpx 40rpx;
+  background-color: white;
+  border-radius: 20rpx;
+  flex-wrap: wrap;
+}
+.player .indi{
+  /* border: 1rpx solid red; */
+  width: 100rpx;
+  position: relative;
+}
+
+.indi > image{
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 10rpx;
+  margin: 10rpx 10rpx;
+}
+.indi > view{
+  text-align: center;
+  font-size: 20rpx;
+}
+.search-list{
+  width: 100rpx;
+}
+.indi2 >image{
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 10rpx;
+  margin: 10rpx 10rpx;
+}
+.indi2 > view{
+  text-align: center;
+}
+.player-input{
+  border: 1rpx solid gray;
+  border-radius: 10rpx;
+  background-color: whitesmoke;
+  margin-top: 30rpx;
+  width: 160rpx;
+}
+.phclass{
+  padding-left: 20rpx;
+}
+.del{
+  position: absolute;
+  top: -20rpx;
+  left: -20rpx;
+}
+
+.team-group{
+  display:flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding: 10rpx 20rpx 0 20rpx
+}
+.team-group .team-info{
+  margin: 15rpx 10rpx 0 5rpx;
+  padding: 10rpx 0;
+  width: 190rpx;
+  /* line-height: 60rpx; */
+  text-align: center;
+  font-size: 30rpx;
+  font-weight: 600;
+  border-radius: 20rpx;
+  background-color: #f3efec;
+  min-height: 60rpx;
+}
+.tia{
+  border: dotted darkgoldenrod 4rpx;
+}
+.tib{
+  border: solid darkgoldenrod 6rpx;
+}
+
+.flag-module .index{
+  display: flex;
+  justify-content: center;
+  margin-top: 20rpx;
+}
+.flag-module .time{
+  display: flex;
+  font-size: 20rpx;
+  font-weight: bold; 
+  padding: 0 20rpx;
+}
+
+.schedule-group{
+  /* display: flex; */
+  text-align: center;
+  font-weight: bold;
+  padding-top: 20rpx;
+}
+.indi-group{
+  border: dotted darkgoldenrod 4rpx;
+  border-radius: 20rpx;
+  margin: 16rpx;
+  background-color: #f3efec;
+  min-height: 100rpx;
+}
+.warning{
+  font-size: 48rpx; 
+  line-height: 100rpx; 
+  text-align: center;
+  display: flex;
+  justify-content: center;
+}
+.warning > button{
+  background: none;
+  border-style: none;
+  border-color: transparent;
+  border-radius: 30rpx;
+}
+.warning > button > image{
+  width: 45rpx;
+  height: 45rpx;
+  margin-left: 20rpx;
+  margin-right: 20rpx;
+  margin-top: 30rpx;
+  border-style: none;
+}
+.display-group > button{
+  background: none;
+  border-style: none;
+  border-color: transparent;
+  border-radius: 20rpx;
+  margin: auto;
+  padding: auto;
+  height: 40rpx;
+  line-height: 40rpx;
+}
+
+.display-group > button > image{
+  width: 40rpx;
+  height: 40rpx;
+}
+.indi-top{
+  display: flex;
+  border-bottom: darkgoldenrod 1rpx dotted;
+}
+.my-info{
+  /* border: black 1rpx solid; */
+  margin: 10rpx;
+}
+.my-info > image{
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 20rpx;
+  border: darkgoldenrod 1rpx solid;
+  text-align: center;
+}
+.my-info > view{
+  width: 80rpx;
+  font-size: 20rpx;
+  text-align: center;
+}
+.progress-bar{
+  /* padding-left: 40rpx; */
+  text-align: center;
+  /* padding-top: 10rpx; */
+}
+.pb3{
+  /* border: 1rpx solid greenyellow; */
+  margin-top: 5rpx;
+  display: flex;
+  justify-content: flex-start;
+  /* padding-right: 50rpx; */
+}
+.pb1 >image{
+  width: 7rpx;
+  height: 20rpx;
+}
+.pb2> image{
+  width: 6rpx;
+  height: 12rpx;
+}
+.pb2 > text{
+  font-size: 20rpx;
+}
+.pb3 > image{
+  width: 1rpx;
+  height: 10rpx;
+  justify-content: right;
+  padding-top: 5rpx;
+  /* border: green 1rpx solid; */
+}
+.pb3 > view{
+  font-size: 16rpx;
+  margin-left: 10rpx;
+  line-height: 20rpx;
+  height: 20rpx;
+  /* border: black 1rpx solid;  */
+}
+.edit-group{
+  display: flex;
+  justify-self: start;
+  font-size: 20rpx;
+  /* border: black 1rpx solid; */
+}
+.my-title{
+  /* border: red 1rpx solid; */
+  width: 85%;
+  padding-top: 20rpx;
+
+}
+.my-title > view{
+  text-align: center;
+  font-weight: bold;
+}
+.my-title .season{
+  display: flex;
+}
+.season> view{
+  width: 24%;
+  text-align: center;
+}
+.show-progress{
+  display: flex;
+  font-size: 30rpx;
+}
+.show-progress .show-progress-title{
+  /* border: darkgoldenrod 1rpx dotted; */
+  width: 80%;
+}
+
+.show-flag{
+  width: 40rpx;
+  height: 40rpx;
+}
+.show-idx{
+  border-radius: 20rpx;
+  border: 1rpx dashed darkgoldenrod;
+  margin-left: 30rpx;
+}
+
+.indi-bot{
+  display: flex;
+  padding-left: 15rpx;
+  border-bottom: darkgoldenrod 1rpx dotted;
+}
+.indi-bot .target-left{
+  width: 150rpx;
+  font-size: 24rpx;
+  /* border: darkgoldenrod 1rpx dotted; */
+}
+.indi-bot .target-right{
+  width: 560rpx;
+  /* border: darkgoldenrod 1rpx dotted; */
+}
+
+.target-left .item-h1{
+  font-size: 24rpx; 
+  height:45rpx; 
+  line-height: 45rpx;
+  font-weight: bold;
+  margin-top: 10rpx;
+}
+.target-left .item-h2{
+  font-size: 20rpx; 
+  padding-left: 5rpx;
+  height: 30rpx;
+  line-height: 30rpx;
+}
+.display-group{
+  display: flex;
+  justify-content: space-between;
+  margin-top: 10rpx;
+  height: 45rpx;
+}
+.display-season{
+  width: 105rpx;
+  font-size: 24rpx;
+  height: 45rpx;
+  line-height: 45rpx;
+}
+.display-group > image{
+  height: 40rpx;
+  width: 40rpx;
+  margin-right: 5rpx;
+}
+.display-group2{
+  display: flex;
+  justify-content: space-between;
+  padding-right: 10rpx;
+  height: 30rpx;
+  line-height: 30rpx;
+}
+
+.target-right .single-note{
+  /* border: chocolate 1rpx solid; */
+  display: flex;
+  justify-content: flex-start;
+  padding-right: 10rpx;
+  font-size: 20rpx;
+  margin-bottom: 10rpx;
+  min-height: 30rpx;
+  line-height: 30rpx;
+}
+
+.input-ph{
+  font-size: 24rpx;
+  text-align: center;
+  line-height: 40rpx;
+}
+.edit-image{
+  height: 45rpx;
+  width: 45rpx;
+}
+
+.rank-index{
+  margin: 20rpx;
+  display: flex;
+  justify-content: space-around;
+}
+.rank-index > view{ 
+  font-size: 24rpx;
+  line-height: 30rpx;
+}
+.rank-index > image{
+  width:30rpx;
+  height:30rpx;
+}
+.add-mode1 .input-com{
+  display: flex;
+  justify-content: start;
+  /* border: darkred 1rpx solid; */
+}
+.input-com > input{
+  border: darkred 1rpx solid;
+  border-radius: 10rpx;
+  margin: 20rpx;
+  width: 80%;
+}
+.input-com .input-ph{
+  text-align: start;
+  padding-left: 10rpx;
+}
+.input-com > view{
+  font-size: 24rpx;
+  width: 75rpx;
+  height: 40rpx;
+  line-height: 40rpx;
+  /* border: darkred 1rpx solid; */
+  margin: 20rpx 0 20rpx 20rpx;
+}
+.add-mode2{
+  display: flex;
+  justify-content: center;
+  padding: 40rpx;
+}
+.add-mode2 > image{
+  width: 60rpx;
+  height: 60rpx;
+}
+.show-history{
+  font-size: 16rpx;
+  display: flex;
+  justify-content: flex-start;
+  /* border: darkred 1rpx solid; */
+  margin-bottom: 20rpx;
+  flex-wrap: wrap;
+}
+.show-history > view{
+  padding: 0 5rpx;
+  margin-right: 10rpx;
+  margin-bottom: 10rpx;
+  border-bottom: 1rpx dashed darkblue;
+}
+.example{
+  font-size: 20rpx;
+  line-height: 30rpx;
+  height: 30rpx;
+  /* border: 1rpx solid rgb(143, 114, 250); */
+  margin-bottom: 10rpx;
+  display: flex;
+  justify-content: center;
+}
+.example > image{
+  width: 30rpx;
+  height: 30rpx;
+  /* border: 1rpx solid salmon; */
+  box-sizing: border-box;
+}
+.hundred{
+  background-color: skyblue;
+}

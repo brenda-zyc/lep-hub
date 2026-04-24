@@ -1,0 +1,24 @@
+<!-- 现任官员团队 -->
+<view class='h1'>{{current}}LEP会员排排坐</view>
+<loginMod bind:myevent="onMyEvent" wx:if="{{!userInfo}}"></loginMod>
+<view class="desk" wx:if="{{userInfo}}">
+  <view>如果这个位置是讲台</view>
+  <view>你会选择坐在台下哪个位子？</view>
+</view>
+
+<view class='func-unit' wx:if="{{userInfo}}">
+  <view class='team-group'>
+    <view class='member' wx:for="{{basicInfo.qtt}}" wx:key="id" wx:for-index="ix2">
+      <view wx:if="{{allMembers[ix2]}}" bind:tap="changeToMembers" data-idx="{{ix2}}">
+        <view class="name" style="font-size: 20rpx;">{{ix2+1}}</view>
+        <image class="pic" src="{{allMembers[ix2].avatarUrl}}"></image>
+        <view class="name" wx:if="{{allMembers[ix2]}}">{{allMembers[ix2].nickName}}</view>
+      </view>
+      <view wx:if="{{!allMembers[ix2]}}" bind:tap="sitDown" data-series="{{ix2}}">
+        <view class="name" style="font-size: 20rpx;">{{ix2+1}}</view>
+        <image class="pic" src="/img/ganbu.png"></image>
+        <view class="name">点我入座</view>
+      </view>
+    </view>
+  </view> 
+</view>

@@ -1,0 +1,56 @@
+.title{
+  margin-bottom: 50rpx;
+  /* border: 1rpx red solid;  */
+}
+
+.item-group{
+  /* border: 1rpx red solid; */
+  display: flex;
+  justify-content: start;
+  padding: 0 20rpx;
+  font-size: 30rpx;
+  margin: 20rpx 0;
+}
+.sub-title{
+  width: 90rpx;
+  /* border: 1rpx red solid; */
+}
+.item-name{
+  /* height: 40rpx; */
+  line-height: 40rpx;
+  border-radius: 5rpx;
+  /* border: 1rpx red solid; */
+}
+.item-info{
+  padding: 0 20rpx;
+  width: 150rpx;
+}
+.item-qst{
+  padding: 0 20rpx;
+  width: 400rpx;
+}
+.item-picker{
+  border-bottom: 1rpx rebeccapurple solid;
+}
+.item-logo{
+  width: 40rpx;
+  height: 40rpx;
+  margin-left: 10rpx;
+  
+}
+.item-group2{
+  padding: 0 20rpx;
+  font-size: 28rpx;
+  margin: 10rpx;
+}
+.answ-cont{
+  display: flex;
+  justify-content: start;
+  margin: 10rpx;
+}
+.data-input{
+  line-height: 40rpx;
+  border: dotted 1rpx darkgoldenrod;
+  padding: 0 20rpx;
+  border-radius: 5rpx;
+}

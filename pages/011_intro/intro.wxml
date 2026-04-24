@@ -1,0 +1,185 @@
+<view class='intro-group'>
+  <view class='title'>围炉夜话“祭酒”操作手册V2.1</view>
+  <view class='ancient'>古礼，祭祀宴飨时，由最年长者举酒以祭于地，故祭酒为尊称，系部门之长。</view>
+  <view class='respon'>在围炉夜话中，祭酒扮演的是“首席执行官”的角色，身负重责：监督各个职务完成任务，应付突发状况，控制节奏，惩处迟到会员，并在最后对进行总评。</view>
+  <view class='respon'>完成一次“祭酒”的工作，将获得围炉夜话积分5分（兼职）/12分（全职）。</view>
+  <view class='keyword'>关键字：监督、控场、处罚、总评</view>
+  <view class='real-oper'>
+    <view class='ro-title'>第一轮出场</view>
+    <view class='ro-intro'>在太乐的引荐下，起立介绍祭酒的职位及其功能（20秒）</view>
+  </view>
+  <view class='real-oper'>
+    <view class='ro-title'>第二轮出场</view>
+    <view class='ro-intro'>中场休息时，祭酒出面宣读本话处罚名单，并且监督处罚并做记录。会员的起始点记为1点45分，男生每迟到1分钟做2个俯卧撑，女生迟到1分钟做2个深蹲。记录下完成的处罚和未完成的处罚，记录最后交由主簿带走。</view>
+  </view>
+  <view class='real-oper'>
+    <view class='ro-title'>第三轮出场</view>
+    <view class='ro-intro'>（如果时间紧张本环节可省略，在群中操作点评和评选）</view>
+    <view class='ro-intro'>所有环节结束后，受邀请出场，点评正常活动，1-2分钟左右。
+表现差的职位，可以扣分另给他人；表现好的职位需要奖励，祭酒有5分以及用其他人扣掉的分数可供奖励，当然也可以都不给作废，这个分数不可以给自己。（以上总共3分钟）</view>
+    <view class='ro-intro'>点评完毕后，带领大家评选出本场活动的最佳演讲和最佳辩手</view>
+  </view>
+</view>
+
+<view class='intro-group'>
+  <view class='title'>围炉夜话“太乐”操作手册V2.1</view>
+  <view class='ancient'>大予乐令（太乐）掌伎乐，掌国之祭祀，大享用乐之事。</view>
+  <view class='respon'>在围炉夜话中，太乐扮演的是主持人的角色，负责活动的顺利衔接。</view>
+  <view class='respon'>完成太乐的职责将获得围炉夜话积分5分（兼职）/12分（全职），可以有两个太乐搭档登台。</view>
+  <view class='keyword'>关键字：开场白、人物介绍、环节介绍、引导点评、控制节奏、辩论、结束语。</view>
+  <view class='real-oper'>
+    <view class='ro-title'>第一轮出场（控制在10分钟以内）</view>
+    <view class='ro-intro'>1、开场前由专人引导所有人自我介绍</view>
+    <view class='ro-intro'>2、作开场致词（2分钟）</view>
+    <view class='ro-intro'>3、让各职位（除了拾遗）做自我介绍并介绍各自职责和道具（每人20秒）</view>
+  </view>
+  <view class='real-oper'>
+    <view class='ro-title'>第二轮出场</view>
+    <view class='ro-intro'>1、介绍第一个环节（0.5分钟），邀请演讲者上台，示范礼节。</view>
+    <view class='ro-intro'>2、单个演讲结束后上场引导观众点评，在太宰的帮助下控制时间，自己也可以发表意见。</view>
+    <view class='ro-intro'>邀请下一位演讲者，引导两位演讲者完成礼节。。。反复如此直到这个环节结束。</view>
+    <view class='ro-intro'>以同样的方式完成之后的环节，中场休息时邀请祭酒上台，开始惩罚。</view>
+  </view>
+  <view class='real-oper'>
+    <view class='ro-title'>第三轮出场</view>
+    <view class='ro-intro'>下半场以同样方式继续介绍环节以及拾遗的功能，演讲结束后，留给每位拾遗1分钟左右的时间来进行评论。</view>
+    <view class='ro-intro'>演讲结束后，开始主持整个辩论环节（在安排好裁判的前提下可以亲自出场）</view>
+    <view class='ro-intro'>所有环节结束，太乐上台，回顾下之前的数轮活动，邀请祭酒上台对对左右拾遗以及其他所有角色点评并给分并且评选最佳（3分钟）。</view>
+    <view class='ro-intro'>最后太乐作闭幕致词（2分钟），组织拍照后，整场活动结束。</view>
+  </view>
+</view>
+
+<view class='intro-group'>
+  <view class='title'>围炉夜话“太宰”操作手册V2.1</view>
+  <view class='ancient'>西周时始设太宰，掌管六种典籍，乃百官之首，相当于后来的宰相或丞相。</view>
+  <view class='respon'>在围炉夜话中，太宰负责夜话现场的时间控制。</view>
+  <view class='respon'>完成太宰的职责，将获得围炉夜话积分5分（兼职）/12分（全职）。</view>
+  <view class='keyword'>关键字：演讲时间控制、评论时间控制、举牌告知时间</view>
+  <view class='real-oper'>
+    <view class='ro-title'>第一轮出场</view>
+    <view class='ro-intro'>在太乐的引荐下，起立介绍太宰的职位以及道具等（20秒）</view>
+  </view>
+  <view class='real-oper'>
+    <view class='ro-title'>第二轮出场（隐性出场）</view>
+    <view class='ro-intro'>在每位会员演讲时，通过向演讲者举牌子的方式，监督其所用时间，时间过半举绿牌，时间还剩两分钟举黄牌，时间还剩半分钟，举红牌。</view>
+    <view class='ro-intro'>如果是5分钟以内的演讲则只举绿牌提醒时间过半和红牌还剩30秒。</view>
+    <view class='ro-intro'>如果是观众评论或者工作人员发言冗长，请举红牌提示太乐评论超时。</view>
+    <view class='ro-intro'>按照时间控制纸上的时间点，时时提醒太乐掌控整场夜话时间走向，避免活动超时。</view>
+    <view class='ro-intro'>提示纸的颜色根据实际情况自行判断</view>
+  </view>
+</view>
+
+<view class='intro-group'>
+  <view class='title'>围炉夜话“太史”操作手册V2.1</view>
+  <view class='ancient'>太史:“史官之长也。”掌管起草文书、记载史事，兼管典籍、历法等事。</view>
+  <view class='respon'>在围炉夜话中，太史负责在夜话现场拍照以及部分环节录像，并在活动结束后，将以上内容发布到活动群中，同时以资料的形式递交给后台工作人员，以供保存。</view>
+  <view class='respon'>完成一次“太史”的工作，将获得围炉夜话积分5分（兼职）/12分（全职）。</view>
+  <view class='keyword'>关键字：现场拍照、录像，会后上传照片和视频</view>
+  <view class='real-oper'>
+    <view class='ro-title'>第一轮出场</view>
+    <view class='ro-intro'>在太乐的引荐下，起立介绍太史的职位（20秒）</view>
+  </view>
+  <view class='real-oper'>
+    <view class='ro-title'>第二轮出场（隐形）</view>
+    <view class='ro-intro'>整个活动期间，不停的穿插跑位，拍摄出最动人的照片~与此同时记得也要督促其他小伙伴也一起拍一些拍照噢。</view>
+  </view>
+  <view class='real-oper'>
+    <view class='ro-title'>活动后任务</view>
+    <view class='ro-intro'>活动结束后，整理所拍照片以容易观赏的形式发到群中，同时打包递交给后台工作人员</view>
+  </view>
+</view>
+
+<view class='intro-group'>
+  <view class='title'>围炉夜话“太常”操作手册V2.1</view>
+  <view class='ancient'>秦置奉常，为九卿之一，掌宗庙礼仪，汉景帝中元六年改为太常。</view>
+  <view class='respon'>在围炉夜话中，太常扮演的是监督演讲礼仪与纠正习惯用语的作用，在太常帮助下，使得演讲者能够意识到自己的仪态等平时察觉不出的问题。职务功能更新后，太常还需要在活动进行中，录制演讲录音（按一人一个文件存储）及辩论全过程（单独一个文件存储）。</view>
+  <view class='respon'>完成一次“太常”的工作，将获得围炉夜话积分5分（兼职）/12分（全职）。</view>
+  <view class='keyword'>关键字：手势、口头禅、（举牌示意）、事后汇报、录音</view>
+  <view class='real-oper'>
+    <view class='ro-title'>第一轮出场</view>
+    <view class='ro-intro'>在太乐的引荐下，起立介绍太常的职位及相关道具，共3类，仪态指示牌、口头禅指示牌和记录表格，道具由太仆事先提供（20秒）</view>
+  </view>
+  <view class='real-oper'>
+    <view class='ro-title'>第二轮出场（隐性出场）</view>
+    <view class='ro-intro'>演讲者上台后，太常应该坐在演讲者容易看见的并且方便录音的位置，记录其不符合演讲礼仪的动作或者频繁的口头禅，过于严重时可以出示指示牌，但是动作幅度应该较小，尽量不要影响到演讲者的正常演讲。在演讲过后的讨论中需要提及相关表现。</view>
+    <view class='ro-intro'>同时不要忘记为演讲者录音。</view>  </view>
+  <view class='real-oper'>
+    <view class='ro-title'>第三轮出场</view>
+    <view class='ro-intro'>所有环节结束后，在祭酒汇报整场情况的时候，如果太常认为有值得一提的内容，在祭酒的邀请下，根据记录内容，报告演讲者总体仪表和口头禅情况（2分钟）</view>
+  </view>
+  <view class='real-oper'>
+    <view class='ro-title'>活动后任务</view>
+    <view class='ro-intro'>活动结束后，太常需要整理录音，建议按照各个环节命名，参照格式为：期数—环节—演讲者名字—演讲名称，等等；</view>
+    <view class='ro-intro'>举例：35话—自由演讲—演讲人—张三的故事；</view>
+    <view class='ro-intro'>整理完毕后发到活动群中，并打包递交给后台工作人员</view>
+  </view>
+</view>
+<view class='intro-group'>
+  <view class='title'>围炉夜话“太仆”操作手册V2.1</view>
+  <view class='ancient'>太仆：始置于春秋。秦、汉沿袭，为九卿之一。掌皇帝舆马与马政。</view>
+  <view class='respon'>在围炉夜话中，太仆扮演的是夜话现场总后勤的角色.</view>
+  <view class='respon'>完成一次“太仆”的工作，将获得围炉夜话积分10分（兼职）/24分（全职）。</view>
+  <view class='keyword'>关键字：提前到场、排桌椅、分发道具、搭讪新人、替补职位、记录处罚、收取费用、现场直播</view>
+  <view class='real-oper'>
+    <view class='ro-title'>提前到场</view>
+    <view class='ro-intro'>太仆需要提前30分钟到场，即13:15分前到场，根据需要布置现场，包括记录本、道具等。</view>
+    <view class='ro-intro'>有新人到场，太仆需要上前了解新人的基本情况，一方面让新人化解陌生环境的压力。至少要能说的出新人的名字、职业、爱好。</view>
+    <view class='ro-intro'>手持名单和职务表（即活动表格），让到场人员签到，并且督促支付活动费用、记录迟到人员，在活动的最后，将签到、刑罚、演讲表等表格交由主簿。</view>
+  </view>
+  <view class='real-oper'>
+    <view class='ro-title'>第一轮出场</view>
+    <view class='ro-intro'>在太乐的引荐下，起立介绍太仆的职位，包括职位由来和作用等，并且在太乐提问的情况下能够回答出新人的具体信息（30秒）</view>
+  </view>
+  <view class='real-oper'>
+    <view class='ro-title'>第二轮出场</view>
+    <view class='ro-intro'>中场休息时报给祭酒迟到人员名单和时间，供处罚使用。</view>
+  </view>
+  <view class='real-oper'>
+    <view class='ro-title'>其他出场</view>
+    <view class='ro-intro'>太仆需要在其他职务者上台演讲时起到替代作用，即同时需要了解太常、太宰、太史的工作内容，以便无缝衔接工作，还是同时需要督促他人或者自己在活动表格上填上各自的积分和处罚情况，在活动的最后，确保所有人的活动费用已经收取</view>
+    <view class='ro-intro'>太仆允许讲直播的职能分包给他人，分包的积分为3分（兼职）/7分（全职）</view>
+    <view class='ro-intro'>活动结束后将汇总的单子交由祭酒带走供后台人员归档</view>
+  </view>
+</view>
+
+<view class='intro-group'>
+  <view class='title'>围炉夜话“主簿”操作手册V2.1</view>
+  <view class='ancient'>盖古者官府皆有主簿一官，中央及郡县官署均置此官，以典领文书，办理事务。</view>
+  <view class='respon'>在围炉夜话中，主簿负责夜话现场的流程记录以及最终汇总成为总结，如果有小房间项目可以有2个主簿。</view>
+  <view class='respon'>主动申请并完成一次“主簿”的工作，将获得围炉夜话积分5分（兼职）/12分（全职），如果无人申请则由每位会员轮流撰写，没有积分。</view>
+  <view class='keyword'>关键字：活动记录、撰写总结。</view>
+  <view class='real-oper'>
+    <view class='ro-title'>第一轮出场</view>
+    <view class='ro-intro'>在太乐的引荐下，起立介绍主簿的职位以及道具等（20秒）</view>
+  </view>
+  <view class='real-oper'>
+    <view class='ro-title'>活动后任务</view>
+    <view class='ro-intro'>根据实际活动流程，按照个人风格，撰写活动总结并选取活动照片贴入，写完后交给负责人用于活动总结的发表。</view>
+  </view>
+</view>
+
+<view class='intro-group'>
+  <view class='title'>围炉夜话“拾遗”操作手册V2.1</view>
+  <view class='ancient'>武则天垂拱元年置左右拾遗，掌供奉讽谏，大事廷议，小则上封事。</view>
+  <view class='respon'>在围炉夜话中，左右拾遗由演讲实力中等以上人士自由报名或者互相推举产生，负责带领和点评核心演讲（演讲训练和大故事环节）。</view>
+  <view class='respon'>完成一次“拾遗”的工作，将获得围炉夜话积分5分。</view>
+  <view class='keyword'>关键字：核心演讲的点评</view>
+  <view class='real-oper'>
+    <view class='ro-title'>第一轮出场</view>
+    <view class='ro-intro'>在核心演讲部分开始前，在太乐的引荐下，介绍拾遗的职位以及功能（20秒）</view>
+  </view>
+  <view class='real-oper'>
+    <view class='ro-title'>第二轮出场</view>
+    <view class='ro-intro'>如果有演讲训练环节，则轮流带领参与者进行环节内容</view>
+    <view class='ro-intro'>在核心演讲完成后，轮流点评之，并在活动的最后接受祭酒的点评</view>
+  </view>
+</view>
+
+
+
+
+
+
+
+
+

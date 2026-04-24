@@ -1,0 +1,147 @@
+<view class="logo">
+  <image src="{{myData.logo}}"></image>
+</view>
+
+<view class="title">
+  <view>{{myData.name}}</view>
+</view>
+<!-- <button bindtap="test">test</button> -->
+<view class="intro">
+  <view class="sub-title">周卡题库：
+    <text class="rule-open" wx:if="{{switch.base}}" bindtap="openOrClose" data-cate="base">查看题库</text>
+    <text class="rule-open" style="color: darkblue;" wx:if="{{!switch.base}}" bindtap="openOrClose" data-cate="base">点我收起</text>
+  </view>
+  <view class="rules" wx:if="{{!switch.base}}">
+    <view class="raise-group">
+      <view class="input-group">
+        <textarea class="db-input" placeholder="请输入你的题目，只能用英语和半角字符" placeholder-class="ph-db"	auto-height="true" bindinput="myDebate" data-con="title" value="{{name}}"></textarea>
+        <textarea class="db-input" placeholder="请输入你的解释，只能用英语和半角字符" placeholder-class="ph-db" auto-height="true" bindinput="myDebate" data-con="explain" value="{{name}}"></textarea>
+      </view>
+      <button type="primary" bindtap='submitMyDebate' disabled="{{myItem>=3||userInfo.length==0}}">提交</button>
+    </view>
+    <view class="index-group">
+      <view class="rank-index" bindtap="indexIt" data-a="ind">
+        <view class="index-name">名字排序</view>
+        <image class="index-pic" wx:if="{{rankIndex[0]==0}}" src="/img/index.png"></image>
+        <image class="index-pic" wx:if="{{rankIndex[0]%2==0 && rankIndex[0]!=0}}" src="/img/index-up.png"></image>
+        <image class="index-pic" wx:if="{{rankIndex[0]%2==1}}" src="/img/index-down.png"></image>
+      </view>
+      <view class="rank-index" bindtap="indexIt" data-a="edt">
+        <view  class="index-name">点赞排序</view>
+        <image class="index-pic" wx:if="{{rankIndex[1]==0}}" src="/img/index.png"></image>
+        <image class="index-pic" wx:if="{{rankIndex[1]%2==0 && rankIndex[1]!=0}}" src="/img/index-up.png"></image>
+        <image class="index-pic" wx:if="{{rankIndex[1]%2==1}}" src="/img/index-down.png"></image>
+      </view>
+    </view>
+    <view class="debate-group">
+      <view class="debate-box" wx:for="{{myData.debateList}}" wx:key="id" bindlongpress="weekHomework" wx:for-index="idx" data-idx="{{idx}}">
+        <view class="first-line">
+          <view style="width: 200rpx;">{{item.nickName}}</view>
+          <view>{{item.submitTime}}</view>
+          <view class="follow-group">
+            <image src="/img/fl-p.png" wx:if="{{userInfo&&followedOrNot[idx]}}" bindtap="followItOrNot" data-idxx="{{idx}}"></image>
+            <image src="/img/fl-n.png" wx:if="{{userInfo&&!followedOrNot[idx]}}" bindtap="followItOrNot" data-idxx="{{idx}}"></image>
+            <view> {{item.follow.length}}</view>
+          </view>
+        </view>
+        <view class="text-group">
+          <view class="weight">Nam.: </view>
+          <view class="red">{{item.title}}</view>
+        </view>
+        <view class="text-group">
+          <view class="weight">Expl.: </view>
+          <view class="blue">{{item.explain}}</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="sub-title">本周作业：
+    <text class="rule-open" wx:if="{{switch.week}}" bindtap="openOrClose" data-cate="week">查看作业</text>
+    <text class="rule-open" style="color: darkblue;" wx:if="{{!switch.week}}" bindtap="openOrClose" data-cate="week">点我收起</text>
+  </view>
+  <view class="rules" wx:if="{{!switch.week}}">
+    <view class="r-plus" style="text-align: center;color: red; font-size: 36rpx; font-weight: 600;"> {{myData.weekNO}} <text style="font-size: 20rpx; color: black;font-weight: 200;">by {{myData.week.nickName}}</text></view>
+    <view class="weight w-show r-plus">Topic Name:</view>
+    <text selectable="true" class="red r-plus">{{myData.week.title}}</text>
+    <view class="weight w-show r-plus">Topic Explanation:</view>
+    <view class="blue r-plus">{{myData.week.explain}}</view>
+    <view class="weight w-show"></view>
+    <!-- <view class="weight  w-show r-plus">Long press the button to choose the side, couldn't be changed if confirmed:</view> -->
+
+    <!-- <view class="side-group">
+      <view class="pn" data-side="p" bindlongpress="chooseSide">Positive</view>
+      <view class="single-dbt" wx:for="{{myData.week.p}}" wx:key="id">
+        <image class="sd-image" src="{{item[2]}}"></image>
+        <view class="sd-name">{{item[1]}}</view>
+        <view class="sd-name">{{item[3]}}</view>
+      </view>
+    </view> -->
+    
+    <!-- <view class="side-group">
+      <view class="pn" data-side="n" bindlongpress="chooseSide">Negative</view>
+      <view class="single-dbt" wx:for="{{myData.week.n}}" wx:key="id" bindlongpress="delSide" >
+        <image class="sd-image" src="{{item[2]}}"></image>
+        <view class="sd-name">{{item[1]}}</view>
+        <view class="sd-name">{{item[3]}}</view>
+      </view>
+    </view> -->
+    <view class="new-start">
+      <input placeholder="输入新的周数/例如2023W06" placeholder-class="new-start-ph" value="{{name1}}" bindinput="newWKInput"/>
+      <view bindtap="newWKSubmit">确定</view>
+    </view>
+  </view>
+
+  <view class="sub-title">难度指数：
+    <text wx:for="{{myData.rating.difficulty}}" wx:key="id">★</text>
+  </view>
+  <view class="sub-title">佛系指数：
+    <text wx:for="{{myData.rating.freedom}}" wx:key="id">★</text>
+  </view>
+  <view class="sub-title">面向人群：{{myData.popularity}}</view>
+  <view class="sub-title">现任组长：{{myData.player[0].nickName}}</view>
+
+
+
+
+
+
+  <view class="sub-title">打卡规则：
+    <text class="rule-open" wx:if="{{switch.rules}}" bindtap="openOrClose" data-cate="rules">点我阅读</text>
+    <text class="rule-open" style="color: darkblue;" wx:if="{{!switch.rules}}" bindtap="openOrClose" data-cate="rules">点我收起</text>
+  </view>
+  <view class="rules" wx:if="{{!switch.rules}}">
+    <view class="sub-rules" wx:for="{{myData.rules}}" wx:key="id">{{item}}</view>
+  </view>
+
+  <view class="sub-title">小组成员：
+    <text class="rule-open" wx:if="{{switch.player}}"  bindtap="openOrClose" data-cate="player">点我查看</text>
+    <text class="rule-open" style="color: darkblue;" wx:if="{{!switch.player}}" bindtap="openOrClose" data-cate="player">点我收起</text>
+  </view>
+  <view class="player" wx:if="{{!switch.player}}">
+    <view class="indi" wx:for="{{myData.player}}" wx:for-index="idx" wx:key="id" bindtap="indiDes" bindlongpress="captain" data-openid="{{item._openid}}" data-idx="{{idx}}">
+      <image class="del" src="/img/delete.png" style="width:40rpx;height:40rpx;" catchtap="minusConfirm" catchtouchmove="true" wx:if="{{minusOld}}" data-idx="{{idx}}"></image>
+      <image src="{{item.avatarUrl}}"></image>
+      <view>{{item.nickName}}</view>
+    </view>
+    <view class="indi"  wx:if="{{!minusOld}}" bindtap="plusNewOne">
+      <image src="/img/plus2.png" style="height:40rpx;width:40rpx;margin:25rpx;padding:5rpx;border:6rpx solid black;border-radius:20rpx;"></image>
+      <view>纳新</view>
+    </view>
+    <view class="indi" wx:if="{{!plusNew}}" bindtap="minusOldOne">
+      <image src="/img/minus2.png" style="height:40rpx;width:40rpx;margin:25rpx;padding:5rpx;border:6rpx solid black;border-radius:20rpx;"></image>
+      <view>踢人</view>
+    </view>
+    <input class="player-input" placeholder="输入关键字" placeholder-class="phclass" bindinput="inputEvent" wx:if="{{plusNew}}"></input>
+  </view>
+
+  <view class="player" wx:if="{{plusNew}}" style="margin-top:20rpx;">
+    <view class="search-list" wx:for="{{playerList}}" wx:key="id" bindtap="addPlayer" data-userInfo="{{item}}" wx:if="{{playerList}}">
+      <view class='indi2'>
+        <image src="{{item.avatarUrl}}"></image>
+        <view>{{item.nickName}}</view>
+      </view>
+    </view>
+    <view wx:if="{{!playerList||playerList.length==0}}">暂无查询结果</view>
+  </view>
+</view>

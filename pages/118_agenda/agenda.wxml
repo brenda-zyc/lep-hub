@@ -1,0 +1,209 @@
+<view class="agenda" wx:if="{{!sd.eng}}">
+  <view class="title-group" bind:tap="change2Timer">
+    <view class="logo">
+      <image src="{{intro.photo.tmLogo}}"></image>
+    </view>
+    <view class="test22">
+      <view class="h1">上海L.E.P.双语国际演讲俱乐部 第{{sd.h1}}期</view>
+      <view class="h2">Club 6000846 | Area O1 | Division O | {{sd.att.time[2]}}</view>
+      <view class="h2">{{sd.att.topic[sd.eng]}}<text>{{sd.att.topic[2]}} </text> & <text> </text> {{sd.att.word[sd.eng]}}<text> {{sd.att.word[2]}}</text></view>
+      <view class="h3">会议经理: {{sd.fBT.aMM.taker.tmInfo.name[sd.eng]}} 摄影师: {{sd.eST.dCM.taker.tmInfo.name[sd.eng]}} 海报制作: 
+      <text wx:if="{{!sd.fBT.ePST.taker}}">{{intro.vppr[sd.eng]}}</text>
+      <text wx:if="{{sd.fBT.ePST.taker}}">{{sd.fBT.ePST.taker.tmInfo.name[sd.eng]}}</text>  IT: {{sd.eST.jIT.taker.tmInfo.name[sd.eng]}}</view>
+    </view>
+    <view class="logo">
+      <image src="{{intro.photo.lepTri}}"></image>
+    </view>
+  </view>
+
+  <view class="content-group">
+    <view class="line">
+      <view class="line1" style="font-weight: 600;">
+        <view class="c1-time">时间</view>
+        <view class="c2-prol">时长</view>
+        <view class="timer-group" wx:if="{{timerVer}}">
+          <view class="color">绿</view>
+          <view class="color">黄</view>
+          <view class="color">红</view>
+        </view>
+        <view class="c3-cont">环节内容</view>
+        <view class="c4-role">角色担当</view>
+        <view class="c5-club">俱乐部</view>        
+      </view>
+    </view>
+
+    <view class="line" wx:for="{{agendaList}}" wx:key="id" wx:for-index="idx" bind:tap="adjustPos" bind:longpress="adjustPosRev" data-idx="{{idx}}">
+      <view class="line1 psNo" wx:if="{{item.name[0]!='备稿演讲'}}">
+        <view class="c1-time">
+          <view class="c1-time2">{{item.start[1]}}</view>
+          <view class="c1-time2">{{item.end[1]}}</view>
+        </view>
+        <view class="c2-prol">{{item.time}}</view>
+        <view class="timer-group" wx:if="{{timerVer}}">
+          <view class="color">{{item.color.g}}</view>
+          <view class="color">{{item.color.y}}</view>
+          <view class="color">{{item.color.r}}</view>
+        </view>
+        <view class="c3-cont">{{item.name[sd.eng]}}</view>
+        <view class="c4-role">
+          <view class="c4-role-n">{{item.taker.tmInfo.name[sd.eng]}}</view>
+          <view class="c4-role-r">{{item.taker.tmInfo.title}}</view>
+        </view>
+        <view class="c5-club">{{item.taker.tmInfo.club}}</view>
+      </view>
+
+      <view class="line1 psYes" wx:if="{{item.name[0]=='备稿演讲'}}">
+        <view class="c1-time">
+          <view class="c1-time2" style="line-height: 60rpx;">{{item.start[1]}}</view>
+          <view class="c1-time2" style="line-height: 60rpx;">{{item.end[1]}}</view>        
+        </view>
+        <view class="c2-prol" style="line-height: 60rpx;">{{item.time}}</view>
+        <view class="timer-group-high">
+          <view class="timer-group" wx:if="{{timerVer}}">
+            <view class="color">{{item.color.g}}</view>
+            <view class="color">{{item.color.y}}</view>
+            <view class="color">{{item.color.r}}</view> 
+          </view>
+          <view class="timer-group" wx:if="{{timerVer}}">
+            <view class="color">{{item.color2.g}}</view>
+            <view class="color">{{item.color2.y}}</view>
+            <view class="color">{{item.color2.r}}</view> 
+          </view>
+        </view>            
+        <view class="c3-cont">
+          <view>{{['题目','Topic'][sd.eng]}}: 《{{item.mySPCName}}》</view>
+          <view>{{['路径与项目','Pathway'][sd.eng]}}: {{item.myProject.pi}} {{item.myProject.pjName}}</view>
+          <view>{{['目标','Purpose'][sd.eng]}}: {{item.myProject.purpose}}</view>
+        </view>
+        <view class="test22">
+          <view class="c4-role">
+            <view class="c4-role-n">{{item.taker.tmInfo.name[sd.eng]}}</view>
+            <view class="c4-role-r">{{item.taker.tmInfo.title}}</view>      
+          </view>
+          <view class="c4-role"></view>
+          <view class="c4-role">
+            <view class="c4-role-n">{{item.taker2.tmInfo.name[sd.eng]}}</view>
+            <view class="c4-role-r">{{item.taker2.tmInfo.title}}</view>        
+          </view>
+        </view>
+        <view class="test22">
+          <view class="c5-club">{{item.taker.tmInfo.club}}</view>
+          <view class="c5-club">{{item.taker2.tmInfo.club}}</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="foot-group">
+    <view class="foot-left-part">
+      <view>{{sd.att.place[sd.eng]}} {{sd.att.place[2]}}</view>
+      <view>{{sd.att.time[3]}} {{intro.price}}</view>
+      <image class="officer" src="{{intro.offPic}}"/>
+    </view>
+    <image class="vpm" src="{{intro.vpm}}"/>
+  </view>
+</view>
+
+<view class="agenda" wx:if="{{sd.eng}}">
+  <view class="title-group" bind:tap="change2Timer">
+    <view class="logo">
+      <image src="{{intro.photo.tmLogo}}"></image>
+    </view>
+    <view class="test22">
+      <view class="h1">Shanghai L.E.P. Bilingual TM Club No.{{sd.h1}}</view>
+      <view class="h2">Club NO.6000846 | Area O1 | Division O | {{sd.att.time[2]}}</view>
+      <view class="h2">{{sd.att.topic[sd.eng]}}<text>{{sd.att.topic[2]}} </text> & <text> </text> {{sd.att.word[sd.eng]}}<text> {{sd.att.word[2]}}</text></view>
+      <view class="h3">Manager: {{sd.fBT.aMM.taker.tmInfo.name[sd.eng]}} Camera: {{sd.eST.dCM.taker.tmInfo.name[sd.eng]}} Poster: {{intro.vppr[sd.eng]}} IT: {{sd.eST.jIT.taker.tmInfo.name[sd.eng]}}</view>
+    </view>
+    <view class="logo">
+      <image src="{{intro.photo.lepTri}}"></image>
+    </view>
+  </view>
+
+  <view class="content-group">
+    <view class="line">
+      <view class="line1" style="font-weight: 600;">
+        <view class="c1-time">Time</view>
+        <view class="c2-prol">Drt</view>
+        <view class="timer-group" wx:if="{{timerVer}}">
+          <view class="color">Grn</view>
+          <view class="color">Yel</view>
+          <view class="color">Red</view>
+        </view>
+        <view class="c3-cont">Content</view>
+        <view class="c4-role">Roles</view>
+        <view class="c5-club">Club</view>        
+      </view>
+    </view>
+
+    <view class="line" wx:for="{{agendaList}}" wx:key="id" wx:for-index="idx" bind:tap="adjustPos" bind:longpress="adjustPosRev" data-idx="{{idx}}">
+      <view class="line1 psNo" wx:if="{{item.name[0]!='备稿演讲'}}">
+        <view class="c1-time"> 
+          <view class="c1-time2">{{item.start[1]}}</view>
+          <view class="c1-time2">{{item.end[1]}}</view>
+        </view>
+        <view class="c2-prol">{{item.time}}</view>
+        <view class="timer-group" wx:if="{{timerVer}}">
+          <view class="color">{{item.color.g}}</view>
+          <view class="color">{{item.color.y}}</view>
+          <view class="color">{{item.color.r}}</view>
+        </view>
+        <view class="c3-cont">{{item.name[sd.eng]}}</view>
+        <view class="c4-role">
+          <view class="c4-role-n">{{item.taker.tmInfo.name[sd.eng]}}</view>
+          <view class="c4-role-r">{{item.taker.tmInfo.title}}</view>
+        </view>
+        <view class="c5-club">{{item.taker.tmInfo.club}}</view>
+      </view>
+
+      <view class="line1 psYes" wx:if="{{item.name[0]=='备稿演讲'}}">
+        <view class="c1-time">
+          <view class="c1-time2" style="line-height: 60rpx;">{{item.start[1]}}</view>
+          <view class="c1-time2" style="line-height: 60rpx;">{{item.end[1]}}</view>        
+        </view>
+        <view class="c2-prol" style="line-height: 60rpx;">{{item.time}}</view>
+        <view class="timer-group-high">
+          <view class="timer-group" wx:if="{{timerVer}}">
+            <view class="color">{{item.color.g}}</view>
+            <view class="color">{{item.color.y}}</view>
+            <view class="color">{{item.color.r}}</view> 
+          </view>
+          <view class="timer-group" wx:if="{{timerVer}}">
+            <view class="color">{{item.color2.g}}</view>
+            <view class="color">{{item.color2.y}}</view>
+            <view class="color">{{item.color2.r}}</view> 
+          </view>
+        </view>            
+        <view class="c3-cont">
+          <view>{{['题目','Topic'][sd.eng]}}: 《{{item.mySPCName}}》</view>
+          <view>{{['路径与项目','Pathway'][sd.eng]}}: {{item.myProject.pi}} {{item.myProject.pjName}}</view>
+          <view>{{['目标','Purpose'][sd.eng]}}: {{item.myProject.purpose}}</view>
+        </view>
+        <view class="test22">
+          <view class="c4-role">
+            <view class="c4-role-n">{{item.taker.tmInfo.name[sd.eng]}}</view>
+            <view class="c4-role-r">{{item.taker.tmInfo.title}}</view>      
+          </view>
+          <view class="c4-role"></view>
+          <view class="c4-role">
+            <view class="c4-role-n">{{item.taker2.tmInfo.name[sd.eng]}}</view>
+            <view class="c4-role-r">{{item.taker2.tmInfo.title}}</view>        
+          </view>
+        </view>
+        <view class="test22">
+          <view class="c5-club">{{item.taker.tmInfo.club}}</view>
+          <view class="c5-club">{{item.taker2.tmInfo.club}}</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="foot-group">
+    <view class="foot-left-part">
+      <view>{{sd.att.place[sd.eng]}} {{sd.att.place[2]}}</view>
+      <view>{{sd.att.time[3]}} {{intro.price}}</view>
+      <image class="officer" src="{{intro.offPic}}"/>
+    </view>
+    <image class="vpm" src="{{intro.vpm}}"/>
+  </view>
+</view>

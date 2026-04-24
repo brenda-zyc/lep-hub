@@ -1,0 +1,78 @@
+<view class="all">
+  <view class="format" scroll-x="true">
+    <view class="c0">场次</view>
+    <view class="c2">时间</view>
+    <view class="c1">经理</view>
+    <view class="c11">哼哈</view>
+    <view class="c1">语法</view>
+    <view class="c11">时间</view>
+    <view class="c1">分享</view>
+    <view class="c11">主持</view>
+    <view class="c1">即兴</view>
+    <view class="c11">特殊</view>
+    <view class="c1">总评</view>
+    <view class="c11">即评</view>
+    <view class="c1">接待</view>
+    <view class="c11">暖场</view>
+    <view class="c1">来宾</view>
+    <view class="c11">摄影</view>
+    <view class="c1">致辞</view>
+    <view class="c11">提醒</view>
+    <view class="c1">投票</view>
+    <view class="c11">通告</view>
+    <view class="c1">颁奖</view>
+    <view class="c11">IT</view>
+    <view class="c1">打印</view>
+    <view class="c11">美食</view>
+    <view class="c1">海报</view>
+  </view>
+</view>
+<view class="all" wx:for="{{allAct}}" wx:key="id">
+  <view class="format">
+    <view class="c0">{{item.h1}}</view>
+    <view class="c2">{{item.att.time[2]}}</view>
+    <view class="c1">{{item.fBT.aMM.taker.nickName}}</view><!-- 经理 -->
+    <view class="c11">{{item.cGE.cACT.taker.nickName}}</view><!-- 哼哈 -->
+    <view class="c1">{{item.cGE.dGRM.taker.nickName}}</view><!-- 语法 -->
+    <view class="c11">{{item.cGE.bTMR.taker.nickName}}</view><!-- 时间 -->
+    <view class="c1">{{item.aGS.GS.taker.nickName}}</view><!-- 分享 -->
+    <view class="c11">{{item.bHT.aTTE.taker.nickName}}</view><!-- 主持 -->
+    <view class="c1">{{item.bHT.bTTM.taker.nickName}}</view><!-- 即兴 -->
+    <view class="c11">{{item.bHT.cSPC.taker.nickName}}</view><!-- 特殊 -->
+    <view class="c1">{{item.cGE.aGE.taker.nickName}}</view><!-- 总评 -->
+    <view class="c11">{{item.cGE.eTTE.taker.nickName}}</view><!-- 即评 -->
+    <view class="c1">{{item.eST.aSAA1.taker.nickName}}</view><!-- 接待 -->
+    <view class="c11">{{item.eST.bSAA2.taker.nickName}}</view><!-- 暖场 -->
+    <view class="c1">{{item.eST.cGI.taker.nickName}}</view><!-- 来宾 -->
+    <view class="c11">{{item.eST.dCM.taker.nickName}}</view><!-- 摄影 -->
+    <view class="c1">{{item.eST.eOA.taker.nickName}}</view><!-- 致辞 -->
+    <view class="c11">{{item.eST.fRD.taker.nickName}}</view><!-- 提醒 -->
+    <view class="c1">{{item.eST.gVT.taker.nickName}}</view><!-- 投票 -->
+    <view class="c11">{{item.eST.hAD.taker.nickName}}</view><!-- 通告 -->
+    <view class="c1">{{item.eST.iAW.taker.nickName}}</view><!-- 颁奖 -->
+    <view class="c11">{{item.eST.jIT.taker.nickName}}</view><!-- IT -->
+    <view class="c1">{{item.eST.kPT.taker.nickName}}</view><!-- 打印 -->
+    <view class="c11">{{item.eST.lFD.taker.nickName}}</view><!-- 美食 -->
+    <view class="c1">{{item.fBT.ePST.taker.nickName}}</view><!-- 海报 -->
+  </view>
+</view>
+
+
+
+<view wx:for="{{listCount}}" wx:key="id" wx:for-index="idx">
+  <view>{{idx}} {{item}}</view>
+</view>
+<view class="all" wx:for="{{allAct}}" wx:key="id">
+  <view class="format">
+    <view class="c1">{{item.h1}}</view>
+    <view class="c2">{{item.att.time[2]}}</view>
+    <view class="c1">{{item.fBT.aMM.taker.nickName}}</view>
+    <view class="c4">{{item.att.topic[2]}}</view>  
+  </view>
+  <view class="c5">{{item.att.place[0]}}</view>
+  <view class="format">
+    <view class="c4">哼哈官：{{item.cGE.cACT.taker.nickName}}</view>
+    <view class="c4">语法官：{{item.cGE.dGRM.taker.nickName}}</view>
+    <view class="c4">时间官：{{item.cGE.bTMR.taker.nickName}}</view>
+  </view>
+</view>

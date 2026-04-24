@@ -1,0 +1,68 @@
+.whole{
+  background-color: white;
+}
+.logo-group{
+  margin: 20rpx;
+  /* border: 1rpx solid red; */
+  display: flex;
+  justify-content: space-evenly;
+  padding: 0 40rpx;
+}
+.logo-group .logo-name{
+  /* border: 1rpx solid green; */
+  width: 100rpx;
+  height: 400rpx;
+}
+.logo-name >image{
+  width: 100rpx;
+  height: 400rpx;
+}
+.logo-group .logo-icon{
+  /* border: 1rpx solid red; */
+  width: 200rpx;
+  height: 400rpx;
+}
+.logo-icon >image{
+  width: 200rpx;
+  height: 400rpx;
+}
+
+.logo-who .secondLine{
+  margin-top: 140rpx;
+  /* border: 1rpx solid red; */
+  display: flex;
+  padding: 20rpx 0;
+}
+.secondLine > image{
+  width: 150rpx;
+  height: 150rpx;
+  justify-content: center;
+  margin: auto;
+  border-radius: 20rpx;
+  /* border: 2rpx solid goldenrod; */
+}
+.thirdLine{
+  font-size: 36rpx;
+  text-align: center;
+}
+.content-group{
+  border: double 10rpx goldenrod;
+  border-radius: 10rpx;
+  margin: 20rpx;
+  padding: 20rpx;
+}
+.content-group .title{
+  text-align: center;
+  font-size: 36rpx;
+  padding: 50rpx 20rpx 20rpx 20rpx;
+}
+.content-group .main{
+  text-align: center;
+  font-size: 30rpx;
+  padding: 10rpx 20rpx;
+}
+.content-group .content{
+  padding: 10rpx 10rpx;
+  font-size: 24rpx;
+  text-align: center;
+}

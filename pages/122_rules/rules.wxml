@@ -1,0 +1,33 @@
+<view class="whole">
+  <view class="label-group">
+    <view class="label" bind:tap="selectGroup" data-label="frame">组织框架</view>
+    <view class="label" bind:tap="selectGroup" data-label="coins">金币体系</view>
+    <view class="label" bind:tap="selectGroup" data-label="respon">会员权责</view>
+    <view class="label" bind:tap="selectGroup" data-label="admin">官员分工</view>
+    <view class="label" bind:tap="selectGroup" data-label="beton">对赌设置</view>
+    <view class="label" bind:tap="selectGroup" data-label="manager">经理日常</view>
+  </view>
+  <view class="terms-group">
+    <view>服务机构：官员团队</view>
+    <view>成员构成：头马传统的七个官员，分别是主席、教育副主席、会员副主席、公关副主席、财务官、秘书长、接待官</view>
+    <view>（以下内容2026年10月起开始实行）</view>
+    <view>担任人员：俱乐部的A类会员有担任传统头马七官员的义务（简称“服官役”），分为主动报名与被动抽签两种方式担当。换届选举日如果没有A类会员主动报名，则采取抽签的方式，从应服役的会员中抽出谁来担当官员，当值俱乐部主席应尽好单独沟通告知每位A类会员换届相关规则的职责。</view>
+    <view>职责范围：单独列明的某职位职责、0.5次COT培训、3次拜访其他俱乐部，COT和拜访可以事后补齐。官员的权利和义务与头马手册相比有所调整，职责设置尽量做到简单易懂，便于操作，并且主席之外的各个角色平均分配，因为每届可能都不相同，应于就职前单独成文列明职责。</view>
+    <view>豁免情况：</view>
+    <view>1、B类会员，缴纳会员费时声明不服官役，而是通过多支付若干会员费的方式免除官役，享受他人的服务。</view>
+    <view>2、新人加入俱乐部的8个月内，享受新人保护期，暂时无须履行为俱乐部服务的职责，新人可以自声明免除豁免。</view>
+    <view>3、担任官员职届数达到3届，此后连续的会员周期内可以永久豁免服役，如遇中途中断会籍，则按减一次服役次数计算（A类改B类或C类不算中断）。</view>
+    <view>4、已经担当了四方将军的会员，可以暂时豁免担任官员。</view>
+    <view>5、任职满3届的官员，没有拜访俱乐部与参加COT的职责。</view>
+    <view>任职回报：主动报名官员选举：150金币；被动抽签担任官员：0金币</view>
+    <view>备注：</view>
+    <view>多官员参与同一其他俱乐部则平分拜访次数，也可以只记给一位官员；</view>
+    <view>如遇官员空缺，可以招募A类会员接替，离任官员的任职时间算给接替官员，但是拜访与COT的次数不可接替。</view>
+
+  </view>
+  <view></view>
+  <view></view>
+  <view></view>
+  <view></view>
+  <view></view>
+</view>

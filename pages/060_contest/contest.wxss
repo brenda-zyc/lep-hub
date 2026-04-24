@@ -1,0 +1,321 @@
+.title{
+  font-size: 48rpx;
+  margin-bottom: 40rpx;
+}
+.login {
+  background-color: #f3efec;
+  padding: 10rpx;
+}
+.login .icon{
+  height: 150rpx;
+  width: 150rpx;
+  margin: auto;
+  margin-bottom: 10rpx;
+  background-color: #f3efec;
+}
+button::after{
+  border: none;
+  /* background-color: #f3efec; */
+}
+.icon >image{
+  border: none;
+  height: 150rpx;
+  width: 150rpx;
+  border-radius: 40rpx;
+}
+.login .txt{
+  /* border: 1rpx solid red; */
+  line-height: 35rpx;
+  text-align: center;
+  margin: auto;
+  font-size: 24rpx;
+}
+.contest-module{
+  /* border: solid 1rpx red; */
+  margin: 0 20rpx;
+  width: 80%;
+  height: auto;
+}
+.contest-module .button{
+  width: 200rpx;
+  height: 70rpx;
+  line-height: 70rpx;
+  font-size: 30rpx;
+  border: brown 1rpx solid;
+  border-radius: 10rpx;
+  text-align: center;
+  margin: 20rpx auto;
+}
+.contest-module .bs1{
+  background-color: aqua;
+}
+.contest-module .bs2{
+  background-color: #d1a5b4;
+}
+.contest-module .expansion{
+  background-color: white;
+  padding: 20rpx;
+  border-radius: 30rpx;
+}
+.qst-nam{
+  display: flex;
+  justify-content: center;
+}
+.qst-nam > view{
+  width: 120rpx;
+  text-align: center;
+  font-size: 30rpx;
+}
+.qst-nam >input{
+  height: 40rpx;
+  width: 70rpx;
+  margin: 20rpx 25rpx 0 25rpx;
+  border: 1rpx solid goldenrod;
+  border-radius: 10rpx;
+}
+.qst-nam .ph-qst{
+  font-size: 24rpx;
+  text-align: center;
+  color: #aaa;
+}
+.qst-scall{
+  /* border: solid 1rpx red; */
+  margin: 20rpx auto;
+  width: 400rpx;
+  text-align: center;
+  font-size: 30rpx;
+
+}
+.qst-date{
+  margin: auto;
+  /* border: solid 1rpx red; */
+  width: 500rpx;
+  display: flex;
+  justify-content: center;
+}
+.qst-date > picker{
+  width: 100rpx;
+  border: 1rpx solid goldenrod;
+  border-radius: 5rpx;
+  margin: 20rpx;
+  font-size: 30rpx;
+  text-align: center;
+  height: 53rpx;
+  line-height: 50rpx;
+  padding: 20rpx auto;
+}
+.qst-date >input{
+  width: 100rpx;
+  border: 1rpx solid goldenrod;
+  border-radius: 5rpx;
+  margin: 20rpx;
+  height: 40rpx;
+  line-height: 40rpx;
+}
+.qst-date .ph-note{
+  font-size: 30rpx;
+  text-align: center;
+  padding: 0;
+}
+.single-paper{
+  font-size: 24rpx;
+  margin: 20rpx;
+  display: flex;
+  justify-content: space-between;
+}
+.single-paper > view > image{
+  width: 30rpx;
+  height: 30rpx;
+  /* border: 1rpx solid red; */
+}
+.company-info{
+  display: flex;
+  justify-content: center;
+}
+.comp-sub-info{
+  padding: 0 5rpx;
+  margin: 0 5rpx;
+  border: 1rpx dotted darkgoldenrod;
+  border-radius: 10rpx;
+  font-size: 24rpx;
+}
+.qst-choice{
+  border-bottom: dashed 1rpx #aaa;
+  width: 550rpx;
+  margin: auto;
+  padding: 10rpx 0;
+}
+.my-choice{
+  /* border: solid 1rpx red; */
+  width: 360rpx;
+  font-size: 48rpx;
+  margin: 10rpx 0;
+  zoom:50%;
+}
+.expansion .expansion-show{
+  border: brown 1rpx dotted;
+  border-radius: 10rpx;
+  display: flex;
+  justify-content: center;
+  font-size: 24rpx;
+  margin-bottom: 20rpx;
+}
+.expansion-show >text{
+  height: 40rpx;
+  line-height: 40rpx;
+}
+.expansion-show >image{
+  width: 40rpx;
+  height: 40rpx;
+  margin: 0 20rpx;
+}
+.search-group{
+  margin: auto;
+}
+.search-group > input{
+  background-color: #f3efec;
+  border: 1rpx dashed #d1a5b4;
+  border-radius: 10rpx;
+  width: 400rpx;
+  margin: auto;
+}
+.search-group .search-ph{
+  font-size: 24rpx;
+  text-align: center;
+}
+.expansion > button{
+  background-color: aqua;
+  border: brown 1rpx solid;
+}
+.input-qst{
+  border: 1rpx solid grey;
+  border-radius: 10rpx;
+  width: 500rpx;
+  height: 160rpx;
+  margin: 20rpx auto;
+  font-size: 24rpx;
+  text-align: center;
+}
+.input-ans-group{
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.input-ans{
+ border: 1rpx solid grey;
+ border-radius: 10rpx;
+ width: 500rpx;
+ height: 60rpx;
+ margin: 10rpx 35rpx;
+ text-align: center;
+}
+.right-ans{
+  width: 450rpx;
+  margin: 20rpx auto;
+}
+.ph-input{
+  height: 160rpx;
+  text-align: center;
+  font-size: 24rpx;
+  line-height: 160rpx;
+}
+.my-paper-group{
+  border-bottom: brown 1rpx dashed; 
+  margin: 20rpx;
+  padding-bottom: 10rpx;
+  font-size: 24rpx;
+  text-align: center;
+  color: blue;
+  text-decoration: underline;
+}
+.record-group{
+  display: flex;
+  justify-content: center;
+}
+.record-time{
+  width: 150rpx;
+  margin-bottom: 20rpx;
+  /* border: brown 1rpx solid; */
+  font-size: 20rpx;
+}
+.record-name{
+  width: 340rpx;
+  margin-bottom: 20rpx;
+  /* border: brown 1rpx solid; */
+  font-size: 20rpx;
+  line-height: 30rpx;
+  height: 30rpx;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.record-name:hover{
+  text-overflow: inherit;
+  overflow: visible;
+  white-space: pre-line;
+}
+.record-rslt{ 
+  width: 60rpx;
+  margin-bottom: 20rpx;
+  /* border: brown 1rpx solid; */
+  font-size: 20rpx;
+}
+
+.single-qst{
+  border: brown 1rpx dashed;
+  border-radius: 20rpx;
+  padding: 20rpx;
+  margin: 10rpx;
+  
+}
+.single-name{
+  border-bottom: dashed 1rpx brown;
+  font-size: 24rpx;
+  margin-bottom: 10rpx;
+  padding-bottom: 10rpx;
+  display: flex;
+  justify-content: space-between;
+}
+.single-answ{
+  /* border: solid 1rpx green; */
+  font-size: 24rpx;
+}
+.answ-cont{
+  width: 100%;
+  margin: 10rpx auto;
+  display: flex;
+  justify-content: start;
+}
+.answ-cont > view{
+  margin-left: 10rpx;
+}
+.container {
+  padding-bottom: 20rpx;
+}
+.show-more{
+  color: #aaa;
+  font-size: 24rpx;
+  margin: 20rpx auto;
+  /* border: 1rpx solid gold; */
+  text-align: center;
+}
+
+radio .wx-radio-input, checkbox .wx-checkbox-input{
+  flex: none;
+}
+.base-group .chosen-data{
+  font-size: 24rpx;
+  margin: 10rpx auto;
+  text-align: center;
+}
+.text-area{
+  display: block;
+  border: 1rpx solid red;
+}
+.test-button > button{
+  font-size: 24rpx;
+  width: 200rpx;
+  height: 80rpx;
+  line-height: 80rpx;
+  margin: 20rpx;
+}

@@ -1,0 +1,198 @@
+.main{
+  background-color: #f3efec;
+}
+.login {
+  background-color: #f3efec;
+  padding: 40rpx;
+}
+.login .icon{
+  height: 200rpx;
+  width: 200rpx;
+  margin: auto;
+  padding: 0;
+  background-color: #f3efec;
+}
+button::after{
+  border: none;
+  /* background-color: #f3efec; */
+}
+.icon >image{
+  border: none;
+  height: 200rpx;
+  width: 200rpx;
+  border-radius: 40rpx;
+}
+.login .txt{
+  /* border: 1rpx solid red; */
+  line-height: 60rpx;
+  text-align: center;
+  margin: auto;
+}
+.login > button{
+  margin-top: 20rpx;
+}
+.login .item{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20rpx;
+  border-bottom: 1rpx solid #222;
+  height: 70rpx;
+}
+.item > button{
+  margin: 0;
+  background: none;
+  height: auto;
+  line-height: 1;
+}
+.item > button > image{
+  width: 70rpx;
+  height: 70rpx;
+  border-radius: 50%;
+}
+.item > input{
+  background-color: whitesmoke;
+  width: 200rpx;
+}
+.item .name{
+  
+  text-align: right;
+}
+.item .name-ph{
+  text-align: right;
+}
+.main .func{
+  border-bottom: 1rpx solid #222;
+  line-height: 100rpx;
+  margin: 20rpx;
+}
+
+.func .phoneCall{
+  text-align: center;
+  font-size: 24rpx;
+  background-color:#eee;
+  padding: 10rpx;
+  margin: 10rpx;
+  border-radius: 10rpx;
+}
+.func .func-title{
+  display: flex;
+  justify-content: space-between;
+}
+.func .func-content{
+  border-radius: 10rpx;
+  padding: 20rpx auto;
+  margin: auto;
+  margin-bottom: 20rpx;
+  background-color: #f3efec;
+  border: 1rpx solid #f3efec;
+  border-radius: 20rpx;
+}
+.func-content > image{
+  /* border: 1rpx solid red; */
+  width: 95%;
+  border-radius: 20rpx;
+  /* box-shadow: 3rpx 3rpx 3rpx 2rpx  aquamarine; */
+  border: 2rpx solid burlywood;
+  display: block;
+  margin: 20rpx auto;
+}
+.func-title >view >image{
+  width: 40rpx;
+  height: 40rpx;
+}
+.func .introword{
+  margin: 10rpx;
+  padding: 10rpx;
+  background: #eee;
+  border-radius: 10rpx;
+}
+.introword > view{
+  font-size: 24rpx;
+  line-height: 36rpx;
+  margin: 10rpx;
+}
+.introword > image{
+  width: 660rpx;
+  height: 440rpx;
+}
+.func .certify-group{
+  margin: 20rpx 0;
+}
+.input-group{
+  /* border: 1rpx solid red; */
+  margin: 20rpx;
+  font-size: 24rpx;
+  padding: 0 20rpx;
+  display: flex;
+  justify-content: space-between;
+}
+.input-group .input-name{
+  width: 650rpx;
+  height: 60rpx;
+  line-height: 60rpx;
+  border: 1rpx solid #d1c0a5;
+  border-radius: 20rpx; 
+  margin-right: 20rpx;
+
+}
+.input-group .input-namePH{
+  text-align: center;
+  color: #333;
+}
+.input-group > button{
+  padding: 0;
+  width: 100rpx;
+  height: 60rpx;
+  line-height: 60rpx;
+  text-align: center;
+  border-radius: 10rpx;
+  background-color: #d1c0a5;
+  border: 1rpx solid #222;
+  font-size: 24rpx;
+  margin-bottom: 20rpx;
+}
+.func-title .newMsg{
+  font-size: 24rpx;
+}
+.bigEvent{
+  height: 130rpx;
+  font-size:24rpx;
+  background-color: #f6f6f6;
+  /* border-radius: 20rpx; */
+  padding: 0 20rpx;
+  /* border: 1rpx solid blue; */
+  
+}
+.even{
+  display: flex;
+  justify-content: flex-end;
+}
+.bb1{
+  width: 100%;
+  height: 130rpx;
+  margin: 0;
+  background-size: 100%;
+  /* border: 1rpx solid red; */
+}
+.bb1 >image{
+  width: 100%;
+  height: 100%;
+}
+.event-odd{
+  line-height: 36rpx;
+  width: 200rpx;
+  text-align: start;
+  /* border: 1rpx solid red; */
+}
+.event-even{
+  line-height: 36rpx;
+  width: 200rpx;
+  text-align: end;
+  /* border: 1rpx solid blue; */
+}
+.bb1 > view .title{
+  font-weight: 700;
+  padding-bottom: 10rpx;
+  padding-top: 20rpx;
+}

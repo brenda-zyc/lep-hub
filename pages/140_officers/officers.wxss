@@ -1,0 +1,94 @@
+.apply-group{
+  border: 1rpx solid #f3efec;
+  margin: 0;
+  background-color: #f3efec;
+}
+.apply-group .func-unit{
+  margin:20rpx;
+  padding: 20rpx 0;
+  /* border-bottom: 4rpx dotted #81d8d0; */
+
+}
+.h1{
+  padding:40rpx 20rpx 10rpx 20rpx;
+  font-size: 48rpx;
+  text-align: center;
+  font-weight: 600;
+}
+.sub-title-group .h2{
+  padding: 20rpx;
+  font-size: 30rpx;
+  /* margin-bottom: 20rpx; */
+  color: #666;
+}
+.func-unit .team-group1{
+  display: flex;
+  justify-content: start;
+  margin-bottom: 20rpx;
+  flex-wrap: wrap;
+}
+.team-group1 .officer{
+  width: 150rpx;
+  margin-right: 10rpx;
+  margin-bottom: 10rpx;
+  padding: 5rpx 0 10rpx 0;
+  /* border: 1rpx solid red; */
+  border-radius: 10rpx;
+  border: 1rpx dashed #772432;
+}
+.officer .but{
+  padding: 5rpx 0;
+  /* border: 1rpx solid red; */
+} 
+.pre{
+  width: 200rpx;
+  height: 200rpx;
+}
+.nopre{
+  /* border: 2rpx dashed darkgoldenrod; */
+  display: flex;
+  justify-content: center;
+}
+.but .p1{
+  width: 100%;
+  height: 100%;
+  border-radius: 100rpx;
+}
+.but .p2{
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 50rpx;
+}
+.name{
+  color: #666;
+  /* width: 210rpx; */
+  display: flex;
+  justify-content: center;
+  /* border: 1rpx solid red; */
+}
+.n1{
+  font-size: 28rpx;
+  height: 50rpx;
+  line-height: 50rpx;
+}
+.n2{
+  font-size: 20rpx;
+  height: 25rpx;
+  line-height: 30rpx;
+}
+.president{
+  width: 200rpx;
+  height: 400rpx;
+  border: 1rpx dashed #772432;
+  border-radius: 20rpx;
+  /* border: 1rpx solid red; */
+}
+.otherOff{
+  display: flex;
+  justify-content: center;
+  width: 500rpx;
+  height: 400rpx;
+  /* border: 1rpx dashed darkgoldenrod; */
+  flex-wrap: wrap;
+  margin-left: 5rpx;
+}

@@ -1,0 +1,102 @@
+<view class="main">
+  <!-- 欢迎界面 -->
+  <view class="welcome" wx:if="{{phrase==0||phrase==1}}">
+    <view class="welcome3" wx:if="{{userInfo}}">
+      <image src="{{userInfo.avatarUrl}}"></image>
+      <text> {{userInfo.nickName}}</text>
+    </view>
+    <view class='welcome1'>欢迎来到“生僻字之王”</view>
+    <view class='welcome1'>King Of Word</view>
+    <view class="welcome2" bindtap="showme" wx:if="{{!userInfo}}">请先登录</view>
+    <view class='welcome1 wc1-p' wx:if="{{phrase==1}}">请选择题目难度</view>
+    <view class="choose-diffy">
+      <view class='diffy diffy1' wx:if="{{phrase==1}}" bindtap="nextStep" data-mode="dictionary01">简单</view>
+      <view class='diffy diffy1' wx:if="{{phrase==1}}" bindtap="nextStep" data-mode="dictionary02">正常</view>
+      <view class='diffy diffy2' wx:if="{{phrase==1}}">困难</view>
+      <view class='diffy diffy2' wx:if="{{phrase==1}}">地狱</view>
+    </view>
+    <view class='welcome2' wx:if="{{phrase==1}}" bindtap="nextStep" data-mode="introduction">查看指导</view>
+    <view class='welcome2' wx:if="{{phrase==1}}" bindtap="nextStep" data-mode="introduction">查看排名</view>
+    <view class='welcome2' wx:if="{{phrase==1}}" bindtap="nextStep" data-mode="introduction">我要出题</view>
+  </view>
+  <!-- 说明界面 -->
+  <view class='welcome' wx:if="{{phrase==2}}">
+    <view class='welcome1'>游戏指导</view>
+    <view class="tutorial-group">
+      <view class="word-group" wx:for="{{tutorial}}" wx:key="id" wx:for-index="idx" wx:if="{{idx==tutoNO}}">
+        <view class="word1">举例{{tutoNO+1}}/2</view>
+        <view class="word2">{{item[0]}}</view>
+      </view>
+      <view class="answer-group" wx:if="{{tutoNO<2}}">
+        <input type="text" placeholder="请输入正确的拼音字母，并加声调" bindinput="ie1" placeholder-class="input-pinyin" value="{{name}}"></input>
+        <view class="tune-group">
+          <view class="tune {{sltd[idx]%2==0?'':'tune1'}}" wx:for="{{tune}}" wx:key="id" wx:for-index="idx">
+            <image src="{{item[0]}}" bindtap="selected" data-idx="{{idx}}"></image>
+            <text>{{item[1]}}</text>
+          </view>
+        </view>
+        <button class="answer-submit" bindtap="submitAnswer" data-step="tuto">提交</button>
+      </view>
+      <view class="atten">
+        <view>请用字母+声调的方式为所提示的字注音</view>
+        <view>字母写在输入框中，点击四声后提交</view>
+        <view>例如“王”——wang，选择第二声（阳平）</view>
+        <view>如遇词组，请注音括号中的字</view>
+        <view>例如“（旅）游”——lv，选择第三声（上声）</view>
+      </view>
+    </view>
+    <view class='welcome2' bindtap="lastStep">返回</view>
+  </view>
+  <!-- 游戏界面 -->
+  <view class="playing" wx:if="{{phrase==3}}">
+    <view class="word-group" wx:for="{{question}}" wx:key="id" wx:for-index="idx" wx:if="{{idx==wordNO}}">
+      <view class="word1">题{{wordNO+1}}/5</view>
+      <view class="word2">{{item[0]}}</view>
+    </view>
+    <view class="answer-group" wx:if="{{wordNO<5}}">
+      <input type="text" placeholder="请输入正确的拼音字母，并加声调" bindinput="ie1" placeholder-class="input-pinyin" value="{{name}}"></input>
+      <view class="tune-group">
+        <view class="tune {{sltd[idx]%2==0?'':'tune1'}}" wx:for="{{tune}}" wx:key="id" wx:for-index="idx">
+          <image src="{{item[0]}}" bindtap="selected" data-idx="{{idx}}"></image>
+          <text>{{item[1]}}</text>
+        </view>
+      </view>
+      <button class="answer-submit" bindtap="submitAnswer" data-step="word">提交</button>
+    </view>
+    <view class="word-group" wx:if="{{wordNO>4}}">
+      <view class="word1">{{userInfo.nickName}}</view>
+      <view class="word1">您答对了{{crt}}题</view>
+      <button>参考答案</button>
+      <view class="find-answer" wx:if="{{showAnswer%2==1}}">
+        <view class="fa" style="width:250rpx;">题面</view>
+        <view class="fa" style="width:150rpx;">参考答案</view>
+        <view class="fa" style="width:150rpx;">您的回答</view>
+        <view class="fa" style="width:150rpx;">正确与否</view>
+      </view>
+      <view class="find-answer" wx:for="{{question}}" wx:key="id" wx:if="{{showAnswer%2==1}}">
+        <view class="fa" style="width:250rpx;">{{item[0]}}</view>
+        <view class="fa" style="width:150rpx;">{{item[1]}}</view>
+        <view class="fa" style="width:150rpx;">{{item[2]}}</view>
+        <view class="fa" style="width:150rpx;">{{item[1]==item[2]}}</view>
+      </view>
+      <button>KOW排名（前{{traceback}}天）</button>
+      <view class="find-answer" wx:if="{{showRanking%2==1}}">
+        <view class="answer-class">
+          <view class="answer-subclass" wx:for="{{finalRanking}}" wx:key="id">
+            <image src="{{item.avatarUrl}}"></image>
+            <view class="fa" style="width:150rpx;">{{item.name}}</view>
+            <view class="fa">{{item.crtRate}}%</view>            
+          </view>
+          <view class="answer-subclass" wx:for="{{finalRanking2}}" wx:key="id">
+            <image src="{{item.avatarUrl}}"></image>
+            <view class="fa" style="width:150rpx;">{{item.name}}</view>
+            <view class="fa">{{item.crtRate}}%</view>        
+          </view>    
+        </view>
+
+      </view>
+      <button bindtap="reset">再来一局</button>
+
+    </view>
+  </view>
+</view>

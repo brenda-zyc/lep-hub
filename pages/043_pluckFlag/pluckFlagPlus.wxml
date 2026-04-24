@@ -1,0 +1,58 @@
+
+<view class="indi-group">
+  <!-- 个人信息 -->
+  <view class="indi-top">
+    <view class="my-info">
+      <image src="{{myFlag.avatarUrl}}"></image>
+      <view>{{myFlag.nickName}}</view>
+    </view>
+    <view class="my-title">
+      <view style="font-size: 24rpx;margin-bottom: 20rpx;">排名：{{myFlag.myIndex}}，共{{myFlag.flag.length}}组，{{myFlag.qtt}}条</view>
+      <view class="show-progress">
+        <view class="show-progress-title">个人总进度 <text style="font-size: 30rpx;">{{myFlag.finish[0]}}% </text></view>
+      </view>
+      <view class="progress-bar pb2">
+        <image wx:for="{{myFlag.finish[1]}}" wx:key="id" src="/img/green.png"></image>
+        <image wx:for="{{100-myFlag.finish[1]}}" wx:key="id" src="/img/gray.png"></image>
+      </view>
+      <view class="example">单击条目触发修改</view>
+    </view>
+  </view>
+
+  <!-- 逐个条目 -->
+  <view class="indi-bot" wx:key="id" wx:for="{{myFlag.flag}}" wx:for-item="sub" wx:for-index="sidx">
+    <view class="target-left" bindtap="reviseFlag" data-sidx="{{sidx}}">
+      <view class="item-h1">{{sub.name}}</view>
+      <view class="item-h2">目标：{{sub.tar}} {{sub.unit}}</view>
+      <view class="item-h2">当前：{{sub.now}} {{sub.unit}}</view>
+    </view>
+    <view class="target-right" bindtap="reviseFlag" data-sidx="{{sidx}}">
+      <view class="display-group">
+        <view class="display-season" wx:key="id" wx:for="{{4}}" wx:for-index="fidx">
+          {{season[fidx]}}: {{sub.ssn[fidx]}}
+        </view>
+      </view>
+      <view class="display-group2">
+        <view class="progress-bar pb3">
+          <image wx:for="{{sub.rate}}" wx:key="id" src="/img/green.png"></image>
+          <image wx:for="{{100-sub.rate}}" wx:key="id" src="/img/gray.png"></image>
+          <view>{{sub.rate}}%</view>
+        </view>
+      </view>
+      <view class="single-note">
+        <view>备注：{{sub.note}}</view>
+      </view>
+    </view>
+    
+    <!-- 修改条目 -->
+    <view class="add-group" wx:if="{{tbe3[0][sidx]}}">
+      <view class="add-mode1">
+        <view class="input-com" wx:for="{{myData.input}}" wx:key="key" wx:for-index="inf" >
+          <view>{{item[1]}}：</view>
+          <input placeholder-class="input-ph" placeholder="{{item[0]}}" bindinput="myItemInput" data-info="{{inf}}" value="{{itemInfo4[inf]}}" data-sidx="{{sidx}}"/>
+        </view>
+        <button class="" bindtap="submitNewCont" data-sidx="{{sidx}}">提交</button>
+      </view>
+    </view>
+  </view>
+</view>

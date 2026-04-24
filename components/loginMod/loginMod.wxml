@@ -1,0 +1,26 @@
+<view>
+  <view class="login" wx:if="{{!userInfo&&!chsStatus}}" bindtap="showme"> 
+    <button class="icon">    
+      <image src="/img/user.png"></image>
+    </button>
+    <slot name='mytest1'></slot>
+    <view class="txt">点击登录</view>
+    <slot></slot>
+  </view>
+  <view class="login" wx:if="{{!userInfo&&chsStatus}}">
+    <form bindsubmit='submitUIJan23'>
+      <view class="item fontS30">
+        <text>点击右侧图标选择头像</text>
+        <button open-type="chooseAvatar" bindchooseavatar='cma'>
+          <image src="{{av}}"></image>
+        </button>
+      </view>
+      <view class="item fontS30">
+        <text>点击右侧白框选择昵称</text>
+        <input type="nickname" class="name" type="nickname" placeholder="点我选择或输入新昵称" placeholder-class="name-ph" bindinput="cmn" name='nickName'/>
+      </view>
+      <view class="fontS30" style="margin: 20rpx;">如选填新昵称，限8字符，1汉字=2字符</view>
+      <button class="btn" type="primary" form-type="submit" disabled="{{ifNoFi}}">提交头像与昵称</button>
+    </form>
+  </view>
+</view>

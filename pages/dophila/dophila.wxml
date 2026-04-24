@@ -1,0 +1,45 @@
+<loginMod wx:if="{{!userInfo}}" bind:myevent="onMyEvent" todolist="{{todolist}}" monthTotal="{{monthTotal}}">
+</loginMod>
+<logAfter wx:if="{{userInfo}}" todolist="{{todolist}}" monthTotal="{{monthTotal}}">
+</logAfter>
+<view class="whole">
+  <view class="month-group">
+    <view class="first-row">
+      <image src="/img/previous.png"></image>
+      <view>当前月 {{month}}</view>
+      <image src="/img/next.png"></image>
+    </view>
+    <view class="second-row">
+      <view>本月目标：{{monthTarget}} 分</view>
+      <view>本月累计：{{monthTotal}} 分</view>
+    </view>
+    <view class="third-row">
+      <view>目前进度</view>
+      <image wx:for="{{monthTotal/monthTarget*100}}" src="/img/green.png" wx:key="id"></image>
+      <image wx:for="{{100-monthTotal/monthTarget*100}}" src="/img/gray.png" wx:key="id"></image>
+    </view>
+  </view>
+  <scroll-view class="week-group" scroll-x="true">
+    <view class="this-week" wx:for="{{4}}" wx:key="id">
+      <view class="week-title">
+        <view>当前周</view>
+        <view>W0{{item+1}}</view>
+        <view>累计 {{}}分</view>
+      </view>
+      <view class="score-group">
+        <view class="day-score">
+          <view class="item-list" wx:key="id">
+            <view wx:for="{{todolist}}" wx:key="id">{{item}}</view>
+          </view>
+          <view class="score-array" wx:for="{{7}}" wx:key="id">
+            <view wx:for="{{todolist.length}}" wx:key="id">
+              
+            </view>
+          </view>
+        </view>
+        <view class="week-score"></view>
+        
+      </view>
+    </view>
+  </scroll-view>
+</view>

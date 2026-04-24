@@ -1,0 +1,6 @@
+{
+  "usingComponents": {
+    "loginMod":"/components/loginMod/loginMod",
+    "logAfter":"/components/logAfter/logAfter"
+  }
+}

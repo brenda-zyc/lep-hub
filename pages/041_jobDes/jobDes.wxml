@@ -1,0 +1,27 @@
+<view class="whole">
+  <!-- 职位图标栏 -->
+  <view class="logo-group">
+    <view class="logo-name">
+      <image src="{{cabSym[info.job]}}"></image>
+    </view>
+    <view class="logo-icon">
+      <image src="{{cabinet[info.job]}}"></image>
+    </view>
+    <view class="logo-who" bindtap="individual" data-info="{{info}}">
+      <!-- <view class="firstLine">现任者</view> -->
+      <view class="secondLine">
+        <image src="{{info.avatarUrl}}"></image>
+      </view>
+      <view class="thirdLine">{{info.nickName}}</view>
+    </view>
+  </view>
+  <!-- 职责内容栏 -->
+  <view class="content-group">
+    <view class="title">部门职责</view>
+    <view class="main">{{a}}</view>
+    <view class="title">工作详述</view>
+    <view class="content" wx:for="{{b}}" wx:key="id">
+      <view class="item">{{item}}</view>
+    </view>
+  </view>
+</view>

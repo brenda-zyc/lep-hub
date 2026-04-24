@@ -1,0 +1,83 @@
+<view class="container">
+  <view class="title">试卷修改</view>
+  <view class="title" wx:if="{{myPaper}}">{{myPaper.dateChs[0]}}年{{myPaper.dateChs[1]}}_{{myPaper.version}}</view>
+  <view class="title" wx:if="{{myAnswer}}">{{myAnswer.dateChs[0]}}年{{myAnswer.dateChs[1]}}_{{myAnswer.version}}</view>
+  <view class="range-group" wx:if="{{myPaper}}"> 
+    <view class="range" wx:for="{{myPaper.myProduct}}" wx:key="id">{{item}}</view>
+  </view>
+  <view class="range-group" wx:if="{{myAnswer}}"> 
+    <view class="range" wx:for="{{myAnswer.myProduct}}" wx:key="id">{{item}}</view>
+  </view>
+
+  <!-- 单选题修改 -->
+  <view class="qst-group">
+    <view class="qst-name">单选题（共{{myPaper.score[0]}}题，每题{{myPaper.score[3]}}分）</view>
+    <view class="single-qst" wx:for="{{myPaper.singleQ}}" wx:key="id" wx:for-index="idx" bindlongpress="changeQst" data-qst="{{idx}}" data-cls="singleQ">
+
+      <!-- 将被替换的题目 -->
+      <view class="single-name">{{idx+1}}. {{item.question}}</view>
+      <view class="single-answ">
+        <view class="answ-cont" wx:for="{{item.choice}}" wx:key="id" wx:for-item="choi" wx:for-index="idx2">
+          <text>{{idx2}}. </text>
+          <text>{{choi}}</text>
+        </view>
+      </view>
+
+      <!-- 换的题目列表 -->
+      <view class="contest-module" wx:if="{{cls=='singleQ'&&idx==toBeEdit[cls]}}">
+        <view class="expansion">
+          <searchMod qstRange="{{qstRange}}" qstDiff="{{qstDiff}}" qstType="{{qstType}}" designIn="{{designIn}}" cq0="{{cq0}}" cq1="{{cq1}}" cq2="{{cq2}}" cq3="{{cq3}}" myPaper="{{myPaper}}" edit="0" cls="{{cls}}" qst="{{qst}}" bind:myevent="onMyEvent"></searchMod>
+        </view>
+      </view>
+
+    </view>
+  </view>
+
+  <!-- 多选题修改 -->
+  <view class="qst-group">
+    <view class="qst-name">多选题（共{{myPaper.score[1]}}题，每题{{myPaper.score[4]}}分）</view>
+    <view class="single-qst" wx:for="{{myPaper.multiQ}}" wx:key="id" wx:for-index="idx" bindlongpress="changeQst" data-qst="{{idx}}" data-cls="multiQ">
+
+      <!-- 将被替换的题目 -->    
+      <view class="single-name">{{idx+1}}. {{item.question}}</view>
+      <view class="single-answ">
+        <view class="answ-cont" wx:for="{{item.choice}}" wx:key="id" wx:for-item="choi" wx:for-index="idx2">
+          <text>{{idx2}}. </text>
+          <text>{{choi}}</text>
+        </view>
+      </view>
+
+      <!-- 换的题目列表 -->
+      <view class="contest-module" wx:if="{{cls=='multiQ'&&idx==toBeEdit[cls]}}">
+        <view class="expansion">
+          <searchMod qstRange="{{qstRange}}" qstDiff="{{qstDiff}}" qstType="{{qstType}}" designIn="{{designIn}}" cq0="{{cq0}}" cq1="{{cq1}}" cq2="{{cq2}}" cq3="{{cq3}}" myPaper="{{myPaper}}" edit="0" cls="{{cls}}" qst="{{qst}}" bind:myevent="onMyEvent"></searchMod>
+        </view>
+      </view>
+      
+    </view>
+  </view>
+
+  <!-- 是非题修改 -->
+  <view class="qst-group" wx:if="{{myPaper}}">
+    <view class="qst-name">是非题（共{{myPaper.score[2]}}题，每题{{myPaper.score[5]}}分）</view>
+    <view class="single-qst" wx:for="{{myPaper.tfQ}}" wx:key="id" wx:for-index="idx" bindlongpress="changeQst" data-qst="{{idx}}" data-cls="tfQ">
+
+      <!-- 将被替换的题目 -->
+      <view class="single-name">{{idx+1}}. {{item.question}}</view>
+      <view class="single-answ">
+        <view class="answ-cont" value="{{choi}}" wx:for="{{q3}}" wx:key="id" wx:for-item="choi">{{choi}}</view>
+      </view>
+
+      <!-- 换的题目列表 -->
+      <view class="contest-module" wx:if="{{cls=='tfQ'&&idx==toBeEdit[cls]}}">
+        <view class="expansion">
+          <searchMod qstRange="{{qstRange}}" qstDiff="{{qstDiff}}" qstType="{{qstType}}" designIn="{{designIn}}" cq0="{{cq0}}" cq1="{{cq1}}" cq2="{{cq2}}" cq3="{{cq3}}" myPaper="{{myPaper}}" edit="0" cls="{{cls}}" qst="{{qst}}" bind:myevent="onMyEvent"></searchMod>
+        </view>
+      </view>
+
+
+    </view>
+  </view>
+
+  <button class="answ-submit" form-type="submit" type="primary" bindtap="lockPaper">封卷</button> 
+</view>

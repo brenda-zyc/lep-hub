@@ -1,0 +1,32 @@
+<view class='intro-group'>
+  <view class='title'>围炉夜话“{{name}}”操作手册{{jobDes.a_version}}</view>
+  <view class='ancient'>{{jobDes.b_source}}</view>
+  <view class='respon'>{{jobDes.c_brief}}</view>
+  <view class='respon'>{{jobDes.d_score}}</view>
+  <view class='keyword'>关键字：{{jobDes.e_keyword}}</view>
+  <view class='real-oper'>
+    <view class='ro-title'>{{jobDes.f_firstRound.title}}</view>
+    <view class='ro-intro'>{{jobDes.f_firstRound.respDes1}}</view>
+    <view class='ro-intro'>{{jobDes.f_firstRound.respDes2}}</view>
+    <view class='ro-intro'>{{jobDes.f_firstRound.respDes3}}</view>
+
+  </view>
+  <view class='real-oper'>
+    <view class='ro-title'>{{jobDes.g_secondRound.title}}</view>
+    <view class='ro-intro'>{{jobDes.g_secondRound.respDes1}}</view>
+    <view class='ro-intro'>{{jobDes.g_secondRound.respDes2}}</view>
+    <view class='ro-intro'>{{jobDes.g_secondRound.respDes3}}</view>
+  </view>
+  <view class='real-oper'>
+    <view class='ro-title'>{{jobDes.h_thirdRound.title}}</view>
+    <view class='ro-intro'>{{jobDes.h_thirdRound.respDes1}}</view>
+    <view class='ro-intro'>{{jobDes.h_thirdRound.respDes2}}</view>
+    <view class='ro-intro'>{{jobDes.h_thirdRound.respDes3}}</view>
+  </view>
+  <view class='real-oper'>
+    <view class='ro-title'>{{jobDes.i_afterAct.title}}</view>
+    <view class='ro-intro'>{{jobDes.i_afterAct.respDes1}}</view>
+    <view class='ro-intro'>{{jobDes.i_afterAct.respDes2}}</view>
+    <view class='ro-intro'>{{jobDes.i_afterAct.respDes3}}</view>
+  </view>
+</view>

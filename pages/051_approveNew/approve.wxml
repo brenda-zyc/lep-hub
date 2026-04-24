@@ -1,0 +1,17 @@
+<view class="main">
+  <!-- 最新模板 -->
+  <view class="user-module" wx:for="{{allMembers}}" wx:key="id">
+    <view class="user-title">{{item.name}}</view>
+    <view class="user-group">
+      <view class="user-avatar" wx:for="{{item.list}}" wx:key="id" wx:for-index="idx" wx:for-item="pezzo">
+        <view class="avatar" bindtap="indiDes" data-info="{{pezzo}}">
+          <image src="{{pezzo.avatarUrl}}"></image>
+        </view>
+        <view class="nick">{{pezzo.nickName}}</view>
+        <picker class="rank" bindchange="rankChange" data-id="{{pezzo._id}}" data-now="{{pezzo.name}}" value="{{vls}}" range="{{casArray}}" data-score="{{pezzo.score}}">{{pezzo.rank}}</picker>
+        <picker class="nick" bindchange="lordChange" data-id="{{pezzo._id}}" value="{{vls}}" range="{{lordArray}}">{{pezzo.lord}}</picker>
+        <view class="nick">{{pezzo.score}}</view>
+      </view>
+    </view>
+  </view>
+</view>

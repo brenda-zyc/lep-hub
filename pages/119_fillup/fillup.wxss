@@ -1,0 +1,149 @@
+.apply-form{
+  margin: 20rpx;
+  padding: 20rpx;
+  border: tomato dotted 1rpx;
+  border-radius: 20rpx;
+  background-color: rgb(250, 238, 215);
+  
+}
+.title-group{
+  font-size: 36rpx;
+  font-weight: 600;
+  text-align: center;
+  align-items: baseline;
+  margin-top: 20rpx;
+}
+.title-group .clear-all{
+  font-size: 20rpx;
+  padding: 20rpx;
+}
+.clear-all > text{
+  border-bottom: dashed 1rpx black;
+  color: blue;
+}
+.info-group{
+  font-size: 24rpx;
+  display: flex;
+  justify-content: flex-start;
+  margin-top: 20rpx;
+}
+.info-name{
+  width: 160rpx;
+  font-weight: 600;
+  height: 60rpx;
+  /* border: firebrick 1rpx solid; */
+  margin-right: 20rpx;
+  line-height: 60rpx;
+}
+.info-input{
+  border: 1rpx sienna solid;
+  border-radius: 10rpx;
+  background-color: rgb(235, 233, 233);
+  height: 60rpx;
+  margin-right: 20rpx;
+  line-height: 60rpx;
+  text-align: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  width: 180rpx;
+}
+.info-ph{
+  /* padding-left: 10rpx; */
+  font-size: 20rpx;
+}
+.info-cfm{
+  border-bottom: slateblue double 1rpx;
+  background-color: burlywood;
+  border-radius: 20rpx;
+  text-align: center;
+  line-height: 40rpx;
+  height: 40rpx;
+  width: 60rpx;
+}
+.info-cfm2{
+  border-bottom: slateblue double 1rpx;
+  border-radius: 20rpx;
+  text-align: center;
+  line-height: 40rpx;
+  height: 40rpx;
+  width: 60rpx;
+}
+.photo-group{
+  /* border: black 1rpx solid; */
+  padding: 20rpx;
+}
+.rolling-pics{
+  border: black 1rpx solid;
+  display: flex;
+  justify-content: center;
+}
+.rolling-pic{
+  width: 200rpx;
+  border: 1rpx dotted black;
+  border-radius: 40rpx;
+  margin-top: 20rpx;
+}
+.wopic{
+  height: 200rpx;
+}
+.wpic{
+  height: 300rpx;
+}
+
+
+.info-submit{
+  margin-top: 40rpx;
+  font-size: 24rpx;
+}
+.fns{
+  background-color: blanchedalmond;
+}
+.single-input{
+  width: 380rpx;
+}
+.pathway-choose{
+    margin-top: 20rpx;
+    display: flex;
+    justify-content: space-between;
+}
+.pc1{
+    width: 70rpx;
+    font-size: 20rpx;
+}
+.pc2{
+    width: 180rpx;
+    font-size: 20rpx;
+}
+.pc3{
+  width: 250rpx;
+  font-size: 20rpx;
+}
+.pc4{
+  width: 110rpx;
+  font-size: 20rpx;
+}
+.target-group{
+		/* border: black 1rpx solid; */
+		margin-top: 20rpx;
+}
+.target-group .target-para{
+	border: black 1rpx dashed;
+	border-radius: 10rpx;
+	margin-bottom: 10rpx;
+	padding: 5rpx;
+}
+.target-para .tp-title{
+	font-weight: bolder;
+	font-size: 24rpx;
+}
+.target-para .tp-content{
+	font-size: 24rpx;
+	margin: 5rpx 0 5rpx 5rpx;
+}
+.att{
+  font-size:24rpx;
+  text-align:left;
+  margin-top: 10rpx;
+  padding-left: 20rpx;
+}

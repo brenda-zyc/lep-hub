@@ -1,0 +1,53 @@
+.intro-group{
+  background-color: #ddd;
+  padding:40rpx;
+  border: 2px dashed sienna;
+  margin:20rpx;
+}
+
+.intro-group .title{
+  text-align: center;
+  font-size: 48rpx;
+  margin-bottom: 20rpx;
+  padding:20rpx 0;
+}
+
+.intro-group .ancient{
+  text-align: center;
+  font-size: 30rpx;
+  font-style: italic;
+  font-weight:700;
+  padding:20rpx 0;
+  text-decoration-line: underline;
+}
+
+
+.intro-group .respon{
+  padding:20rpx 0;
+  border-bottom: 1px dashed sienna;
+  font-size: 30rpx;
+}
+
+.intro-group .keyword{
+  padding:20rpx 0;
+  border-bottom: 1px dashed sienna;
+  color: red;
+  font-size: 30rpx;
+}
+
+.intro-group .real-oper{
+  padding:20rpx 0;
+  border-bottom: 1px dashed sienna;
+}
+
+.real-oper .ro-title{
+  font-size: 32rpx;
+  font-weight: 700;
+  margin-bottom: 20rpx;
+}
+
+.real-oper .ro-intro{
+  font-size: 28rpx;
+  line-height:50rpx;
+  margin-bottom: 20rpx;
+}
